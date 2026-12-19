@@ -5,71 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer Quiz</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f1220">
+<meta name="theme-color" content="#0b0f1e">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#0f1220;--card:#1a1f36;--tx:#f2f4ff;--mut:#9aa3c7;--ac:#00d4c8;--ok:#22c55e;--bad:#ef4444;--bd:#2c3358}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Bengali",sans-serif;min-height:100vh;display:flex;justify-content:center}
-main{width:100%;max-width:480px;padding:20px 16px 40px}
-h1{font-size:26px;margin:8px 0 4px;color:var(--ac)}
-.sub{color:var(--mut);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
-.q{font-size:20px;line-height:1.5;margin:6px 0 16px;font-weight:600}
-.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
-.count{color:var(--mut);font-size:14px}
+:root{--bg:#0b0f1e;--card:#161b33;--card2:#1d2342;--tx:#f3f5ff;--mut:#9aa4cf;--ac:#00d4c8;--pu:#7c5cff;--ye:#ffc928;--ok:#22c55e;--bad:#ef4444;--bd:#2a3158}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1a6e 0%,var(--bg) 60%) fixed;color:var(--tx);font-family:system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif;min-height:100vh;display:flex;justify-content:center;line-height:1.5}
+main{width:100%;max-width:480px;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button{font:inherit;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border-radius:12px;border:2px solid var(--bd);background:transparent;color:var(--tx);font-size:18px}
-.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
-.exp{margin-top:12px;color:var(--mut);line-height:1.6}
-.main{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#04201e;font-size:18px;font-weight:700}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 0;background:linear-gradient(var(--bg),rgba(11,15,30,.85));backdrop-filter:blur(6px)}
+.bar img{width:38px;height:38px;border-radius:10px}
+.bar b{font-size:19px;flex:1;letter-spacing:.2px}
+.bar button{background:transparent;border:1px solid var(--bd);color:var(--mut);padding:6px 12px;border-radius:20px;font-size:13px}
+.steps{display:flex;justify-content:space-between;margin:6px 4px 18px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:14px;height:2px;background:var(--bd)}
+.step{position:relative;text-align:center;flex:1;font-size:12px;color:var(--mut)}
+.step i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:var(--card2);border:2px solid var(--bd);font-style:normal;font-weight:700;font-size:13px}
+.step.on{color:var(--tx)}.step.on i{background:var(--ac);border-color:var(--ac);color:#04201e;box-shadow:0 0 0 5px rgba(0,212,200,.18)}
+.step.done i{background:var(--pu);border-color:var(--pu);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:28px 20px}
+.art{margin:-6px -6px 0}.art svg{width:100%;height:auto;display:block}
+.fl1{animation:fl 3.2s ease-in-out infinite}.fl2{animation:fl 4.4s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:32px;margin:6px 0 4px;background:linear-gradient(90deg,var(--ac),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 16px;color:var(--mut);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.chips span{background:var(--card2);border:1px solid var(--bd);padding:6px 12px;border-radius:20px;font-size:13px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;border:0;border-radius:14px;background:#fff;color:#1f1f1f;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.gbtn svg{width:22px;height:22px}
+h2{margin:0 0 4px;font-size:21px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+label{display:block;color:var(--mut);font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:13px;border:2px solid var(--bd);background:var(--card2);color:var(--tx);font:inherit;font-size:17px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+select option{color:#000}
+.main{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--ac),#2de2b7);color:#04201e;font-size:18px;font-weight:800;text-align:center;text-decoration:none}
 .sec{background:transparent;border:2px solid var(--bd);color:var(--tx)}
-.score{font-size:56px;font-weight:800;text-align:center;color:var(--ac);margin:8px 0}
+.badge{display:inline-block;background:rgba(255,201,40,.15);color:var(--ye);border:1px solid rgba(255,201,40,.4);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.q{font-size:22px;font-weight:800;line-height:1.5;margin:14px 0 18px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:11px 0;padding:12px 14px;border-radius:16px;border:2px solid var(--bd);background:var(--card2);color:var(--tx);font-size:18px;transition:transform .12s,border-color .2s,background .25s}
+.opt:active{transform:scale(.98)}
+.opt:not([disabled]):hover{border-color:var(--ac)}
+.opt .lt{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bd);font-weight:800;font-size:16px}
+.opt.ok{background:rgba(34,197,94,.18);border-color:var(--ok)}.opt.ok .lt{background:var(--ok);color:#fff}
+.opt.bad{background:rgba(239,68,68,.16);border-color:var(--bad)}.opt.bad .lt{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.exp{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card2);border-left:5px solid var(--mut);color:var(--tx);font-size:16px}
+.exp.good{border-color:var(--ok)}.exp.wrong{border-color:var(--bad)}
 .res{text-align:center;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
-input,textarea,select{width:100%;margin:6px 0 10px;padding:10px;border-radius:10px;border:2px solid var(--bd);background:transparent;color:var(--tx);font:inherit}
-select option{color:#000}
-label{color:var(--mut);font-size:14px}
-.warn{color:#fbbf24;line-height:1.6}
-[hidden]{display:none!important}
+th,td{padding:9px 6px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--mut);font-weight:600}
+.warn{color:var(--ye);line-height:1.6;text-align:center}
+.adm{border-color:rgba(124,92,255,.6)}
+.adm h3{margin:18px 0 8px}
+.spin{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;border:5px solid var(--bd);border-top-color:var(--ac);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:sp 2.5s linear infinite!important}}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
 </style>
 </head>
 <body>
 <main>
-  <h1>💻 Computer Quiz</h1>
-  <p class="sub">প্রতিদিন নতুন প্রশ্ন — আজকেরটা পারবেন?</p>
+  <div class="bar">
+    <img src="icon-192.png" alt="">
+    <b>Computer Quiz</b>
+    <button id="out" type="button" hidden>লগআউট</button>
+  </div>
 
-  <p id="ld" class="res">⏳ লোড হচ্ছে… নেট ধীর হলে একটু অপেক্ষা করুন।</p>
-  <section id="login" class="card" hidden>
-    <p>খেলতে হলে Google দিয়ে লগইন করুন।</p>
-    <button class="main" id="gbtn" type="button">Google দিয়ে লগইন</button>
+  <div class="steps" id="steps" hidden>
+    <div class="step" data-n="1"><i>১</i>লগইন</div>
+    <div class="step" data-n="2"><i>২</i>আপনার তথ্য</div>
+    <div class="step" data-n="3"><i>৩</i>আজকের প্রশ্ন</div>
+  </div>
+
+  <div id="ld" class="res" style="margin-top:60px;text-align:center">
+    <div class="spin"></div>
+    <div id="ldt">লোড হচ্ছে… একটু অপেক্ষা করুন</div>
+    <button class="main sec" id="retry" type="button" hidden style="max-width:240px;margin:16px auto 0">আবার চেষ্টা করুন</button>
+  </div>
+
+  <section id="login" class="card hero" hidden>
+    <div class="art"><svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Computer Quiz"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d4c8"/><stop offset="1" stop-color="#7c5cff"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2250"/><stop offset="1" stop-color="#0d1130"/></linearGradient><radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="118" rx="170" ry="105" fill="url(#gG)"/><g class="fl2"><circle cx="38" cy="52" r="5" fill="#ffc928"/><circle cx="326" cy="40" r="4" fill="#00d4c8"/><circle cx="318" cy="172" r="6" fill="#7c5cff"/><circle cx="30" cy="160" r="4" fill="#ff6bb5"/><path d="M300 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc928"/><path d="M60 100l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#00d4c8"/></g><rect x="82" y="26" width="196" height="124" rx="14" fill="url(#gS)" stroke="url(#gA)" stroke-width="5"/><rect x="98" y="42" width="164" height="22" rx="8" fill="#242c63"/><text x="110" y="58" font-size="12" font-weight="700" fill="#e9ecff" font-family="system-ui,sans-serif">Ctrl + C = ?</text><rect x="98" y="72" width="164" height="18" rx="9" fill="#242c63"/><circle cx="109" cy="81" r="5" fill="#3b4585"/><rect x="120" y="78" width="46" height="6" rx="3" fill="#6b76b8"/><rect x="98" y="95" width="164" height="18" rx="9" fill="#12391f" stroke="#22c55e" stroke-width="2"/><circle cx="109" cy="104" r="6" fill="#22c55e"/><path d="M106 104l2.5 2.5 4-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="120" y="101" width="38" height="6" rx="3" fill="#8be0a6"/><rect x="98" y="118" width="164" height="18" rx="9" fill="#242c63"/><circle cx="109" cy="127" r="5" fill="#3b4585"/><rect x="120" y="124" width="54" height="6" rx="3" fill="#6b76b8"/><path d="M62 156h236l18 20a8 8 0 0 1-6 13H50a8 8 0 0 1-6-13z" fill="#1d2342" stroke="#3b4585" stroke-width="2"/><rect x="150" y="160" width="60" height="6" rx="3" fill="#3b4585"/><g fill="#2e3670"><rect x="78" y="170" width="22" height="8" rx="2"/><rect x="104" y="170" width="22" height="8" rx="2"/><rect x="130" y="170" width="22" height="8" rx="2"/><rect x="156" y="170" width="48" height="8" rx="2"/><rect x="208" y="170" width="22" height="8" rx="2"/><rect x="234" y="170" width="22" height="8" rx="2"/><rect x="260" y="170" width="22" height="8" rx="2"/></g><g class="fl1"><rect x="14" y="82" width="52" height="30" rx="8" fill="#fff"/><rect x="14" y="82" width="52" height="30" rx="8" fill="none" stroke="#c9cffa" stroke-width="2"/><text x="40" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2250" font-family="system-ui,sans-serif">Ctrl</text><rect x="296" y="108" width="40" height="40" rx="10" fill="#fff"/><text x="316" y="135" text-anchor="middle" font-size="20" font-weight="800" fill="#1b2250" font-family="system-ui,sans-serif">C</text><circle cx="292" cy="30" r="22" fill="#ffc928" stroke="#0b0f1e" stroke-width="4"/><text x="292" y="39" text-anchor="middle" font-size="26" font-weight="800" fill="#0b0f1e" font-family="system-ui,sans-serif">?</text><circle cx="62" cy="40" r="17" fill="#22c55e" stroke="#0b0f1e" stroke-width="4"/><path d="M54 40l6 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+    <h1>Computer Quiz</h1>
+    <p>প্রতিদিন একটা প্রশ্ন, প্রতিদিন নতুন কিছু শেখা</p>
+    <div class="chips"><span>✅ একদম ফ্রি</span><span>📅 প্রতিদিন নতুন প্রশ্ন</span><span>🏆 লিডারবোর্ড</span></div>
+    <button class="gbtn" id="gbtn" type="button">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Google দিয়ে লগইন
+    </button>
   </section>
 
   <section id="profile" class="card" hidden>
-    <h3 style="margin-top:0">আপনার তথ্য দিন (একবারই)</h3>
-    <label>নাম</label><input id="p_name" autocomplete="name">
-    <label>মোবাইল নম্বর (১০ সংখ্যা)</label><input id="p_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel">
-    <p class="res" style="font-size:13px">নম্বরটা শুধু অ্যাপের মালিক দেখবেন, নতুন প্রশ্ন বা খবর জানানোর জন্য।</p>
-    <button class="main" id="p_save" type="button">জমা দিন</button>
+    <h2>👋 স্বাগতম!</h2>
+    <p class="sub">শুধু একবারই এই তথ্য দিতে হবে</p>
+    <label for="p_name">আপনার নাম</label><input id="p_name" autocomplete="name">
+    <label for="p_ph">মোবাইল নম্বর (১০ সংখ্যা)</label><input id="p_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel">
+    <p class="res" style="font-size:13px;margin-top:10px">নম্বরটা শুধু অ্যাপের মালিক দেখবেন, নতুন প্রশ্নের খবর জানানোর জন্য।</p>
+    <button class="main" id="p_save" type="button">জমা দিন ➜</button>
   </section>
 
   <section id="play" class="card" hidden>
-    <div class="count" id="dt"></div>
+    <span class="badge">📅 আজকের প্রশ্ন</span> <span class="res" id="dt" style="font-size:13px"></span>
     <div class="q" id="q"></div>
     <div id="opts"></div>
     <div class="exp" id="exp" hidden></div>
   </section>
 
-  <section id="none" class="card" hidden>
-    <p class="res">আজকের প্রশ্ন এখনো আসেনি। একটু পরে আবার দেখুন 🙂</p>
+  <section id="none" class="card hero" hidden>
+    <div style="font-size:54px">⏳</div>
+    <h2>আজকের প্রশ্ন এখনো আসেনি</h2>
+    <p class="sub">একটু পরে আবার দেখুন, নতুন প্রশ্ন আসছে!</p>
   </section>
 
-  <section id="admin" class="card" hidden>
-    <h3 style="margin-top:0">🛠 শুধু আপনি দেখছেন: প্রশ্ন দিন</h3>
+  <section id="admin" class="card adm" hidden>
+    <h2>🛠 শুধু আপনি দেখছেন</h2>
+    <p class="sub">এখান থেকে প্রশ্ন দিন আর সবার ফলাফল দেখুন</p>
     <label>তারিখ</label><input id="a_date" type="date">
     <label>প্রশ্ন</label><textarea id="a_q" rows="3" placeholder="প্রশ্ন লিখুন"></textarea>
     <label>অপশন ১</label><input id="a_o0">
@@ -80,21 +136,21 @@ label{color:var(--mut);font-size:14px}
     <select id="a_c"><option value="0">অপশন ১</option><option value="1">অপশন ২</option><option value="2">অপশন ৩</option><option value="3">অপশন ৪</option></select>
     <label>ব্যাখ্যা (ঐচ্ছিক)</label><input id="a_e">
     <button class="main" id="a_save" type="button">প্রশ্ন সেভ করুন</button>
-    <div class="res" id="a_msg"></div>
+    <div class="res" id="a_msg" style="margin-top:8px"></div>
     <h3>সদস্য (<span id="m_cnt">0</span> জন)</h3>
     <label>SMS-এর লেখা</label><textarea id="m_txt" rows="2">আজকের Computer Quiz-এর প্রশ্ন এসে গেছে! অ্যাপ খুলে উত্তর দিন।</textarea>
     <a class="main" id="m_all" href="#">📲 সবাইকে SMS (ফোনের মেসেজ অ্যাপে খুলবে)</a>
-    <div style="overflow-x:auto"><table id="t_mem"></table></div>
+    <div style="overflow-x:auto;margin-top:10px"><table id="t_mem"></table></div>
     <h3>আজকের উত্তর</h3>
     <div id="a_today" class="res"></div>
     <div style="overflow-x:auto"><table id="t_today"></table></div>
-    <h3>লিডারবোর্ড (মোট ঠিক উত্তর)</h3>
+    <h3>🏆 লিডারবোর্ড (মোট ঠিক উত্তর)</h3>
     <div style="overflow-x:auto"><table id="t_lead"></table></div>
     <button class="main sec" id="a_ref" type="button">রিফ্রেশ</button>
   </section>
 
-  <button class="main sec" id="out" type="button" hidden>লগআউট</button>
   <p id="err" class="warn" hidden></p>
+  <div class="foot">Computer Quiz · Jit Computer Academy</div>
 </main>
 
 <script type="module">
@@ -113,7 +169,18 @@ const ADMIN_EMAIL = "jitkumarm334@gmail.com"; // আপনার Gmail
 /* ============================================================ */
 
 const $ = id => document.getElementById(id);
-const show = ids => { $("ld").hidden = true; ["login","profile","play","none","admin"].forEach(s => $(s).hidden = !ids.includes(s)); };
+setTimeout(() => { if (!$("ld").hidden) $("ldt").textContent = "নেট ধীর, তাই একটু দেরি হচ্ছে। অপেক্ষা করুন…"; }, 6000);
+setTimeout(() => { if (!$("ld").hidden) { $("ldt").textContent = "নেট খুব ধীর বা বন্ধ। নেট চেক করে আবার চেষ্টা করুন।"; $("retry").hidden = false; } }, 20000);
+$("retry").onclick = () => location.reload();
+const STEP = {login:1, profile:2, play:3, none:3};
+const show = ids => {
+  $("ld").hidden = true;
+  ["login","profile","play","none","admin"].forEach(s => $(s).hidden = !ids.includes(s));
+  const st = STEP[ids[0]] || 0;
+  $("steps").hidden = !st;
+  document.querySelectorAll(".step").forEach(e => { const n = +e.dataset.n; e.classList.toggle("on", n === st); e.classList.toggle("done", n < st); });
+  $("out").hidden = ids[0] === "login" || !ids.length;
+};
 const err = m => { $("err").textContent = m; $("err").hidden = !m; };
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
@@ -141,7 +208,6 @@ $("out").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, async u => {
   user = u; err("");
-  $("out").hidden = !u;
   if (!u) { show(["login"]); return; }
   isAdmin = u.email === ADMIN_EMAIL;
   $("a_date").value = today();
@@ -179,7 +245,10 @@ async function loadToday() {
   const idxs = shuffle([0,1,2,3].filter(i => Q.o[i]));
   idxs.forEach(oi => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "opt"; b.textContent = Q.o[oi]; b.dataset.i = oi;
+    b.type = "button"; b.className = "opt"; b.dataset.i = oi;
+    const lt = document.createElement("span"); lt.className = "lt"; lt.textContent = ["ক","খ","গ","ঘ"][box.children.length] || "•";
+    const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = Q.o[oi];
+    b.append(lt, tx);
     b.onclick = () => answer(Q, oi, d);
     box.appendChild(b);
   });
@@ -198,8 +267,10 @@ function answer(Q, oi, d) {
 function reveal(Q, oi, already) {
   [...$("opts").children].forEach(b => {
     const o = +b.dataset.i; b.disabled = true;
-    if (o === Q.c) b.classList.add("ok"); else if (o === oi) b.classList.add("bad");
+    if (o === Q.c) { b.classList.add("ok"); b.querySelector(".lt").textContent = "✓"; }
+    else if (o === oi) { b.classList.add("bad"); b.querySelector(".lt").textContent = "✗"; }
   });
+  $("exp").className = "exp " + (oi === Q.c ? "good" : "wrong");
   $("exp").textContent = (already ? "আপনি আজ আগেই উত্তর দিয়েছেন। " : "") + (oi === Q.c ? "✅ ঠিক! " : "❌ ভুল! ঠিক উত্তর: " + Q.o[Q.c] + "। ") + (Q.e || "") + " কাল আবার আসুন!";
   $("exp").hidden = false;
 }
