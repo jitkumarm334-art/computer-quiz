@@ -101,6 +101,8 @@ select{background:#fff;border:1.5px solid #b7c6f3;border-radius:14px;padding:0 1
 .tile i{font-style:normal;display:block;width:100%;background:#fff;color:#0f1a4a;border-radius:20px;padding:6px 4px;font-size:13px;font-weight:800}
 .t1{background:linear-gradient(160deg,#38bdf8,#1d4ed8)}.t2{background:linear-gradient(160deg,#4ade80,#15a34a)}.t3{background:linear-gradient(160deg,#c084fc,#6d28d9)}
 .t4{background:linear-gradient(160deg,#fb923c,#ea580c)}.t5{background:linear-gradient(160deg,#fb7185,#be123c)}.t6{background:linear-gradient(160deg,#2dd4bf,#0f766e)}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);top:0;width:100%;max-width:480px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16a34a;color:#fff;padding:10px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}.updbar[hidden]{display:none}.updbar button{border:0;border-radius:18px;background:#fff;color:#15803d;font-weight:800;padding:8px 14px;font-size:15px}
+.livecard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:14px 14px 0;border:0;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;background:linear-gradient(120deg,#dc2626,#f97316);box-shadow:0 8px 18px rgba(220,38,38,.3)}.livecard b{display:block;font-size:18px}.livecard span{font-size:14px;font-weight:700}.livecard i{font-style:normal;font-size:30px;font-weight:800}
 .notice{display:flex;align-items:center;gap:12px;background:#fff6d6;border:1.5px solid #f3d37a;border-radius:18px;padding:12px 14px;margin:14px 14px 10px}
 .notice b{color:#dc2626;display:block;font-size:15px}.notice span{font-size:14px;font-weight:600}.notice i{font-size:30px;font-style:normal}
 .dream{margin:10px 14px 0;text-align:center;background:linear-gradient(180deg,#0a2fa8,#0b2a9a);color:#fff;border-radius:18px;padding:12px;font-style:italic;font-weight:700}
@@ -239,6 +241,7 @@ summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:16px}
     <section id="v_certs" class="view" hidden></section>
     <section id="v_rewards" class="view" hidden></section>
     <section id="v_help" class="view" hidden></section>
+    <section id="v_exam" class="view" hidden></section>
     <section id="v_settings" class="view" hidden></section>
     <section id="v_admin" class="view" hidden></section>
   </div>
@@ -248,6 +251,7 @@ summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:16px}
   <div class="foot">Jit Learning Live · Jit Computer Academy</div>
 </main>
 
+<div id="updbar" class="updbar" hidden><span>🔄 নতুন আপডেট এসেছে!</span><button id="upd_btn" type="button">Update করুন</button></div>
 <nav class="nav" id="nav" hidden>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
   <button type="button" data-go="courses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>My Courses</button>
@@ -263,7 +267,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s&&!s.hidden&&!
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, EmailAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut, signInWithEmailAndPassword, sendPasswordResetEmail, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, addDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, addDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== Firebase config, অ্যাডমিন Gmail আর সাপোর্ট নম্বর ====== */
 const firebaseConfig = {
@@ -303,7 +307,17 @@ const splashMin = new Promise(r => setTimeout(r, 4000));
 async function hideSplash() { await splashMin; const s = $("splash"); s.classList.add("out"); setTimeout(() => { s.hidden = true; }, 500); }
 setTimeout(() => { if (!$("splash").classList.contains("out")) $("sp_msg").textContent = "নেট ধীর, তাই একটু দেরি হচ্ছে। অপেক্ষা করুন…"; }, 8000);
 $("retry").onclick = () => location.reload();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  const hadCtl = !!navigator.serviceWorker.controller; let shown = false;
+  const showUpd = () => { if (shown) return; shown = true; $("updbar").hidden = false; };
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtl) showUpd(); });
+  $("upd_btn").onclick = () => { $("upd_btn").disabled = true; $("upd_btn").textContent = "আপডেট হচ্ছে…"; location.reload(); };
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    const chk = () => reg.update().catch(() => {});
+    setInterval(chk, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); });
+  }).catch(() => {});
+}
 
 function pre(which) {   // login | profile | none
   $("app").hidden = true; $("nav").hidden = true;
@@ -323,7 +337,7 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache() });
 
 let user = null, isAdmin = false, me = null, QT = null;
-const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "", bank: [] };
+const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "", bank: [], exams: [] };
 const F = { courses: "all", adm: "all" };
 
 /* ---- login ---- */
@@ -392,13 +406,15 @@ async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
 
 /* ---- data ---- */
 async function loadAll() {
-  const [c, l, p, a, n, bk] = await Promise.all([
+  const [c, l, p, a, n, bk, ex] = await Promise.all([
     getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
     getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
     getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
     getDoc(doc(db, "settings", "notice")).catch(() => null),
-    getDocs(collection(db, "questions")).catch(() => ({ docs: [] }))
+    getDocs(collection(db, "questions")).catch(() => ({ docs: [] })),
+    getDocs(collection(db, "exams")).catch(() => ({ docs: [] }))
   ]);
+  S.exams = ex.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt));
   S.bank = bk.docs.filter(d => d.data().bank).map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.id < y.id ? -1 : 1));
   S.courses = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.order || 0) - (y.order || 0));
   S.lessons = l.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -428,15 +444,15 @@ async function logAttempt(type, title, score, total, detail) {
 }
 
 /* ---- navigation ---- */
-const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "settings", "admin"];
-const NAVMAP = { lesson: "courses", quiz: "home", certs: "result", rewards: "home", help: "home" };
+const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "exam", "settings", "admin"];
+const NAVMAP = { lesson: "courses", quiz: "home", certs: "result", rewards: "home", help: "home", exam: "home" };
 function go(v, arg) {
   err(""); ok(""); if (QT) { clearInterval(QT); QT = null; }
   VIEWS.forEach(x => $("v_" + x).hidden = x !== v);
   const on = NAVMAP[v] || v;
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === on));
   window.scrollTo(0, 0);
-  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, settings: rSettings, admin: rAdmin })[v](arg);
+  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, exam: rExam, settings: rSettings, admin: rAdmin })[v](arg);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 function header(v, back) {
@@ -464,6 +480,8 @@ function rHome() {
     const x = el("button", "tile " + c); x.type = "button"; x.append(el("span", "ic", ic), el("span", "", t), el("i", "", b + " ›")); x.onclick = () => go(to); tiles.append(x);
   });
   v.append(tiles);
+  const ue = S.exams.find(e => exSt(e) !== "over") || S.exams[0];
+  if (ue) { const s0 = exSt(ue), lc = el("button", "livecard"); lc.type = "button"; const li = el("div"); li.append(el("b", "", "🏆 Live Exam · ₹" + ue.fee), el("span", "", s0 === "live" ? "🔴 এখন চলছে! যোগ দিন" : s0 === "soon" ? "শুরু " + fmtDT(tms(ue.startsAt)) : "শেষ হয়েছে · ফলাফল দেখুন")); lc.append(li, el("i", "", "›")); lc.onclick = () => go("exam"); v.append(lc); }
   const n = el("div", "notice"); const nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); v.append(n);
   const d = el("div", "dream"); d.innerHTML = "★ Dream Big... <span>Learn More...</span> ★"; v.append(d);
 }
@@ -697,6 +715,105 @@ async function rRewards() {
     arr.forEach((x, i) => { const r = el("div", "rk" + (x.uid === user.uid ? " me" : "")); r.append(el("div", "n", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)), el("div", "nm", x.name || "-"), el("span", "bdg", "⭐ " + (x.points || 0))); lc.append(r); });
   } catch (e) { lc.textContent = ""; lc.append(el("p", "sub", "লোড করা যায়নি।")); }
 }
+/* ---- Live Exam (পেইড, সময় ধরে) ---- */
+const fmtDT = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+const exSt = e => { const n = Date.now(); return n < tms(e.startsAt) ? "soon" : n <= tms(e.endsAt) ? "live" : "over"; };
+async function loadExams() {
+  try { const r = await getDocs(collection(db, "exams")); S.exams = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt)); } catch (e) { S.exams = []; }
+}
+async function rExam(id) {
+  const v = $("v_exam"); header(v, true); pageTitle(v, "Live Exam");
+  const pg = el("div", "pg"); v.append(pg); pg.append(el("p", "sub", "লোড হচ্ছে…"));
+  await loadExams(); if ($("v_exam").hidden) return; pg.textContent = "";
+  if (!S.exams.length) { const c = el("div", "card"); c.append(el("h3", "", "🏆 লাইভ পরীক্ষা"), el("p", "sub", "এখন কোনো লাইভ পরীক্ষা নেই। নতুন পরীক্ষা এলে হোমে জানানো হবে।")); pg.append(c); return; }
+  for (const e of S.exams.slice(0, 6)) { const c = el("div", "card"); pg.append(c); await drawExam(c, e); }
+}
+async function drawExam(c, e) {
+  if (QT) { clearInterval(QT); QT = null; }
+  c.textContent = "";
+  const st = exSt(e), s = tms(e.startsAt), f = tms(e.endsAt);
+  c.append(el("h3", "", "🏆 " + e.title), el("p", "sub", "💰 ফি ₹" + e.fee + " · 🕒 শুরু " + fmtDT(s) + " · শেষ " + fmtDT(f) + " · " + e.count + "টা প্রশ্ন"));
+  if (e.note) c.append(el("p", "sub", e.note));
+  let en = null, ans = null;
+  try { const g = await getDoc(doc(db, "entries", e.id + "_" + user.uid)); if (g.exists()) en = g.data(); } catch (x) {}
+  try { const g = await getDoc(doc(db, "examAns", e.id + "_" + user.uid)); if (g.exists()) ans = g.data(); } catch (x) {}
+  const msg = (t, cls) => { const m = el("div", "exp " + (cls || "")); m.textContent = t; c.append(m); return m; };
+  const redo = lbl => { const b = el("button", "btn gray", lbl); b.type = "button"; b.onclick = async () => { try { await deleteDoc(doc(db, "entries", e.id + "_" + user.uid)); } catch (x) { err("মোছা যায়নি।"); return; } drawExam(c, e); }; c.append(b); };
+  if (st === "over") return examResult(c, e, en, ans);
+  if (!en) {
+    const how = el("div", "exp");
+    how.append(el("b", "", "অংশ নিতে ₹" + e.fee + " পাঠান:"), el("br"));
+    how.append(document.createTextNode((e.upi ? "UPI ID: " + e.upi + " · " : "") + "ফোন/UPI নম্বর: " + SUPPORT_PHONE + ". পেমেন্ট হলে নিচে Transaction ID (UTR) লিখে জমা দিন। অ্যাডমিন মিলিয়ে চালু করে দেবেন।"));
+    c.append(how);
+    if (e.upi) { const a = el("a", "btn gr", "📲 UPI অ্যাপে ₹" + e.fee + " পাঠান"); a.href = "upi://pay?pa=" + encodeURIComponent(e.upi) + "&pn=" + encodeURIComponent("Jit Computer Academy") + "&am=" + encodeURIComponent(e.fee) + "&cu=INR&tn=" + encodeURIComponent("Exam fee"); c.append(a); }
+    const fl = el("div", "field"), inp = document.createElement("input"); inp.placeholder = "Transaction ID / UTR (১২ সংখ্যা)"; inp.setAttribute("aria-label", "Transaction ID"); fl.append(inp); c.append(fl);
+    const b = el("button", "btn", "✅ পেমেন্ট করেছি, জমা দিন"); b.type = "button";
+    b.onclick = async () => {
+      const u = inp.value.trim(); if (!/^[A-Za-z0-9]{8,30}$/.test(u)) { err("Transaction ID ঠিক করে লিখুন (অন্তত ৮টা অক্ষর/সংখ্যা)।"); return; }
+      b.disabled = true;
+      try { await setDoc(doc(db, "entries", e.id + "_" + user.uid), { examId: e.id, uid: user.uid, name: me.name, phone: me.phone || "", utr: u, status: "pending", at: serverTimestamp() }); drawExam(c, e); }
+      catch (x) { err("জমা হয়নি। নেট দেখুন বা পরীক্ষার সময় শেষ হয়েছে কিনা দেখুন।"); b.disabled = false; }
+    };
+    c.append(b); return;
+  }
+  if (en.status === "pending") { msg("⏳ আপনার পেমেন্ট অ্যাডমিন যাচাই করছেন। অনুমোদন হলে এখানে দেখাবে। UTR: " + en.utr); redo("ভুল হলে মুছে আবার দিন"); return; }
+  if (en.status === "rejected") { msg("❌ পেমেন্ট মেলেনি। সঠিক Transaction ID দিয়ে আবার জমা দিন।", "wrong"); redo("আবার জমা দিন"); return; }
+  if (ans) { msg("✅ আপনার উত্তর জমা হয়েছে। পরীক্ষা শেষ হলে ফলাফল আর র‍্যাঙ্ক এখানে আসবে।", "good"); return; }
+  if (st === "soon") {
+    const m = msg("✅ আপনি অনুমোদিত। প্রশ্ন শুরুর সময়ের আগে কেউ দেখতে পাবে না।", "good"), cd = el("h3", "", ""); c.append(cd);
+    const tick = () => { const left = Math.max(0, Math.round((s - Date.now()) / 1000)); if (left <= 0) { clearInterval(QT); QT = null; drawExam(c, e); return; } const h = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60), se = left % 60; cd.textContent = "⏱ শুরু হতে বাকি " + (h ? h + " ঘণ্টা " : "") + mi + " মিনিট " + se + " সেকেন্ড"; };
+    tick(); QT = setInterval(tick, 1000); return;
+  }
+  msg("🔴 পরীক্ষা চলছে! শেষ হবে " + fmtDT(f) + "। সময় শেষে নিজে থেকেই জমা হবে।", "good");
+  const b = el("button", "btn gr", "▶ পরীক্ষা শুরু করুন"); b.type = "button"; b.onclick = () => runExam(e); c.append(b);
+}
+async function runExam(e) {
+  let qs;
+  try { const g = await getDoc(doc(db, "examQ", e.id)); qs = g.data().qs; } catch (x) { err("প্রশ্ন আনা যায়নি। নেট দেখুন, তারপর আবার চাপুন।"); return; }
+  const v = $("v_exam"), n = qs.length, end = tms(e.endsAt), choice = qs.map(() => -1), ord = qs.map(q => shuffle([0, 1, 2, 3].filter(k => q.o[k])));
+  let i = 0, done = false, sending = false;
+  header(v, () => { if (confirm("এখন বেরোলে উত্তর জমা হবে না, তবে সময় চলতে থাকবে। বেরোবেন?")) go("exam"); }); pageTitle(v, e.title);
+  const pg = el("div", "pg"); v.append(pg); const st = el("div", "stat"), body = el("div"); pg.append(st, body);
+  const left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  let tmEl = null;
+  function stats() { st.textContent = ""; const a = el("div"), b = el("div"), c2 = el("div"); a.append(el("small", "", "💰 Live Exam"), el("b", "", "₹" + e.fee)); tmEl = el("b", "red", fmt(left())); b.append(el("small", "", "⏱ Time Left"), tmEl); c2.append(el("small", "", "✅ Questions"), el("b", "", (i + 1) + " / " + n)); st.append(a, b, c2); }
+  async function submit() {
+    if (done || sending) return; sending = true; if (QT) { clearInterval(QT); QT = null; }
+    try { await setDoc(doc(db, "examAns", e.id + "_" + user.uid), { examId: e.id, uid: user.uid, name: me.name, choices: choice, at: serverTimestamp() }); done = true; go("exam"); ok("✅ উত্তর জমা হয়েছে। পরীক্ষা শেষে ফলাফল আসবে।"); }
+    catch (x) { sending = false; err("জমা হয়নি! নেট দেখে আবার 'জমা দিন' চাপুন। সময় শেষ হলে আর জমা হবে না।"); }
+  }
+  function draw() {
+    stats(); body.textContent = ""; const q = qs[i];
+    const qc = el("div", "qc"); qc.append(el("div", "qn", "Q." + (i + 1)), el("h3", "", q.q)); body.append(qc);
+    ord[i].forEach((oi, pos) => { const b = optBtn(q.o[oi], pos); if (choice[i] === oi) { b.classList.add("sel"); b.lastChild.textContent = "✓"; } b.onclick = () => { choice[i] = oi; draw(); }; body.append(b); });
+    const nv = el("div", "nvr"), pv = el("button", "btn", "‹ Previous"); pv.type = "button"; pv.disabled = i === 0; pv.onclick = () => { i--; draw(); };
+    const nx = el("button", "btn" + (i === n - 1 ? " gr" : ""), i === n - 1 ? "Submit ✔" : "Next ›"); nx.type = "button";
+    nx.onclick = () => { if (i === n - 1) { if (choice.includes(-1) && !confirm("কিছু প্রশ্নের উত্তর দেননি। তবুও জমা দেবেন?")) return; submit(); } else { i++; draw(); } };
+    nv.append(pv, nx); body.append(nv);
+  }
+  QT = setInterval(() => { const s = left(); if (tmEl) tmEl.textContent = fmt(s); if (s <= 3) submit(); }, 1000);
+  draw();
+}
+async function examResult(c, e, en, ans) {
+  const wait = el("p", "sub", "ফলাফল আনা হচ্ছে…"); c.append(wait);
+  let key = null, qs = null;
+  try { const g = await getDoc(doc(db, "examKey", e.id)); if (g.exists()) key = g.data().c; } catch (x) {}
+  if (ans) { try { const g = await getDoc(doc(db, "examQ", e.id)); if (g.exists()) qs = g.data().qs; } catch (x) {} }
+  let res = []; try { const r = await getDocs(query(collection(db, "examRes"), where("examId", "==", e.id))); res = r.docs.map(d => d.data()).sort((a, b) => b.score - a.score || a.at - b.at); } catch (x) {}
+  wait.remove();
+  if (en && en.status === "approved" && !ans) c.append(el("div", "exp wrong", "আপনি এই পরীক্ষায় উত্তর জমা দেননি।"));
+  if (ans && key) {
+    const sc = key.reduce((s, k, j) => s + (ans.choices[j] === k ? 1 : 0), 0), box = el("div", "exp good"); box.textContent = "🎯 আপনার স্কোর: " + sc + " / " + key.length + " (ঠিক " + sc + ", ভুল " + (key.length - sc) + ")"; c.append(box);
+    if (qs) { const dt = el("details"); dt.append(el("summary", "", "📊 প্রতিটা প্রশ্নের উত্তর দেখুন")); qs.forEach((q, j) => { const good = ans.choices[j] === key[j]; dt.append(el("p", "", (j + 1) + ". " + q.q), el("p", "sub", (good ? "✅ " : "❌ ") + "আপনার: " + (ans.choices[j] >= 0 ? q.o[ans.choices[j]] : "দেননি") + (good ? "" : " · ঠিক: " + q.o[key[j]]))); }); c.append(dt); }
+  } else if (ans) c.append(el("p", "sub", "ফলাফল এখনো প্রকাশ হয়নি। একটু পরে দেখুন।"));
+  if (res.length) {
+    c.append(el("h3", "", "🏅 র‍্যাঙ্ক তালিকা"));
+    res.slice(0, 10).forEach((r, k) => { const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", (k + 1) + ". " + r.name + (r.uid === user.uid ? " (আপনি)" : "")), el("span", "", r.score + " / " + r.total)); row.append(mid); c.append(row); });
+    const my = res.findIndex(r => r.uid === user.uid); if (my >= 10) c.append(el("p", "sub", "আপনার র‍্যাঙ্ক: " + (my + 1) + " / " + res.length));
+  } else c.append(el("p", "sub", "র‍্যাঙ্ক তালিকা শিগগিরই প্রকাশ হবে।"));
+}
+
 function rHelp() {
   const v = $("v_help"); header(v, true); pageTitle(v, "Help & Support");
   const pg = el("div", "pg"); v.append(pg); const c = el("div", "card"); pg.append(c);
@@ -799,7 +916,19 @@ function drawAdmin() {
 }
 function manage(v) {
   const w = el("div"); w.innerHTML = `
-  <details open><summary>📚 প্রশ্ন ব্যাংক (শুধু প্রশ্ন + অপশন + সঠিক নম্বর দিন)</summary>
+  <details open><summary>🏆 লাইভ পরীক্ষা (ফি নিয়ে, সময় ধরে)</summary>
+    <p class="sub" style="margin-top:0">শুরুর সময়ের আগে প্রশ্ন বা উত্তর কেউ দেখতে পাবে না (Rules আটকে রাখবে)। ছাত্র UPI-তে ফি দিয়ে UTR জমা দেবে, আপনি অনুমোদন করলে তবেই পরীক্ষা দিতে পারবে।</p>
+    <label for="ex_title">পরীক্ষার নাম</label><div class="field" style="margin-top:0"><input id="ex_title" placeholder="যেমন: রবিবারের কম্পিউটার কুইজ"></div>
+    <label for="ex_fee">ফি (টাকা)</label><div class="field" style="margin-top:0"><input id="ex_fee" type="number" inputmode="numeric" value="10"></div>
+    <label for="ex_upi">আপনার UPI ID (ঐচ্ছিক, যেমন name@upi)</label><div class="field" style="margin-top:0"><input id="ex_upi" autocapitalize="off" placeholder="খালি রাখলে শুধু ফোন নম্বর দেখাবে"></div>
+    <label for="ex_start">শুরুর তারিখ ও সময়</label><div class="field" style="margin-top:0"><input id="ex_start" type="datetime-local"></div>
+    <label for="ex_dur">পরীক্ষা চলবে (মিনিট)</label><div class="field" style="margin-top:0"><input id="ex_dur" type="number" inputmode="numeric" value="30"></div>
+    <label for="ex_note">ছাত্রদের জন্য নোট (ঐচ্ছিক)</label><div class="field" style="margin-top:0"><input id="ex_note" placeholder="যেমন: প্রাইজ, নিয়ম"></div>
+    <label for="ex_q">প্রশ্ন (প্রতি লাইনে একটা)</label><div class="box"><textarea id="ex_q" rows="7" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
+    <button class="btn" id="ex_save" type="button">পরীক্ষা তৈরি করুন</button><div class="res" id="ex_msg" style="margin-top:8px"></div>
+    <h3 style="margin-top:14px">সব পরীক্ষা</h3><div id="ex_list"></div>
+  </details>
+  <details><summary>📚 প্রশ্ন ব্যাংক (শুধু প্রশ্ন + অপশন + সঠিক নম্বর দিন)</summary>
     <p class="sub" style="margin-top:0">প্রতি লাইনে একটা প্রশ্ন। ছাত্ররা Quiz &amp; Test আর আজকের প্রশ্নে এগুলো নিজে থেকেই পাবে, উত্তর নিজে থেকেই মিলে যাবে।</p>
     <div class="box"><textarea id="b_txt" rows="8" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
     <button class="btn" id="b_save" type="button">সব প্রশ্ন সেভ করুন</button><div class="res" id="b_msg" style="margin-top:8px"></div>
@@ -853,6 +982,7 @@ function manage(v) {
     const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.onclick = () => delLesson(l);
     row.append(mid, e, d); L.append(row);
   });
+  $("ex_save").onclick = saveExam; drawExamAdmin();
   $("b_cnt").textContent = "ব্যাংকে মোট প্রশ্ন: " + S.bank.length;
   S.bank.slice(-30).reverse().forEach(q => { const r = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", q.q), el("span", "", "✔ " + (q.o[q.c] || ""))); const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.setAttribute("aria-label", "মুছুন"); d.onclick = async () => { if (!confirm("এই প্রশ্ন মুছবেন?")) return; try { await deleteDoc(doc(db, "questions", q.id)); await loadAll(); drawAdmin(); } catch (e) { err("মোছা যায়নি।"); } }; r.append(mid, d); $("b_list").append(r); });
   $("b_save").onclick = async () => {
@@ -884,6 +1014,63 @@ function manage(v) {
   const lt = $("t_lead"); th(lt, ["নাম", "ঠিক", "মোট"]);
   Object.values(lead).sort((x, y) => y.ok - x.ok || x.n - y.n).forEach(Lr => { const r = lt.insertRow(); cell(r, Lr.name); cell(r, Lr.ok); cell(r, Lr.n); });
 }
+function drawExamAdmin() {
+  const box = $("ex_list"); if (!box) return; box.textContent = "";
+  if (!S.exams.length) box.append(el("p", "sub", "এখনো কোনো পরীক্ষা নেই।"));
+  S.exams.forEach(e => {
+    const c = el("div", "card"), st = exSt(e); box.append(c);
+    c.append(el("h3", "", e.title), el("p", "sub", (st === "soon" ? "⏳ আসছে" : st === "live" ? "🔴 চলছে" : "✔ শেষ") + " · ₹" + e.fee + " · " + fmtDT(tms(e.startsAt)) + " → " + fmtDT(tms(e.endsAt)) + " · " + e.count + "টা প্রশ্ন"));
+    const out = el("div"); const mk = (t, f, cls) => { const b = el("button", "btn sm " + (cls || "gray"), t); b.type = "button"; b.onclick = f; c.append(b); return b; };
+    mk("👥 এন্ট্রি / পেমেন্ট", async () => {
+      out.textContent = "লোড হচ্ছে…";
+      try {
+        const r = await getDocs(query(collection(db, "entries"), where("examId", "==", e.id))), as = await getDocs(query(collection(db, "examAns"), where("examId", "==", e.id)));
+        const done = new Set(as.docs.map(d => d.data().uid)); out.textContent = "";
+        const rows = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
+        out.append(el("p", "res", "মোট " + rows.length + " জন · অনুমোদিত " + rows.filter(x => x.status === "approved").length + " · উত্তর জমা " + as.docs.length + " · সংগ্রহ ₹" + rows.filter(x => x.status === "approved").length * e.fee));
+        rows.forEach(x => {
+          const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", x.name + " · " + (x.phone || "")), el("span", "", "UTR: " + x.utr + " · " + (x.status === "approved" ? "✅ অনুমোদিত" : x.status === "rejected" ? "❌ বাতিল" : "⏳ অপেক্ষা") + (done.has(x.uid) ? " · উত্তর দিয়েছে" : ""))); row.append(mid);
+          const setS = async s => { try { await setDoc(doc(db, "entries", x.id), { status: s }, { merge: true }); ok("হয়েছে।"); return true; } catch (z) { err("হয়নি। অ্যাডমিন Gmail আর Rules দেখুন।"); return false; } };
+          if (x.status !== "approved") { const a = el("button", "btn sm", "✔ অনুমোদন"); a.type = "button"; a.onclick = async () => { if (!(await setS("approved"))) return; x.status = "approved"; mid.lastChild.textContent = "UTR: " + x.utr + " · ✅ অনুমোদিত"; a.remove(); }; row.append(a); }
+          if (x.status === "pending") { const b = el("button", "btn sm gray", "✖"); b.type = "button"; b.setAttribute("aria-label", "বাতিল"); b.onclick = async () => { if (!(await setS("rejected"))) return; x.status = "rejected"; mid.lastChild.textContent = "UTR: " + x.utr + " · ❌ বাতিল"; b.remove(); }; row.append(b); }
+          out.append(row);
+        });
+      } catch (z) { out.textContent = "লোড হয়নি। Rules দেখুন।"; }
+    });
+    mk("🏁 রেজাল্ট প্রকাশ", async () => {
+      if (Date.now() <= tms(e.endsAt)) { err("পরীক্ষা শেষ হওয়ার পরে রেজাল্ট প্রকাশ করা যাবে।"); return; }
+      out.textContent = "হিসাব হচ্ছে…";
+      try {
+        const kg = await getDoc(doc(db, "examKey", e.id)), key = kg.data().c, as = await getDocs(query(collection(db, "examAns"), where("examId", "==", e.id))); let n = 0;
+        for (const d of as.docs) { const a = d.data(), sc = key.reduce((s, k, j) => s + (a.choices[j] === k ? 1 : 0), 0); await setDoc(doc(db, "examRes", e.id + "_" + a.uid), { examId: e.id, uid: a.uid, name: a.name, score: sc, total: key.length, at: tms(a.at) }); n++; }
+        out.textContent = "✅ " + n + " জনের রেজাল্ট প্রকাশ হয়েছে। ছাত্ররা র‍্যাঙ্ক দেখতে পাবে।";
+      } catch (z) { out.textContent = "প্রকাশ হয়নি। Rules-এ examRes যোগ করেছেন কিনা দেখুন।"; }
+    }, "gr");
+    mk("🗑 মুছুন", async () => {
+      if (!confirm("এই পরীক্ষা মুছবেন? প্রশ্ন আর উত্তরের চাবি মুছে যাবে।")) return;
+      try { await deleteDoc(doc(db, "exams", e.id)); await deleteDoc(doc(db, "examQ", e.id)); await deleteDoc(doc(db, "examKey", e.id)); await loadExams(); drawExamAdmin(); } catch (z) { err("মোছা যায়নি।"); }
+    });
+    c.append(out);
+  });
+}
+async function saveExam() {
+  const t = $("ex_title").value.trim(), fee = Math.max(0, parseInt($("ex_fee").value, 10) || 0), dur = parseInt($("ex_dur").value, 10) || 0, sv = $("ex_start").value, Q = parseQuiz($("ex_q").value), m = $("ex_msg");
+  if (!t) { m.textContent = "পরীক্ষার নাম দিন।"; return; }
+  const sd = new Date(sv); if (!sv || isNaN(sd)) { m.textContent = "শুরুর তারিখ আর সময় দিন।"; return; }
+  if (sd.getTime() < Date.now()) { m.textContent = "শুরুর সময় ভবিষ্যতের হতে হবে।"; return; }
+  if (dur < 5 || dur > 300) { m.textContent = "সময় ৫ থেকে ৩০০ মিনিটের মধ্যে দিন।"; return; }
+  if (!Q.length) { m.textContent = "কোনো সঠিক প্রশ্ন পাইনি। ফরম্যাট: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক নম্বর"; return; }
+  $("ex_save").disabled = true; const id = "e" + Date.now();
+  try {
+    await setDoc(doc(db, "examQ", id), { qs: Q.map(q => ({ q: q.q, o: q.o })) });
+    await setDoc(doc(db, "examKey", id), { c: Q.map(q => q.c) });
+    await setDoc(doc(db, "exams", id), { title: t, fee, upi: $("ex_upi").value.trim(), note: $("ex_note").value.trim(), count: Q.length, startsAt: Timestamp.fromDate(sd), endsAt: Timestamp.fromDate(new Date(sd.getTime() + dur * 60000)), createdAt: serverTimestamp() });
+    m.textContent = "✅ পরীক্ষা তৈরি হয়েছে (" + Q.length + "টা প্রশ্ন)। শুরুর আগে কেউ প্রশ্ন বা উত্তর দেখতে পাবে না।"; $("ex_q").value = ""; $("ex_title").value = "";
+    await loadExams(); drawExamAdmin();
+  } catch (z) { m.textContent = "সেভ হয়নি। অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর নতুন Rules Publish করেছেন কিনা দেখুন।"; }
+  finally { $("ex_save").disabled = false; }
+}
+
 function parseQuiz(t) {
   const out = [];
   t.split("\n").forEach(line => {
