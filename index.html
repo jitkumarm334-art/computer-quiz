@@ -101,10 +101,12 @@ select{background:#fff;border:1.5px solid #b7c6f3;border-radius:14px;padding:0 1
 .tile i{font-style:normal;display:block;width:100%;background:#fff;color:#0f1a4a;border-radius:20px;padding:6px 4px;font-size:13px;font-weight:800}
 .t1{background:linear-gradient(160deg,#38bdf8,#1d4ed8)}.t2{background:linear-gradient(160deg,#4ade80,#15a34a)}.t3{background:linear-gradient(160deg,#c084fc,#6d28d9)}
 .t4{background:linear-gradient(160deg,#fb923c,#ea580c)}.t5{background:linear-gradient(160deg,#fb7185,#be123c)}.t6{background:linear-gradient(160deg,#2dd4bf,#0f766e)}
+.nmodal{position:fixed;inset:0;z-index:80;background:rgba(7,18,70,.62);display:grid;place-items:center;padding:20px}.nmodal[hidden]{display:none}.nmcard{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:24px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);border-top:8px solid #f59e0b;animation:nmpop .35s ease}.nmic{font-size:52px;line-height:1}.nmcard h2{font-size:23px;margin:6px 0 10px;color:#dc2626}.nmcard p{font-size:18px;line-height:1.6;font-weight:600;color:var(--tx);white-space:pre-wrap;word-break:break-word;max-height:48vh;overflow:auto;margin:0 0 18px;text-align:left}@keyframes nmpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);top:0;width:100%;max-width:480px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16a34a;color:#fff;padding:10px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}.updbar[hidden]{display:none}.updbar button{border:0;border-radius:18px;background:#fff;color:#15803d;font-weight:800;padding:8px 14px;font-size:15px}
+.payqr{display:block;width:230px;max-width:80%;margin:10px auto;border-radius:14px;border:2px solid var(--line);background:#fff}.upirow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;margin:6px 0 10px;word-break:break-all}.upirow .btn{margin:0;width:auto}
 .livecard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:14px 14px 0;border:0;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;background:linear-gradient(120deg,#dc2626,#f97316);box-shadow:0 8px 18px rgba(220,38,38,.3)}.livecard b{display:block;font-size:18px}.livecard span{font-size:14px;font-weight:700}.livecard i{font-style:normal;font-size:30px;font-weight:800}
 .notice{display:flex;align-items:center;gap:12px;background:#fff6d6;border:1.5px solid #f3d37a;border-radius:18px;padding:12px 14px;margin:14px 14px 10px}
-.notice b{color:#dc2626;display:block;font-size:15px}.notice span{font-size:14px;font-weight:600}.notice i{font-size:30px;font-style:normal}
+.notice b{color:#dc2626;display:block;font-size:15px}.notice span{white-space:pre-line;font-size:14px;font-weight:600}.notice i{font-size:30px;font-style:normal}
 .dream{margin:10px 14px 0;text-align:center;background:linear-gradient(180deg,#0a2fa8,#0b2a9a);color:#fff;border-radius:18px;padding:12px;font-style:italic;font-weight:700}
 .dream span{color:var(--y)}
 /* nav */
@@ -251,6 +253,7 @@ summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:16px}
   <div class="foot">Jit Learning Live · Jit Computer Academy</div>
 </main>
 
+<div id="nmodal" class="nmodal" hidden role="dialog" aria-modal="true" aria-labelledby="nm_h"><div class="nmcard"><div class="nmic">📢</div><h2 id="nm_h">নতুন নোটিশ</h2><p id="nm_txt"></p><button id="nm_ok" type="button" class="btn">ঠিক আছে ✔</button></div></div>
 <div id="updbar" class="updbar" hidden><span>🔄 নতুন আপডেট এসেছে!</span><button id="upd_btn" type="button">Update করুন</button></div>
 <nav class="nav" id="nav" hidden>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
@@ -277,7 +280,8 @@ const firebaseConfig = {
   appId: "1:221892561911:web:336e6e342fa6a06a4bfcf2"
 };
 const ADMIN_EMAIL = "jitkumarm334@gmail.com";
-const SUPPORT_PHONE = "8670914757";   // Help & Support-এ এই নম্বর দেখাবে
+const SUPPORT_PHONE = "8670914757";
+const DEFAULT_UPI = "8670914757@ptyes";   // পেমেন্টের ডিফল্ট UPI ID   // Help & Support-এ এই নম্বর দেখাবে
 /* ============================================================== */
 
 const $ = id => document.getElementById(id);
@@ -466,6 +470,12 @@ function header(v, back) {
 const pageTitle = (v, t) => v.append(el("div", "pt", t));
 const avatar = (cls) => { const a = el("div", cls || "av"); a.style.background = COLORS[(me.name || "").length % COLORS.length]; if (user.photoURL) { const im = document.createElement("img"); im.src = user.photoURL; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); a.textContent = (me.name || "?").charAt(0).toUpperCase(); }; a.append(im); } else a.textContent = (me.name || "?").charAt(0).toUpperCase(); return a; };
 
+/* ---- Notice popup ---- */
+let noticeShown = false; const NKEY = "jl_seen_notice";
+function showNotice() { if (!S.notice) { ok("এখন কোনো নতুন নোটিশ নেই।"); return; } $("nm_txt").textContent = S.notice; $("nmodal").hidden = false; }
+function maybeNotice() { if (!S.notice) return; let seen = ""; try { seen = localStorage.getItem(NKEY) || ""; } catch (e) {} if (seen !== S.notice) showNotice(); }
+$("nm_ok").onclick = () => { try { localStorage.setItem(NKEY, S.notice); } catch (e) {} $("nmodal").hidden = true; };
+$("nmodal").addEventListener("click", e => { if (e.target.id === "nmodal") $("nm_ok").click(); });
 /* ---- Home ---- */
 function rHome() {
   const v = $("v_home"); header(v, false);
@@ -482,7 +492,7 @@ function rHome() {
   v.append(tiles);
   const ue = S.exams.find(e => exSt(e) !== "over") || S.exams[0];
   if (ue) { const s0 = exSt(ue), lc = el("button", "livecard"); lc.type = "button"; const li = el("div"); li.append(el("b", "", "🏆 Live Exam · ₹" + ue.fee), el("span", "", s0 === "live" ? "🔴 এখন চলছে! যোগ দিন" : s0 === "soon" ? "শুরু " + fmtDT(tms(ue.startsAt)) : "শেষ হয়েছে · ফলাফল দেখুন")); lc.append(li, el("i", "", "›")); lc.onclick = () => go("exam"); v.append(lc); }
-  const n = el("div", "notice"); const nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); v.append(n);
+  const n = el("div", "notice"); const nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); n.style.cursor = "pointer"; n.onclick = () => showNotice(); v.append(n); if (!noticeShown) { noticeShown = true; maybeNotice(); }
   const d = el("div", "dream"); d.innerHTML = "★ Dream Big... <span>Learn More...</span> ★"; v.append(d);
 }
 
@@ -742,10 +752,11 @@ async function drawExam(c, e) {
   if (st === "over") return examResult(c, e, en, ans);
   if (!en) {
     const how = el("div", "exp");
-    how.append(el("b", "", "অংশ নিতে ₹" + e.fee + " পাঠান:"), el("br"));
-    how.append(document.createTextNode((e.upi ? "UPI ID: " + e.upi + " · " : "") + "ফোন/UPI নম্বর: " + SUPPORT_PHONE + ". পেমেন্ট হলে নিচে Transaction ID (UTR) লিখে জমা দিন। অ্যাডমিন মিলিয়ে চালু করে দেবেন।"));
+    how.append(el("b", "", "অংশ নিতে ঠিক ₹" + e.fee + " পাঠান:"), el("br"), document.createTextNode("নিচের QR যেকোনো UPI অ্যাপ (GPay, PhonePe, Paytm) দিয়ে স্ক্যান করুন। একই ফোনে থাকলে QR-এর স্ক্রিনশট নিয়ে অ্যাপের 'গ্যালারি থেকে স্ক্যান' দিয়ে দিন, অথবা নিচের UPI ID কপি করে পাঠান। টাকা পাঠিয়ে Transaction ID (UTR) লিখে জমা দিন। অ্যাডমিন মিলিয়ে চালু করে দেবেন।"));
     c.append(how);
-    if (e.upi) { const a = el("a", "btn gr", "📲 UPI অ্যাপে ₹" + e.fee + " পাঠান"); a.href = "upi://pay?pa=" + encodeURIComponent(e.upi) + "&pn=" + encodeURIComponent("Jit Computer Academy") + "&am=" + encodeURIComponent(e.fee) + "&cu=INR&tn=" + encodeURIComponent("Exam fee"); c.append(a); }
+    const qi = el("img", "payqr"); qi.src = "qr.png"; qi.alt = "UPI QR কোড"; c.append(qi);
+    const uid = e.upi || DEFAULT_UPI, ur = el("div", "upirow"); ur.append(el("span", "", "UPI ID: " + uid));
+    const cp = el("button", "btn gray sm", "📋 কপি"); cp.type = "button"; cp.onclick = async () => { try { await navigator.clipboard.writeText(uid); ok("UPI ID কপি হয়েছে।"); } catch (x) { err("কপি হয়নি। হাতে লিখে নিন: " + uid); } }; ur.append(cp); c.append(ur);
     const fl = el("div", "field"), inp = document.createElement("input"); inp.placeholder = "Transaction ID / UTR (১২ সংখ্যা)"; inp.setAttribute("aria-label", "Transaction ID"); fl.append(inp); c.append(fl);
     const b = el("button", "btn", "✅ পেমেন্ট করেছি, জমা দিন"); b.type = "button";
     b.onclick = async () => {
@@ -934,8 +945,8 @@ function manage(v) {
     <button class="btn" id="b_save" type="button">সব প্রশ্ন সেভ করুন</button><div class="res" id="b_msg" style="margin-top:8px"></div>
     <h3 style="margin-top:14px" id="b_cnt"></h3><div id="b_list"></div>
   </details>
-  <details><summary>📢 Latest Notice (হোমে দেখাবে)</summary>
-    <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="2"></textarea></div>
+  <details><summary>📢 নোটিশ (সবার অ্যাপে বড় পপআপ হয়ে আসবে)</summary>
+    <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="5" placeholder="যেমন: আজ রাত ৮টায় লাইভ পরীক্ষা! ফি ₹১০।"></textarea></div>
     <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
   </details>
   <details><summary>🎬 পাঠ যোগ / সম্পাদনা</summary>
