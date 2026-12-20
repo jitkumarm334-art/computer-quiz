@@ -1,1233 +1,146 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jit Learning Live</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#070b24">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<style>
-:root{--bl:#7c5cff;--bd:#b9a7ff;--nv:#0b1030;--y:#d6ff3d;--tx:#eef1ff;--mut:#9aa6d6;--bg:#070b24;--line:rgba(255,255,255,.12);--g:#22c55e;--gl:rgba(34,197,94,.16);--bad:#fb7185;--badl:rgba(251,113,133,.16);--card:rgba(255,255,255,.07)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#050818;color:var(--tx);font-family:Inter,system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif;display:flex;justify-content:center;line-height:1.45}
-main{width:100%;max-width:480px;min-height:100vh;background:radial-gradient(120% 55% at 50% -8%,#3d22b0 0%,rgba(61,34,176,0) 62%),radial-gradient(70% 35% at 100% 28%,rgba(56,189,248,.16),transparent 70%),linear-gradient(180deg,#0b1038,#070b24 45%,#050818);padding:0 0 120px;position:relative;overflow-x:hidden}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-button{font:inherit;cursor:pointer;color:inherit}
-a{color:inherit}
-[hidden]{display:none!important}
-h1,h2,h3,p{margin:0}
-.pg{padding:0 16px}
-/* splash */
-#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#4a2bd6 0%,#150f5c 50%,#050818 100%);color:#fff;transition:opacity .45s}
-#splash.out{opacity:0;pointer-events:none}
-.sp-in{text-align:center;padding:24px;width:100%;max-width:420px}
-.ringw{position:relative;width:210px;height:210px;margin:0 auto 18px;display:grid;place-items:center}
-.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,#d6ff3d 85%,transparent);animation:spin 1.6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
-.ring2{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(255,255,255,.28);animation:spin 9s linear infinite reverse}
-.sp-logo{width:168px;height:168px;border-radius:50%;animation:pop .9s cubic-bezier(.2,1.5,.4,1) both,flt 3s ease-in-out .9s infinite;box-shadow:0 0 60px rgba(124,92,255,.7)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.sp-in h1{font-size:34px;font-weight:800;letter-spacing:-.5px;animation:up .6s .5s both}
-.sp-in h1 span{color:var(--y)}
-.sp-in .tg{margin-top:4px;font-style:italic;font-size:18px;opacity:.95;animation:up .6s .8s both}
-.sp-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.18);margin:28px auto 10px;max-width:260px;overflow:hidden}
-.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a855f7,#38bdf8);border-radius:8px;animation:fill 4s linear forwards}
-@keyframes fill{to{width:100%}}
-#sp_msg{display:block;font-size:14px;opacity:.9;min-height:20px}
-#retry{margin-top:12px;border:0;border-radius:24px;padding:10px 24px;font-weight:800;background:linear-gradient(90deg,#a855f7,#38bdf8);color:#fff}
-/* header */
-.hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:12px 14px 14px;color:#fff;background:rgba(9,12,44,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0 0 26px 26px}
-.hd img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 18px rgba(124,92,255,.6)}
-.hd .tt{flex:1;min-width:0;text-align:center}
-.hd .tt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
-.hd .tt b span{color:var(--y)}
-.hd .tt small{display:inline-flex;align-items:center;gap:6px;font-style:italic;font-size:12px;color:var(--mut)}
-.hd .tt small::before,.hd .tt small::after{content:"";width:20px;height:2px;background:var(--y);border-radius:2px}
-.bk{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:26px;font-weight:800;line-height:1;display:grid;place-items:center}
-.sp42{flex:none;width:42px}
-.pt{margin:16px 16px 12px;font-weight:800;font-size:28px;line-height:1.2;background:linear-gradient(90deg,#fff,#b9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid var(--line)}
-.sub{color:var(--mut);font-size:14px}
-.center{text-align:center}
-.warn{color:var(--bad);text-align:center;font-weight:700;margin:12px 16px 0}
-.okm{color:#4ade80}
-/* buttons */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:30px;background:linear-gradient(90deg,#a855f7,#5b6cff 55%,#38bdf8);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 8px 22px rgba(124,92,255,.4)}
-.btn.gr{background:linear-gradient(180deg,#34d399,#16a34a);box-shadow:0 8px 20px rgba(22,163,74,.35)}
-.btn.pu{background:linear-gradient(180deg,#a855f7,#6d28d9);box-shadow:0 8px 20px rgba(109,40,217,.4)}
-.btn.yl{background:linear-gradient(180deg,#e6ff5c,#b6e600);color:#1d2a00;box-shadow:0 8px 20px rgba(182,230,0,.3)}
-.btn.line{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--tx);box-shadow:none;font-weight:700}
-.btn.gray{background:rgba(255,255,255,.1);color:var(--tx);box-shadow:none;font-weight:700;border:1px solid var(--line)}
-.btn.sm{display:inline-flex;width:auto;min-height:40px;margin:6px 6px 0 0;padding:0 16px;font-size:14px}
-.btn[disabled]{opacity:.5}
-.btn svg{width:22px;height:22px}
-.lnk{border:0;background:transparent;color:var(--bd);font-weight:700;padding:10px;width:100%;margin-top:4px}
-/* login */
-.hero{text-align:center;padding:34px 20px 8px}
-.hero img{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 50px rgba(124,92,255,.8);animation:flt 3s ease-in-out infinite}
-.hero h1{font-size:36px;line-height:1.15;font-weight:800;margin-top:16px;letter-spacing:-.5px}
-.hero h1 span{color:var(--y)}
-.hero p{color:var(--mut);margin-top:8px;font-size:16px}
-.wcard{position:relative;margin:18px 14px 0;background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:26px;padding:18px 16px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid var(--line)}
-.wt{display:flex;align-items:center;gap:12px;justify-content:center}
-.wt i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--bl))}.wt i:last-child{background:linear-gradient(270deg,transparent,var(--bl))}
-.wt h1{font-size:34px;font-weight:800;color:#fff;line-height:1.1}
-.wsub{text-align:center;font-weight:600;margin:4px 0 14px;font-size:16px;color:var(--mut)}
-.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 4px}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:#cfd6ff}
-.field{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:16px;padding:0 14px;border:1.5px solid rgba(255,255,255,.16);margin-top:10px}
-.field:focus-within{border-color:var(--bl);box-shadow:0 0 0 3px rgba(124,92,255,.25)}
-.field svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--bd);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-input,textarea,select{width:100%;border:0;background:transparent;font:inherit;font-size:17px;color:var(--tx);outline:none;min-height:50px}
-input::placeholder,textarea::placeholder{color:#7783b3}
-textarea{padding:12px 0;resize:vertical}
-select{background:#12183f;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:0 12px}
-select option{background:#12183f;color:#fff}
-.box{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:0 14px;display:block}
-.info{background:rgba(124,92,255,.16);border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px;margin-top:12px;display:flex;gap:10px;align-items:center}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 4px;text-align:center;font-size:12px;font-weight:700;color:var(--bd)}
-.feat div{border-right:1px solid var(--line);padding:0 2px}.feat div:last-child{border:0}
-.feat b{display:block;font-size:26px;line-height:1.2}
-.secure{display:flex;gap:12px;align-items:center;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.3);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px;font-weight:600;color:#bbf7d0}
-.secure b{font-size:30px}
-/* home */
-.greet{padding:20px 18px 4px}
-.greet p{color:var(--mut);font-size:15px}
-.greet h2{font-size:32px;line-height:1.2;font-weight:800;margin-top:2px}
-.wb{display:flex;align-items:center;gap:12px;background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:22px;padding:12px;margin:14px 14px;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1px solid var(--line)}
-.av{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;overflow:hidden;border:3px solid #0b1038;box-shadow:0 0 0 3px #7c5cff;background:#1747e0}
-.av img{width:100%;height:100%;object-fit:cover}
-.wb .nm{flex:1;min-width:0}.wb small{color:var(--bd);font-weight:800;display:block}.wb b{font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb span{font-size:13px;color:var(--mut)}
-.wb button{flex:none;border:1.5px solid rgba(167,139,250,.7);background:rgba(124,92,255,.15);color:#e3dbff;font-weight:800;border-radius:24px;padding:8px 12px;font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
-.tile{border:1px solid var(--line);border-radius:20px;padding:12px 6px 10px;color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.15;box-shadow:0 10px 22px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:space-between}
-.tile .ic{font-size:44px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
-.tile i{font-style:normal;display:block;width:100%;background:rgba(255,255,255,.16);color:#fff;border-radius:20px;padding:6px 4px;font-size:13px;font-weight:800}
-.t1{background:linear-gradient(160deg,rgba(56,189,248,.4),rgba(29,78,216,.6))}.t2{background:linear-gradient(160deg,rgba(74,222,128,.38),rgba(21,128,61,.6))}.t3{background:linear-gradient(160deg,rgba(192,132,252,.4),rgba(109,40,217,.62))}
-.t4{background:linear-gradient(160deg,rgba(251,146,60,.4),rgba(194,65,12,.6))}.t5{background:linear-gradient(160deg,rgba(251,113,133,.4),rgba(159,18,57,.6))}.t6{background:linear-gradient(160deg,rgba(45,212,191,.38),rgba(15,118,110,.6))}
-.nmodal{position:fixed;inset:0;z-index:80;background:rgba(3,6,28,.75);display:grid;place-items:center;padding:20px}.nmodal[hidden]{display:none}.nmcard{width:100%;max-width:400px;background:#10164a;border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);border-top:8px solid #d6ff3d;animation:nmpop .35s ease}.nmic{font-size:52px;line-height:1}.nmcard h2{font-size:23px;margin:6px 0 10px;color:#d6ff3d}.nmcard p{font-size:18px;line-height:1.6;font-weight:600;color:var(--tx);white-space:pre-wrap;word-break:break-word;max-height:48vh;overflow:auto;margin:0 0 18px;text-align:left}@keyframes nmpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
-.updbar{position:fixed;left:50%;transform:translateX(-50%);top:0;width:100%;max-width:480px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16a34a;color:#fff;padding:10px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}.updbar[hidden]{display:none}.updbar button{border:0;border-radius:18px;background:#fff;color:#15803d;font-weight:800;padding:8px 14px;font-size:15px}
-.payqr{display:block;width:230px;max-width:80%;margin:10px auto;border-radius:14px;border:2px solid var(--line);background:#fff}.upirow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;margin:6px 0 10px;word-break:break-all}.upirow .btn{margin:0;width:auto}
-.livecard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:14px 14px 0;border:0;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;background:linear-gradient(120deg,#dc2626,#f97316);box-shadow:0 10px 24px rgba(220,38,38,.4)}.livecard b{display:block;font-size:18px}.livecard span{font-size:14px;font-weight:700}.livecard i{font-style:normal;font-size:30px;font-weight:800}
-.notice{display:flex;align-items:center;gap:12px;background:rgba(251,191,36,.1);border:1.5px solid rgba(251,191,36,.4);border-radius:18px;padding:12px 14px;margin:14px 14px 10px}
-.notice b{color:#fbbf24;display:block;font-size:15px}.notice span{white-space:pre-line;font-size:14px;font-weight:600}.notice i{font-size:30px;font-style:normal}
-.dream{margin:10px 14px 0;text-align:center;background:linear-gradient(90deg,rgba(168,85,247,.35),rgba(56,189,248,.3));border:1px solid var(--line);color:#fff;border-radius:18px;padding:12px;font-style:italic;font-weight:700}
-.dream span{color:var(--y)}
-.pbar{height:22px;border-radius:12px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0 12px}
-.pbar i{display:block;height:100%;min-width:24%;border-radius:12px;background:linear-gradient(90deg,#a855f7,#38bdf8);font-style:normal;font-size:12px;font-weight:800;text-align:center;line-height:22px}
-/* nav */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:20;background:rgba(9,12,44,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
-.nav button{flex:1;border:0;background:transparent;color:#aeb7e6;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 6px;position:relative}
-.nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.nav button.on{color:var(--y)}
-.nav button.on::after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:3px;border-radius:3px;background:var(--y)}
-/* chips, rows */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;background:rgba(255,255,255,.07);border:1.5px solid var(--line);color:#cfd6ff;font-weight:700;font-size:14px;border-radius:22px;padding:8px 16px}
-.chip.on{background:linear-gradient(90deg,#a855f7,#5b6cff);border-color:transparent;color:#fff}
-.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.th{flex:none;width:70px;height:70px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#7c5cff,#38bdf8);display:grid;place-items:center;font-size:30px;overflow:hidden}
-.row .mid{flex:1;min-width:0}.row .mid b{display:block;font-size:16px;line-height:1.3}.row .mid span{color:var(--mut);font-size:13px}
-.row .rt{flex:none;text-align:right;font-size:12px;color:var(--mut);font-weight:700}
-.bdg{display:inline-block;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:800;background:rgba(255,255,255,.12);color:#fff}
-.bdg.hi{background:#22c55e;color:#04210f}.bdg.mid2{background:#fde68a;color:#78350f}.bdg.lo{background:#fecdd3;color:#9f1239}
-.pb{height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#d6ff3d);border-radius:9px}
-/* video + lesson */
-.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1e1b6b,#050818);margin-bottom:12px;border:1px solid var(--line)}
-.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid .nov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#dbe5ff;padding:20px;font-weight:700}
-.lhead h2{font-size:21px;font-weight:800;line-height:1.3}.lhead .sub{margin:3px 0 8px}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;border:1.5px solid var(--line);background:rgba(255,255,255,.06);border-radius:20px;padding:10px 4px;font-weight:800;font-size:14px;color:#cfd6ff}
-.tabs button.on{background:linear-gradient(90deg,#a855f7,#5b6cff);border-color:transparent;color:#fff}
-.txt{white-space:pre-wrap;font-size:16px;line-height:1.75}
-/* quiz */
-.stat{display:flex;background:var(--card);border-radius:20px;padding:10px 6px;margin:0 0 12px;box-shadow:0 8px 20px rgba(0,0,0,.3);border:1px solid var(--line)}
-.stat div{flex:1;text-align:center;border-right:1px solid var(--line);padding:0 4px;font-size:12px;color:var(--mut);font-weight:700}
-.stat div:last-child{border:0}.stat b{display:block;font-size:24px;color:#fff;line-height:1.2}.stat b.red{color:#fb7185}
-.qc{position:relative;background:rgba(124,92,255,.12);border:1.5px solid rgba(167,139,250,.45);border-radius:20px;padding:44px 16px 16px;margin:6px 0 12px}
-.qn{position:absolute;left:-1px;top:-14px;background:linear-gradient(90deg,#a855f7,#5b6cff);color:#fff;font-weight:800;border-radius:20px;padding:5px 22px;font-size:19px}
-.qc h3{font-size:20px;line-height:1.45}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:9px 0;padding:11px 12px;border-radius:18px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:17px;color:var(--tx)}
-.lt{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
-.l0{background:#4f46e5}.l1{background:#16a34a}.l2{background:#f97316}.l3{background:#9333ea}
-.opt .tx{flex:1}
-.opt .ic{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:15px;font-weight:800;color:transparent}
-.opt.sel,.opt.ok{background:rgba(34,197,94,.16);border-color:#22c55e;border-width:2px}
-.opt.sel .ic,.opt.ok .ic{background:#22c55e;border-color:#22c55e;color:#04210f}
-.opt.bad{background:var(--badl);border-color:var(--bad);border-width:2px}
-.opt.bad .ic{background:var(--bad);border-color:var(--bad);color:#2a0510}
-.opt[disabled]{cursor:default}
-#v_exam .lt{display:none}
-#v_exam .qc{user-select:none;-webkit-user-select:none}
-.nvr{display:flex;gap:12px}.nvr .btn{margin-top:6px}
-.exp{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:15px}
-.exp.good{background:var(--gl);color:#bbf7d0;border-color:rgba(34,197,94,.4)}.exp.wrong{background:var(--badl);color:#fecdd3;border-color:rgba(251,113,133,.4)}
-.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.qh b{font-size:19px}.gt{color:#4ade80;font-weight:800;font-size:14px}
-.res{text-align:center;color:var(--mut)}
-.xhead{margin:6px 0 12px;text-align:center}
-.ringt{position:relative;width:98px;height:98px;margin:4px auto 8px}
-.ringt svg{width:100%;height:100%;transform:rotate(-90deg)}
-.rbg{fill:none;stroke:rgba(255,255,255,.15);stroke-width:7}
-.rfg{fill:none;stroke:#d6ff3d;stroke-width:7;stroke-linecap:round;stroke-dasharray:276.46;transition:stroke-dashoffset 1s linear}
-.ringt b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
-.qlab{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);text-align:left}
-.qlab b{color:#fff}
-.dashes{display:flex;gap:4px;margin:8px 0 2px}
-.dashes i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.18)}
-.dashes i.on{background:#d6ff3d}
-.rankbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:10px 18px;border-radius:30px;border:1px solid rgba(214,255,61,.45);background:rgba(34,197,94,.12);font-weight:700}
-.rankbar b{color:#d6ff3d;font-size:18px}
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:12px 0}
-.pod{flex:1;min-width:0;text-align:center;border-radius:16px;padding:10px 4px;background:var(--card);border:1px solid var(--line)}
-.pod.p1{padding-top:24px;border-color:#d6ff3d;background:rgba(214,255,61,.08)}
-.pod .medal{font-size:34px}
-.pod b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pod span{font-size:13px;color:var(--mut)}
-.trophy{text-align:center;margin:12px 0;padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(214,255,61,.14),rgba(34,197,94,.08));border:1px solid rgba(214,255,61,.4)}
-.trophy .tr{font-size:64px;line-height:1.1}
-.trophy h3{color:#d6ff3d;margin-top:4px}
-.ribbon{position:relative;margin:6px -6px 0;background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;text-align:center;font-weight:800;font-size:28px;padding:10px;border-radius:6px;z-index:1;box-shadow:0 6px 14px rgba(185,28,28,.4)}
-.rc{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:22px 12px 14px;margin-top:-10px;box-shadow:0 10px 24px rgba(0,0,0,.35);border:1px solid var(--line)}
-.rg{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;position:relative}
-.rg::after{content:"";position:absolute;inset:12px;background:#0d1240;border-radius:50%}.rg span{position:relative;z-index:1}
-.rn{flex:1;display:flex;flex-wrap:wrap;gap:6px;text-align:center;font-weight:800}
-.rn div{flex:1;min-width:70px}.rn b{display:block;font-size:30px}
-.rn .c b{color:#4ade80}.rn .w b{color:var(--bad)}.rn .o{flex-basis:100%;background:rgba(124,92,255,.22);border-radius:12px;padding:6px;font-size:16px}
-.exc{display:flex;align-items:center;gap:12px;background:rgba(34,197,94,.14);border:1.5px solid rgba(34,197,94,.4);border-radius:20px;padding:14px;margin:14px 0}
-.exc b{display:block;font-size:26px;font-style:italic;color:var(--y)}.exc span{font-style:italic;font-weight:700}.exc i{font-size:48px;font-style:normal}
-.crow{display:flex;gap:10px}.crow .btn{margin-top:0}
-.dt{margin-top:12px}.dt .row{box-shadow:none;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
-details{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;padding:2px 14px;background:var(--card)}
-summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:16px}
-.msgbar{position:sticky;bottom:78px;background:rgba(14,18,64,.96);padding:10px 12px 8px;border-radius:18px;box-shadow:0 -4px 18px rgba(0,0,0,.5);border:1px solid var(--line);z-index:5;margin-top:10px}
-.msgbar .to{color:var(--bd);font-weight:800;font-size:14px;display:flex;justify-content:space-between}.msgbar .to span{color:var(--mut)}
-.msgbar .in{display:flex;gap:10px;margin-top:6px}.msgbar .in .box{flex:1;display:flex;align-items:center;border-radius:26px}
-.send{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#25d366;display:grid;place-items:center}
-.send svg{width:22px;height:22px;fill:none;stroke:#052e16;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.rk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
-.rk .n{width:34px;text-align:center;font-weight:800;font-size:18px}.rk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-.rk.me{background:rgba(124,92,255,.22);border-radius:12px}
-.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
-.row.sel{outline:3px solid var(--bl)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizArena - All-in-One Live Quiz App</title>
+  <style>
+    :root {
+      --bg-dark: #061817;
+      --card-bg: #0c2624;
+      --border-muted: #1b4340;
+      --neon-green: #2ee59d;
+      --neon-glow: rgba(46, 229, 157, 0.25);
+      --text-main: #ffffff;
+      --text-muted: #8aa8a5;
+      --danger: #ff5c5c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #123c38; display: flex; justify-content: center; min-height: 100vh; color: var(--text-main); }
+    .app-container { width: 100%; max-width: 450px; background: var(--bg-dark); min-height: 100vh; display: flex; flex-direction: column; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    
+    /* Update Banner */
+    .update-banner { background: linear-gradient(90deg, #1b4340, #2ee59d33); border-bottom: 1px solid var(--neon-green); padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .update-btn { background: var(--neon-green); color: #061817; border: none; padding: 4px 10px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+
+    /* Header */
+    header { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-muted); gap: 6px; }
+    .brand { font-size: 17px; font-weight: 700; color: var(--neon-green); }
+    .header-actions { display: flex; gap: 6px; }
+    .pill-btn { background: var(--card-bg); border: 1px solid var(--border-muted); color: #fff; padding: 5px 10px; border-radius: 20px; font-size: 11px; cursor: pointer; }
+    .pill-btn.admin-pill { border-color: var(--neon-green); color: var(--neon-green); }
+
+    /* Screens */
+    .screen { display: none; padding: 18px; flex: 1; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* Cards & UI */
+    .card { background: var(--card-bg); border: 1px solid var(--border-muted); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .live-notice { border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-glow); }
+    .live-badge { display: inline-block; background: var(--danger); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+    
+    .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .cat-card { background: var(--card-bg); border: 1px solid var(--border-muted); border-radius: 16px; padding: 15px; cursor: pointer; }
+    .cat-card:hover { border-color: var(--neon-green); }
+    .cat-tag { font-size: 10px; padding: 2px 8px; border-radius: 8px; display: inline-block; margin-bottom: 8px; font-weight: bold; }
+    .tag-free { background: #164e48; color: var(--neon-green); }
+    .tag-paid { background: #4a3512; color: #ffca28; }
+
+    /* QR & Forms */
+    .qr-box { background: #fff; width: 170px; height: 170px; margin: 12px auto; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; text-align: center; padding: 10px; overflow: hidden; }
+    .qr-box img { width: 100%; height: 100%; object-fit: cover; }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--border-muted); background: var(--card-bg); color: #fff; outline: none; }
+
+    /* Quiz UI (Reference Image Style) */
+    .timer-wrapper { width: 70px; height: 70px; border-radius: 50%; border: 4px solid var(--neon-green); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 0 15px var(--neon-glow); }
+    .timer-num { font-size: 20px; font-weight: bold; }
+    .timer-sec { font-size: 10px; color: var(--text-muted); }
+    .q-counter { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+    .progress-segments { display: flex; gap: 5px; margin-bottom: 18px; }
+    .segment { height: 4px; flex: 1; background: var(--border-muted); border-radius: 4px; }
+    .segment.active { background: var(--neon-green); }
+    .question-text { font-size: 17px; line-height: 1.45; margin-bottom: 20px; font-weight: 500; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: auto; }
+    .option-btn { background: transparent; border: 1px solid var(--border-muted); color: var(--text-muted); padding: 14px 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 15px; }
+    .option-btn.selected { background: rgba(46, 229, 157, 0.12); border-color: var(--neon-green); color: #fff; font-weight: 600; }
+    .radio-circle { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-muted); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .option-btn.selected .radio-circle { background: var(--neon-green); border-color: var(--neon-green); color: #061817; }
+    
+    .bottom-status-bar { margin-top: 18px; border: 1px solid var(--border-muted); border-radius: 30px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); }
+    .score-pill { background: rgba(46, 229, 157, 0.15); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+    /* Result Podium */
+    .trophy-icon { font-size: 56px; text-align: center; margin: 6px 0; }
+    .congrats-title { text-align: center; color: var(--neon-green); font-size: 21px; font-weight: bold; margin-bottom: 6px; }
+    .prize-badge { background: var(--neon-green); color: #061817; font-weight: bold; padding: 6px 14px; border-radius: 8px; display: inline-block; margin: 10px auto 16px; font-size: 12px; }
+    .podium { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin: 12px 0 20px; }
+    .podium-item { text-align: center; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--card-bg); border: 2px solid var(--border-muted); margin: 0 auto 5px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .podium-item.first .avatar { width: 68px; height: 68px; border-color: var(--neon-green); }
+
+    .btn-primary { background: var(--neon-green); color: #061817; border: none; width: 100%; padding: 13px; border-radius: 14px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border-muted); width: 100%; padding: 11px; border-radius: 14px; font-size: 13px; cursor: pointer; margin-top: 8px; }
+
+    /* AI Assistant */
+    .ai-fab { position: fixed; bottom: 75px; right: 20px; background: var(--neon-green); color: #061817; border: none; padding: 10px 15px; border-radius: 25px; font-weight: bold; box-shadow: 0 4px 15px var(--neon-glow); cursor: pointer; }
+    .ai-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); justify-content: center; align-items: flex-end; z-index: 100; }
+    .ai-box { background: var(--bg-dark); border-top: 2px solid var(--neon-green); width: 100%; max-width: 450px; padding: 18px; border-radius: 20px 20px 0 0; }
+
+    /* Admin Table */
+    table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+    th, td { border: 1px solid var(--border-muted); padding: 6px; text-align: left; }
+    th { color: var(--neon-green); }
+  </style>
 </head>
 <body>
-<main>
-  <div id="splash">
-    <div class="sp-in">
-      <div class="ringw"><div class="ring2"></div><div class="ring"></div><img class="sp-logo" src="logo.png" alt="Jit Learning Live"></div>
-      <h1>Jit Learning <span>Live</span></h1>
-      <p class="tg">Learn • Practice • Grow</p>
-      <div class="sp-bar"><i></i></div>
-      <small id="sp_msg">লোড হচ্ছে… একটু অপেক্ষা করুন</small>
-      <button id="retry" type="button" hidden>আবার চেষ্টা করুন</button>
-    </div>
+
+<div class="app-container">
+  <!-- App Update Notification -->
+  <div class="update-banner">
+    <span>Notun Update Available!</span>
+    <button class="update-btn" onclick="location.reload()">Update Din</button>
   </div>
 
-  <section id="login" hidden>
-    <div class="hero"><img src="logo.png" alt=""><h1>Study Smarter.<br>Play <span>Live</span> Quiz.</h1><p>কম্পিউটার শিখুন, কুইজ খেলুন, জিতুন।</p></div>
-    <div class="wcard">
-      <div class="wt"><i></i><h1>স্বাগতম</h1><i></i></div>
-      <p class="wsub">Jit Learning Live অ্যাপে লগইন করুন</p>
-      <button class="btn line" id="gbtn" type="button" style="margin-top:0;border-width:2px;border-color:#9db6f3">
-        <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-        Google দিয়ে লগইন
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand" onclick="showScreen('homeScreen')" style="cursor:pointer;">⚡ QuizArena</div>
+    <div class="header-actions">
+      <button class="pill-btn" id="authBtn" onclick="gmailLogin()">Gmail Login</button>
+      <button class="pill-btn admin-pill" onclick="openAdminPanel()">👑 Admin</button>
+    </div>
+  </header>
+
+  <!-- 1. HOME SCREEN -->
+  <div class="screen active" id="homeScreen">
+    <div class="card live-notice">
+      <span class="live-badge">● LIVE COMPETITION</span>
+      <h4>Mega GK & Computer Live</h4>
+      <p id="liveScheduleText" style="font-size: 12px; color: var(--text-muted); margin: 4px 0 8px;">
+        Schedule: Aj Rat 9:00 PM | Result: Rat 9:30 PM
+      </p>
+      <button class="btn-primary" onclick="showScreen('paymentScreen')">
+        Join Live (QR Pay & Proof)
       </button>
-      <div class="or"><span>অথবা ইমেইল ও পাসওয়ার্ড দিয়ে</span></div>
-      <div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><input id="f_em" type="email" placeholder="আপনার ইমেইল" autocomplete="email" aria-label="ইমেইল"></div>
-      <div class="field"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="f_pw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" aria-label="পাসওয়ার্ড"></div>
-      <button class="btn" id="go_btn" type="button">লগইন করুন</button>
-      <button class="lnk" id="forgot" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
-      <div class="info"><span>ℹ️</span><span>নতুন হলে আগে "Google দিয়ে লগইন" চাপুন, তারপর নিজের পাসওয়ার্ড বানাতে হবে।</span></div>
-      <div class="feat"><div><b>🖥️</b>Online Learning</div><div><b>▶️</b>Video Tutorial</div><div><b>📝</b>Quiz &amp; Test</div><div><b>🏆</b>Earn Certificate</div></div>
-      <div class="secure"><b>🔒</b><span>আপনার পাসওয়ার্ড সুরক্ষিত থাকে। অ্যাডমিন বা অন্য কেউ আপনার পাসওয়ার্ড দেখতে পায় না।</span></div>
     </div>
-  </section>
 
-  <section id="profile" hidden>
-    <div class="hd"><img src="logo.png" alt=""><div class="tt"><b>Jit Learning <span>Live</span></b><small>Learn • Practice • Grow</small></div><div class="sp42"></div></div>
-    <div class="pg">
-      <div class="card" style="margin-top:16px">
-        <h2 style="font-size:26px;color:var(--bd)">প্রোফাইল সম্পূর্ণ করুন 👋</h2>
-        <p class="sub" id="p_mail" style="margin:4px 0 6px"></p>
-        <label for="p_name">আপনার নাম</label><div class="field" style="margin-top:0"><input id="p_name" autocomplete="name"></div>
-        <label for="p_ph">মোবাইল নম্বর (১০ সংখ্যা)</label><div class="field" style="margin-top:0"><input id="p_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX"></div>
-        <div id="p_pw_w">
-          <label for="p_pw">নতুন পাসওয়ার্ড বানান (কমপক্ষে ৬ অক্ষর)</label><div class="field" style="margin-top:0"><input id="p_pw" type="password" autocomplete="new-password"></div>
-          <label for="p_pw2">পাসওয়ার্ড আবার লিখুন</label><div class="field" style="margin-top:0"><input id="p_pw2" type="password" autocomplete="new-password"></div>
-        </div>
-        <button class="btn" id="p_save" type="button">চালিয়ে যান ➜</button>
-        <button class="btn gray" id="p_out" type="button">লগআউট</button>
+    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Category Beché Nin (Free & Video Learning)</p>
+    <div class="category-grid">
+      <div class="cat-card" onclick="startQuiz('Computer Quiz')">
+        <span class="cat-tag tag-free">FREE</span>
+        <h4>💻 Computer</h4>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Basic to Advance</p>
       </div>
-    </div>
-  </section>
-
-  <div id="app" hidden>
-    <section id="v_home" class="view"></section>
-    <section id="v_courses" class="view" hidden></section>
-    <section id="v_lesson" class="view" hidden></section>
-    <section id="v_quiz" class="view" hidden></section>
-    <section id="v_result" class="view" hidden></section>
-    <section id="v_certs" class="view" hidden></section>
-    <section id="v_rewards" class="view" hidden></section>
-    <section id="v_help" class="view" hidden></section>
-    <section id="v_exam" class="view" hidden></section>
-    <section id="v_settings" class="view" hidden></section>
-    <section id="v_admin" class="view" hidden></section>
-  </div>
-
-  <p id="err" class="warn" hidden></p>
-  <p id="okm" class="warn okm" hidden></p>
-  <div class="foot">Jit Learning Live · Jit Computer Academy</div>
-</main>
-
-<div id="nmodal" class="nmodal" hidden role="dialog" aria-modal="true" aria-labelledby="nm_h"><div class="nmcard"><div class="nmic">📢</div><h2 id="nm_h">নতুন নোটিশ</h2><p id="nm_txt"></p><button id="nm_ok" type="button" class="btn">ঠিক আছে ✔</button></div></div>
-<div id="updbar" class="updbar" hidden><span>🔄 নতুন আপডেট এসেছে!</span><button id="upd_btn" type="button">Update করুন</button></div>
-<nav class="nav" id="nav" hidden>
-  <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-  <button type="button" data-go="courses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>My Courses</button>
-  <button type="button" data-go="result"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>My Result</button>
-  <button type="button" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button>
-  <button type="button" data-go="admin" id="nav_admin" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</button>
-</nav>
-
-<script>
-/* মডিউল লোড না হলেও splash-এ মেসেজ আর retry বোতাম দেখাবে */
-setTimeout(function(){var s=document.getElementById("splash");if(s&&!s.hidden&&!s.classList.contains("out")){document.getElementById("sp_msg").textContent="নেট ধীর বা বন্ধ। নেট চেক করে আবার চেষ্টা করুন।";var r=document.getElementById("retry");r.hidden=false;r.onclick=function(){location.reload()};}},15000);
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, EmailAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut, signInWithEmailAndPassword, sendPasswordResetEmail, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, addDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* ====== Firebase config, অ্যাডমিন Gmail আর সাপোর্ট নম্বর ====== */
-const firebaseConfig = {
-  apiKey: "AIzaSyAkuEIPbICTkanBPbivBrDmXQVFUviEu2o",
-  authDomain: "computer-quiz-e425e.firebaseapp.com",
-  projectId: "computer-quiz-e425e",
-  appId: "1:221892561911:web:336e6e342fa6a06a4bfcf2"
-};
-const ADMIN_EMAIL = "jitkumarm334@gmail.com";
-const SUPPORT_PHONE = "8670914757";
-const DEFAULT_UPI = "8670914757@ptyes";   // পেমেন্টের ডিফল্ট UPI ID   // Help & Support-এ এই নম্বর দেখাবে
-/* ============================================================== */
-
-const $ = id => document.getElementById(id);
-const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const today = () => new Date().toLocaleDateString("en-CA");
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const err = m => { $("err").textContent = m; $("err").hidden = !m; if (m) $("okm").hidden = true; };
-const ok = m => { $("okm").textContent = m; $("okm").hidden = !m; if (m) $("err").hidden = true; };
-const cell = (row, v) => { row.insertCell().textContent = v; };
-const th = (t, arr) => { t.textContent = ""; const r = t.insertRow(); arr.forEach(h => { const c = document.createElement("th"); c.textContent = h; r.appendChild(c); }); };
-const tms = t => (t && t.toMillis ? t.toMillis() : 0);
-const COLORS = ["#1747e0", "#16a34a", "#9333ea", "#ea580c", "#db2777", "#0891b2", "#65a30d"];
-const LET = ["A", "B", "C", "D"];
-const EMAILRE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function fmtMs(ms) {
-  if (!ms) return "—"; const t = new Date(); t.setHours(0, 0, 0, 0);
-  if (ms >= t.getTime()) return "Today"; if (ms >= t.getTime() - 86400000) return "Yesterday";
-  return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-}
-function chips(box, items, cur, pick) {
-  box.textContent = "";
-  items.forEach(it => { const b = el("button", "chip" + (it.id === cur ? " on" : ""), it.label); b.type = "button"; b.onclick = () => pick(it.id); box.append(b); });
-}
-
-/* ---- splash (কমপক্ষে ৪ সেকেন্ড) ---- */
-const splashMin = new Promise(r => setTimeout(r, 4000));
-async function hideSplash() { await splashMin; const s = $("splash"); s.classList.add("out"); setTimeout(() => { s.hidden = true; }, 500); }
-setTimeout(() => { if (!$("splash").classList.contains("out")) $("sp_msg").textContent = "নেট ধীর, তাই একটু দেরি হচ্ছে। অপেক্ষা করুন…"; }, 8000);
-$("retry").onclick = () => location.reload();
-if ("serviceWorker" in navigator) {
-  const hadCtl = !!navigator.serviceWorker.controller; let shown = false;
-  const showUpd = () => { if (shown) return; shown = true; $("updbar").hidden = false; };
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtl) showUpd(); });
-  $("upd_btn").onclick = () => { $("upd_btn").disabled = true; $("upd_btn").textContent = "আপডেট হচ্ছে…"; location.reload(); };
-  navigator.serviceWorker.register("sw.js").then(reg => {
-    const chk = () => reg.update().catch(() => {});
-    setInterval(chk, 5 * 60 * 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); });
-  }).catch(() => {});
-}
-
-function pre(which) {   // login | profile | none
-  $("app").hidden = true; $("nav").hidden = true;
-  $("login").hidden = which !== "login"; $("profile").hidden = which !== "profile";
-  hideSplash();
-}
-function appShell() {
-  $("login").hidden = true; $("profile").hidden = true;
-  $("app").hidden = false; $("nav").hidden = false; $("nav_admin").hidden = !isAdmin;
-  hideSplash();
-}
-
-if (firebaseConfig.apiKey === "YOUR_API_KEY") { pre(""); err("⚠️ Firebase এখনো সেট করা হয়নি।"); throw new Error("firebase not configured"); }
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = initializeFirestore(app, { localCache: persistentLocalCache() });
-
-let user = null, isAdmin = false, me = null, QT = null, EXC = null;
-const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "", bank: [], exams: [] };
-const F = { courses: "all", adm: "all" };
-
-/* ---- login ---- */
-function authMsg(e) {
-  const c = (e && e.code) || "";
-  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "ইমেইল বা পাসওয়ার্ড ভুল। নতুন হলে আগে \"Google দিয়ে লগইন\" চাপুন।";
-  if (/invalid-email/.test(c)) return "সঠিক ইমেইল দিন।";
-  if (/operation-not-allowed|admin-restricted/.test(c)) return "পাসওয়ার্ড লগইন এখনো চালু করা হয়নি। অ্যাডমিন Firebase-এ Email/Password চালু করুন।";
-  if (/network/.test(c)) return "নেট নেই বা খুব ধীর। নেট দেখে আবার চেষ্টা করুন।";
-  if (/too-many-requests/.test(c)) return "অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।";
-  if (/weak-password/.test(c)) return "পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।";
-  if (/credential-already-in-use|email-already-in-use|provider-already-linked/.test(c)) return "এই ইমেইলে আগেই পাসওয়ার্ড বানানো আছে। ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন।";
-  return "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।";
-}
-$("gbtn").onclick = async () => {
-  err(""); const p = new GoogleAuthProvider();
-  try { await signInWithPopup(auth, p); }
-  catch (e) { if (e && e.code === "auth/popup-closed-by-user") return; try { await signInWithRedirect(auth, p); } catch (e2) { err("লগইন হয়নি। Chrome-এ খুলে আবার চেষ্টা করুন।"); } }
-};
-$("go_btn").onclick = async () => {
-  err(""); const em = $("f_em").value.trim().toLowerCase(), pw = $("f_pw").value;
-  if (!EMAILRE.test(em)) { err("সঠিক ইমেইল দিন।"); return; }
-  if (pw.length < 6) { err("পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।"); return; }
-  const b = $("go_btn"); b.disabled = true;
-  try { await signInWithEmailAndPassword(auth, em, pw); } catch (e) { err(authMsg(e)); } finally { b.disabled = false; }
-};
-$("forgot").onclick = async () => {
-  err(""); const em = $("f_em").value.trim().toLowerCase();
-  if (!EMAILRE.test(em)) { err("আগে উপরে আপনার ইমেইল লিখুন, তারপর \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন।"); return; }
-  try { await sendPasswordResetEmail(auth, em); ok("✅ " + em + " ঠিকানায় নতুন পাসওয়ার্ড বানানোর লিংক পাঠানো হয়েছে। Inbox না পেলে Spam ফোল্ডার দেখুন।"); } catch (e) { err(authMsg(e)); }
-};
-$("p_out").onclick = () => signOut(auth);
-
-const hasPw = u => (u.providerData || []).some(p => p.providerId === "password");
-onAuthStateChanged(auth, async u => {
-  user = u; err("");
-  if (!u) { me = null; pre("login"); return; }
-  isAdmin = (u.email || "") === ADMIN_EMAIL;
-  try {
-    const m = await getDoc(doc(db, "users", u.uid));
-    if (!m.exists() || (!hasPw(u) && u.email)) {   // প্রোফাইল বা পাসওয়ার্ড এখনো বানানো হয়নি
-      me = m.exists() ? m.data() : null;
-      $("p_name").value = (me && me.name) || u.displayName || ""; $("p_ph").value = (me && me.phone) || "";
-      $("p_mail").textContent = u.email || ""; $("p_pw_w").hidden = hasPw(u); pre("profile"); return;
-    }
-    me = m.data(); await enter();
-  } catch (e) { pre(""); $("splash").hidden = false; $("splash").classList.remove("out"); $("sp_msg").textContent = "ডেটা আনতে সমস্যা হয়েছে। নেট দেখে আবার চেষ্টা করুন।"; $("retry").hidden = false; }
-});
-$("p_save").onclick = async () => {
-  err(""); const name = $("p_name").value.trim(), ph = $("p_ph").value.replace(/\D/g, ""), pw = $("p_pw").value, pw2 = $("p_pw2").value, needPw = !hasPw(user);
-  if (!name || !/^[6-9]\d{9}$/.test(ph)) { err("নাম আর সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।"); return; }
-  if (needPw) {
-    if (pw.length < 6) { err("পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।"); return; }
-    if (pw !== pw2) { err("দুটো পাসওয়ার্ড মিলছে না।"); return; }
-  }
-  const b = $("p_save"); b.disabled = true;
-  try {
-    if (needPw) await linkWithCredential(user, EmailAuthProvider.credential(user.email, pw));
-    const first = !me;
-    me = { ...(me || {}), uid: user.uid, name, phone: ph, email: user.email || "" };
-    await setDoc(doc(db, "users", user.uid), first ? { ...me, joined: serverTimestamp() } : { name, phone: ph }, { merge: true });
-    await enter();
-  } catch (e) { err(authMsg(e)); } finally { b.disabled = false; }
-};
-async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
-
-/* ---- data ---- */
-async function loadAll() {
-  const [c, l, p, a, n, bk, ex] = await Promise.all([
-    getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
-    getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
-    getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
-    getDoc(doc(db, "settings", "notice")).catch(() => null),
-    getDocs(collection(db, "questions")).catch(() => ({ docs: [] })),
-    getDocs(collection(db, "exams")).catch(() => ({ docs: [] }))
-  ]);
-  S.exams = ex.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt));
-  S.bank = bk.docs.filter(d => d.data().bank).map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.id < y.id ? -1 : 1));
-  S.courses = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.order || 0) - (y.order || 0));
-  S.lessons = l.docs.map(d => ({ id: d.id, ...d.data() }));
-  S.prog = {}; p.docs.forEach(d => { const x = d.data(); S.prog[x.lessonId] = x; });
-  S.attempts = a.docs.map(d => d.data()).sort((x, y) => (tms(y.at) || y._l || 0) - (tms(x.at) || x._l || 0));
-  S.notice = n && n.exists && n.exists() ? (n.data().text || "") : "";
-}
-const courseOf = l => S.courses.find(c => c.id === l.courseId);
-const courseLessons = cid => S.lessons.filter(l => l.courseId === cid).sort((a, b) => (a.order || 0) - (b.order || 0));
-const courseDone = cid => courseLessons(cid).filter(l => S.prog[l.id] && S.prog[l.id].done).length;
-const doneCount = () => Object.values(S.prog).filter(p => p.done).length;
-const sortedLessons = () => S.lessons.slice().sort((a, b) => ((courseOf(a) || {}).order || 99) - ((courseOf(b) || {}).order || 99) || (a.order || 0) - (b.order || 0));
-const allQ = () => S.lessons.flatMap(l => (l.quiz || []).filter(q => q && q.q)).concat(S.bank.filter(q => q && q.q && Array.isArray(q.o)));
-const points = () => Object.values(S.prog).reduce((s, p) => s + (p.quizScore || 0) * 10, 0) + ((me && me.bestTest) || 0);
-async function syncScore() {
-  try { await setDoc(doc(db, "scores", user.uid), { uid: user.uid, name: me.name, points: points(), lessons: doneCount(), at: serverTimestamp() }); } catch (e) {}
-}
-async function saveProg(lesson, patch) {
-  const cur = S.prog[lesson.id] || { uid: user.uid, lessonId: lesson.id, courseId: lesson.courseId };
-  const nx = { ...cur, ...patch }; S.prog[lesson.id] = nx;
-  try { await setDoc(doc(db, "progress", user.uid + "_" + lesson.id), { ...nx, at: serverTimestamp() }); } catch (e) { err("সেভ হয়নি, নেট দেখুন।"); }
-  syncScore();
-}
-async function logAttempt(type, title, score, total, detail) {
-  S.attempts.unshift({ type, title, score, total, at: null, _l: Date.now() });
-  try { await addDoc(collection(db, "attempts"), { uid: user.uid, name: me.name, type, title, score, total, ...(detail ? { detail } : {}), at: serverTimestamp() }); } catch (e) {}
-}
-
-/* ---- navigation ---- */
-const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "exam", "settings", "admin"];
-const NAVMAP = { lesson: "courses", quiz: "home", certs: "result", rewards: "home", help: "home", exam: "home" };
-function go(v, arg) {
-  err(""); ok(""); if (QT) { clearInterval(QT); QT = null; } if (EXC) { EXC(); EXC = null; }
-  VIEWS.forEach(x => $("v_" + x).hidden = x !== v);
-  const on = NAVMAP[v] || v;
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === on));
-  window.scrollTo(0, 0);
-  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, exam: rExam, settings: rSettings, admin: rAdmin })[v](arg);
-}
-document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
-function header(v, back) {
-  const h = el("div", "hd");
-  if (back) { const b = el("button", "bk", "‹"); b.type = "button"; b.setAttribute("aria-label", "পিছনে"); b.onclick = () => (typeof back === "function" ? back() : go("home")); h.append(b); }
-  else { const i = el("img"); i.src = "logo.png"; i.alt = ""; h.append(i); }
-  const t = el("div", "tt"); t.innerHTML = "<b>Jit Learning <span>Live</span></b><small>Learn • Practice • Grow</small>"; h.append(t);
-  if (back) { const i = el("img"); i.src = "logo.png"; i.alt = ""; i.style.cssText = "width:42px;height:42px"; h.append(i); } else h.append(el("div", "sp42"));
-  v.textContent = ""; v.append(h);
-}
-const pageTitle = (v, t) => v.append(el("div", "pt", t));
-const avatar = (cls) => { const a = el("div", cls || "av"); a.style.background = COLORS[(me.name || "").length % COLORS.length]; if (user.photoURL) { const im = document.createElement("img"); im.src = user.photoURL; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); a.textContent = (me.name || "?").charAt(0).toUpperCase(); }; a.append(im); } else a.textContent = (me.name || "?").charAt(0).toUpperCase(); return a; };
-
-/* ---- Notice popup ---- */
-let noticeShown = false; const NKEY = "jl_seen_notice";
-function showNotice() { if (!S.notice) { ok("এখন কোনো নতুন নোটিশ নেই।"); return; } $("nm_txt").textContent = S.notice; $("nmodal").hidden = false; }
-function maybeNotice() { if (!S.notice) return; let seen = ""; try { seen = localStorage.getItem(NKEY) || ""; } catch (e) {} if (seen !== S.notice) showNotice(); }
-$("nm_ok").onclick = () => { try { localStorage.setItem(NKEY, S.notice); } catch (e) {} $("nmodal").hidden = true; };
-$("nmodal").addEventListener("click", e => { if (e.target.id === "nmodal") $("nm_ok").click(); });
-/* ---- Home ---- */
-function rHome() {
-  const v = $("v_home"); header(v, false);
-  const hr = new Date().getHours(), gh = el("div", "greet");
-  gh.append(el("p", "", hr < 12 ? "শুভ সকাল ☀️" : hr < 17 ? "শুভ দুপুর 🌤️" : "শুভ সন্ধ্যা 🌙"), el("h2", "", "আজ কী শিখতে চান?")); v.append(gh);
-  const wb = el("div", "wb"), nm = el("div", "nm");
-  nm.append(el("small", "", "Welcome Back!"), el("b", "", me.name), el("span", "", me.phone ? "📱 +91 " + me.phone : ""));
-  const pb = el("button", "", "👤 My Profile ›"); pb.type = "button"; pb.onclick = () => go("settings");
-  wb.append(avatar(), nm, pb); v.append(wb);
-  const tiles = el("div", "tiles");
-  [["t1", "🎬", "Video Tutorial", "Watch Now", "courses"], ["t2", "📝", "Quiz & Test", "Start Test", "quiz"], ["t3", "🏅", "Get Certificate", "Download", "certs"],
-   ["t4", "📈", "Track Progress", "View Report", "result"], ["t5", "🏆", "Earn Reward", "Get Prize", "rewards"], ["t6", "💬", "Help & Support", "Contact Us", "help"]].forEach(([c, ic, t, b, to]) => {
-    const x = el("button", "tile " + c); x.type = "button"; x.append(el("span", "ic", ic), el("span", "", t), el("i", "", b + " ›")); x.onclick = () => go(to); tiles.append(x);
-  });
-  v.append(tiles);
-  const pc = S.lessons.length ? Math.round(doneCount() / S.lessons.length * 100) : 0, pr = el("div", "card"), ph = el("div", "qh");
-  ph.append(el("b", "", "🔥 Learning Progress"), el("span", "gt", "⭐ " + points() + " xp"));
-  const pbar = el("div", "pbar"), pf = el("i", "", pc + "% Completed"); pf.style.width = Math.max(pc, 24) + "%"; pbar.append(pf);
-  const cb2 = el("button", "btn line", "Continue learning ›"); cb2.type = "button"; cb2.onclick = () => go("courses");
-  pr.append(ph, pbar, cb2); pr.style.margin = "14px 14px 0"; v.append(pr);
-  const ue = S.exams.find(e => exSt(e) !== "over") || S.exams[0];
-  if (ue) { const s0 = exSt(ue), lc = el("button", "livecard"); lc.type = "button"; const li = el("div"); li.append(el("b", "", "🏆 Live Exam · " + feeTxt(ue)), el("span", "", s0 === "live" ? "🔴 এখন চলছে! যোগ দিন" : s0 === "soon" ? "শুরু " + fmtDT(tms(ue.startsAt)) : "শেষ হয়েছে · ফলাফল দেখুন")); lc.append(li, el("i", "", "›")); lc.onclick = () => go("exam"); v.append(lc); }
-  const n = el("div", "notice"); const nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); n.style.cursor = "pointer"; n.onclick = () => showNotice(); v.append(n); if (!noticeShown) { noticeShown = true; maybeNotice(); }
-  const d = el("div", "dream"); d.innerHTML = "★ Dream Big... <span>Learn More...</span> ★"; v.append(d);
-}
-
-/* ---- video + lesson ---- */
-function ytId(u) { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/.exec(u || ""); return m && m[1]; }
-function videoBox(url) {
-  const box = el("div", "vid"), id = ytId(url);
-  if (id) { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1"; f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "পাঠের ভিডিও"; box.append(f); }
-  else if (/^https:\/\//.test(url || "")) { const vd = document.createElement("video"); vd.controls = true; vd.playsInline = true; vd.preload = "metadata"; vd.src = url; box.append(vd); }
-  else box.append(el("div", "nov", "🎬 ভিডিও শীঘ্রই আসছে"));
-  return box;
-}
-function thumb(l) {
-  const id = ytId(l.videoUrl), c = courseOf(l);
-  if (id) { const im = el("img", "th"); im.loading = "lazy"; im.alt = ""; im.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; im.onerror = () => im.replaceWith(el("div", "th", (c && c.icon) || "🎬")); return im; }
-  return el("div", "th", (c && c.icon) || "🎬");
-}
-function rCourses() {
-  const v = $("v_courses"); header(v, true); pageTitle(v, "My Courses");
-  const cb = el("div", "chips"); v.append(cb);
-  const items = [{ id: "all", label: "All" }].concat(S.courses.filter(c => courseLessons(c.id).length).map(c => ({ id: c.id, label: c.title })));
-  chips(cb, items, F.courses, id => { F.courses = id; rCourses(); });
-  const pg = el("div", "pg"); v.append(pg);
-  const list = sortedLessons().filter(l => F.courses === "all" || l.courseId === F.courses);
-  if (!list.length) { const c = el("div", "card center"); c.append(el("div", "", "📚"), el("h2", "", "শীঘ্রই পাঠ আসছে"), el("p", "sub", "নতুন ভিডিও পাঠ যোগ হলেই এখানে দেখা যাবে।")); c.firstChild.style.fontSize = "48px"; pg.append(c); return; }
-  list.forEach(l => {
-    const b = el("button", "row"); b.type = "button"; const done = S.prog[l.id] && S.prog[l.id].done, c = courseOf(l);
-    const mid = el("div", "mid"); mid.append(el("b", "", l.title), el("span", "", c ? c.title : ""));
-    const rt = el("div", "rt"); if (done) rt.append(el("div", "bdg hi", "✓ Done"));
-    b.append(thumb(l), mid, rt); b.onclick = () => go("lesson", l.id); pg.append(b);
-  });
-}
-function rLesson(lid) {
-  const l = S.lessons.find(x => x.id === lid), v = $("v_lesson"); header(v, () => go("courses"));
-  const pg = el("div", "pg"); pg.style.paddingTop = "14px"; v.append(pg);
-  const p = S.prog[l.id] || {}, c = courseOf(l);
-  pg.append(videoBox(l.videoUrl));
-  const hd = el("div", "lhead"); hd.append(el("h2", "", l.title), el("p", "sub", (c ? c.title : "") + (p.done ? " · ✅ শেষ" : ""))); pg.append(hd);
-  const w = el("button", "btn gray sm", p.watched ? "✅ ভিডিও দেখেছি" : "ভিডিও দেখা শেষ ✔"); w.type = "button";
-  w.onclick = async () => { w.textContent = "✅ ভিডিও দেখেছি"; await saveProg(l, { watched: true }); }; pg.append(w);
-  const tabs = el("div", "tabs"), pane = el("div", "card"), btns = {};
-  [["note", "📝 Notes"], ["task", "🛠 Practice"], ["quiz", "❓ Quiz"]].forEach(([k, t]) => { const b = el("button", "", t); b.type = "button"; b.onclick = () => show(k); tabs.append(b); btns[k] = b; });
-  pg.append(tabs, pane);
-  function show(k) {
-    Object.entries(btns).forEach(([x, b]) => b.classList.toggle("on", x === k)); pane.textContent = "";
-    if (k === "note") pane.append(el("div", "txt", l.notes || "নোট শীঘ্রই আসছে।"));
-    if (k === "task") {
-      pane.append(el("div", "txt", l.task || "এই পাঠে আলাদা প্র্যাকটিস টাস্ক নেই।"));
-      if (l.task) { const b = el("button", "btn gr", S.prog[l.id] && S.prog[l.id].practiced ? "✅ প্র্যাকটিস করেছি" : "আমি করেছি ✔"); b.type = "button"; b.onclick = async () => { b.textContent = "✅ প্র্যাকটিস করেছি"; await saveProg(l, { practiced: true }); }; pane.append(b); }
-    }
-    if (k === "quiz") lessonQuiz(l, pane);
-  }
-  show("note");
-}
-function optBtn(text, pos) { const b = el("button", "opt"); b.type = "button"; b.append(el("span", "lt l" + pos, LET[pos]), el("span", "tx", text), el("span", "ic", "")); return b; }
-function lessonQuiz(l, pane) {
-  const Q = (l.quiz || []).filter(q => q && q.q);
-  if (!Q.length) {
-    pane.append(el("p", "txt", "এই পাঠে কুইজ নেই। ভিডিও দেখা শেষ হলে নিচের বোতাম চাপুন।"));
-    if (!(S.prog[l.id] && S.prog[l.id].done)) { const b = el("button", "btn gr", "পাঠ শেষ করুন ✔"); b.type = "button"; b.onclick = async () => { await saveProg(l, { watched: true, done: true, quizScore: 0, total: 0 }); b.textContent = "✅ শেষ হয়েছে"; }; pane.append(b); }
-    else pane.append(el("p", "res", "✅ এই পাঠ শেষ হয়েছে"));
-    return;
-  }
-  let i = 0, sc = 0;
-  function ask() {
-    pane.textContent = "";
-    if (i >= Q.length) return result();
-    const q = Q[i], hd = el("div", "qh"); hd.append(el("b", "", "Quiz"), el("span", "gt", (i + 1) + " / " + Q.length));
-    pane.append(hd, el("h3", "", q.q));
-    const box = el("div"), idx = shuffle([0, 1, 2, 3].filter(k => q.o[k])), ex = el("div", "exp"); ex.hidden = true;
-    idx.forEach((oi, pos) => {
-      const b = optBtn(q.o[oi], pos);
-      b.onclick = () => {
-        [...box.children].forEach((bb, p) => { bb.disabled = true; const o = idx[p]; if (o === q.c) { bb.classList.add("ok"); bb.lastChild.textContent = "✓"; } else if (o === oi) { bb.classList.add("bad"); bb.lastChild.textContent = "✗"; } });
-        const right = oi === q.c; if (right) sc++;
-        ex.className = "exp " + (right ? "good" : "wrong"); ex.textContent = right ? "✅ ঠিক!" : "❌ ভুল! ঠিক উত্তর: " + q.o[q.c]; ex.hidden = false;
-        const nx = el("button", "btn", i === Q.length - 1 ? "রেজাল্ট দেখুন" : "পরের প্রশ্ন ➜"); nx.type = "button"; nx.onclick = () => { i++; ask(); }; pane.append(nx);
-      };
-      box.append(b);
-    });
-    pane.append(box, ex);
-  }
-  async function result() {
-    const pass = sc >= Math.ceil(Q.length * 0.6);
-    pane.textContent = "";
-    const big = el("div", "", pass ? "🎉" : "💪"); big.style.cssText = "font-size:60px;text-align:center";
-    pane.append(big, el("h2", "res", sc + " / " + Q.length), el("p", "res", pass ? "দারুণ! পাঠ শেষ হয়েছে।" : "পাস করতে অন্তত " + Math.ceil(Q.length * 0.6) + "টা ঠিক লাগবে। আবার চেষ্টা করুন।"));
-    logAttempt("lesson", l.title, sc, Q.length);
-    if (pass) await saveProg(l, { watched: true, done: true, quizScore: Math.max(sc, (S.prog[l.id] || {}).quizScore || 0), total: Q.length });
-    const r = el("button", "btn gray", "আবার খেলুন"); r.type = "button"; r.onclick = () => { i = 0; sc = 0; ask(); }; pane.append(r);
-    const nl = sortedLessons().filter(x => x.courseId === l.courseId), k = nl.findIndex(x => x.id === l.id);
-    if (pass && nl[k + 1]) { const n = el("button", "btn", "পরের পাঠ ➜"); n.type = "button"; n.onclick = () => go("lesson", nl[k + 1].id); pane.append(n); }
-  }
-  ask();
-}
-
-/* ---- Quiz & Test ---- */
-function rQuiz() {
-  const v = $("v_quiz"); header(v, true); pageTitle(v, "Quiz & Test");
-  const pg = el("div", "pg"); v.append(pg);
-  const pool = allQ(), n = Math.min(10, pool.length), mins = Math.max(1, Math.round(n * 1.5));
-  const c = el("div", "card"); pg.append(c);
-  if (!pool.length) { c.append(el("h3", "", "পূর্ণ পরীক্ষা"), el("p", "sub", "এখনো কোনো প্রশ্ন নেই। প্রশ্ন যোগ হলে এখানে পরীক্ষা দিতে পারবেন।")); }
-  else {
-    c.append(el("h3", "", "🎓 পূর্ণ পরীক্ষা (Test)"), el("p", "sub", n + "টা প্রশ্ন · মোট নম্বর " + n * 10 + " · সময় " + mins + " মিনিট · সময় শেষ হলে নিজে থেকেই জমা হবে।"));
-    const b = el("button", "btn gr", "Start Test ▶"); b.type = "button"; b.onclick = () => startTest(v, pool, n, mins); c.append(b);
-  }
-  const dq = el("div", "card"); pg.append(dq); dailyInto(dq);
-}
-function startTest(v, pool, n, mins) {
-  const Qs = shuffle(pool).slice(0, n).map(q => ({ ...q, ord: shuffle([0, 1, 2, 3].filter(k => q.o[k])) }));
-  const ans = Qs.map(() => -1); let i = 0, finished = false; const end = Date.now() + mins * 60000;
-  header(v, () => { if (confirm("পরীক্ষা ছেড়ে বেরিয়ে যাবেন? এই পরীক্ষা জমা হবে না।")) go("quiz"); }); pageTitle(v, "Quiz & Test");
-  const pg = el("div", "pg"); v.append(pg); const st = el("div", "stat"), body = el("div"); pg.append(st, body);
-  let tm = null;
-  const left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
-  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  function stats() { st.textContent = ""; const a = el("div"), b = el("div"), c = el("div"); a.append(el("small", "", "🏆 Total Marks"), el("b", "", String(n * 10))); const t = el("b", "red", fmt(left())); tm = t; b.append(el("small", "", "⏱ Time Left"), t); c.append(el("small", "", "✅ Questions"), el("b", "", (i + 1) + " / " + n)); st.append(a, b, c); }
-  function draw() {
-    stats(); body.textContent = ""; const q = Qs[i];
-    const qc = el("div", "qc"); qc.append(el("div", "qn", "Q." + (i + 1)), el("h3", "", q.q)); body.append(qc);
-    const done = ans[i] >= 0;
-    q.ord.forEach((oi, pos) => { const b = optBtn(q.o[oi], pos);
-      if (done) { b.disabled = true; if (oi === q.c) { b.classList.add("ok"); b.lastChild.textContent = "✓"; } else if (oi === ans[i]) { b.classList.add("bad"); b.lastChild.textContent = "✗"; } }
-      else b.onclick = () => { ans[i] = oi; draw(); };
-      body.append(b); });
-    if (done) { const fb = el("div", "exp " + (ans[i] === q.c ? "good" : "wrong")); fb.textContent = ans[i] === q.c ? "✅ ঠিক উত্তর!" : "❌ ভুল! ঠিক উত্তর: " + q.o[q.c]; body.append(fb); }
-    const nv = el("div", "nvr"); const pv = el("button", "btn", "‹ Previous"); pv.type = "button"; pv.disabled = i === 0; pv.onclick = () => { i--; draw(); };
-    const nx = el("button", "btn" + (i === n - 1 ? " gr" : ""), i === n - 1 ? "Submit ✔" : "Next ›"); nx.type = "button"; nx.onclick = () => { if (i === n - 1) { if (ans.includes(-1) && !confirm("কিছু প্রশ্নের উত্তর দেননি। তবুও জমা দেবেন?")) return; finish(); } else { i++; draw(); } };
-    nv.append(pv, nx); body.append(nv);
-  }
-  QT = setInterval(() => { if (finished) return; const s = left(); if (tm) tm.textContent = fmt(s); if (s <= 0) finish(); }, 1000);
-  async function finish() {
-    if (finished) return; finished = true; if (QT) { clearInterval(QT); QT = null; }
-    const right = Qs.reduce((s, q, k) => s + (ans[k] === q.c ? 1 : 0), 0), score = right * 10, pct = Math.round(right / n * 100);
-    logAttempt("test", "পূর্ণ পরীক্ষা", score, n * 10, Qs.map((q, k) => ({ q: String(q.q).slice(0, 140), you: ans[k] >= 0 ? String(q.o[ans[k]]).slice(0, 80) : "", right: String(q.o[q.c]).slice(0, 80), ok: ans[k] === q.c })));
-    if (score > ((me && me.bestTest) || 0)) { me.bestTest = score; try { await setDoc(doc(db, "users", user.uid), { bestTest: score }, { merge: true }); } catch (e) {} }
-    syncScore(); showResult(Qs, ans, right, n, pct);
-  }
-  function showResult(Qs2, a2, right, total, pct) {
-    header(v, true); v.textContent = ""; header(v, () => go("home"));
-    const rb = el("div", "pg"); rb.style.paddingTop = "14px"; v.append(rb);
-    rb.append(el("div", "ribbon", "Quiz Result"));
-    const rc = el("div", "rc"), rg = el("div", "rg"); rg.style.background = "conic-gradient(#22c55e " + pct * 3.6 + "deg,#dbe8ff 0)"; rg.append(el("span", "", pct + "%"));
-    const rn = el("div", "rn"), c1 = el("div", "c"), c2 = el("div", "w"), c3 = el("div", "o", "⭐ Out of " + total);
-    c1.append(el("b", "", "✓ " + right), el("span", "", "Correct")); c2.append(el("b", "", "✗ " + (total - right)), el("span", "", "Wrong")); rn.append(c1, c2, c3); rc.append(rg, rn); rb.append(rc);
-    const msg = pct >= 80 ? ["Excellent!", "Keep Learning & Growing...", "👍"] : pct >= 60 ? ["Good Job!", "আরেকটু অনুশীলন করলেই সেরা হবেন।", "🙂"] : ["Keep Trying!", "পাঠগুলো আবার দেখে নিয়ে চেষ্টা করুন।", "💪"];
-    const ex = el("div", "exc"), ex2 = el("div"); ex2.append(el("b", "", msg[0]), el("span", "", msg[1])); ex.append(el("i", "", msg[2]), ex2); rb.append(ex);
-    const cr = el("div", "crow"); const ta = el("button", "btn pu", "↻ Try Again"); ta.type = "button"; ta.onclick = () => go("quiz"); const hm = el("button", "btn gr", "🏠 Home"); hm.type = "button"; hm.onclick = () => go("home"); cr.append(ta, hm); rb.append(cr);
-    const vd = el("button", "btn", "📊 View Details"); vd.type = "button"; rb.append(vd); const dt = el("div", "dt"); dt.hidden = true; rb.append(dt);
-    vd.onclick = () => { dt.hidden = !dt.hidden; dt.textContent = ""; Qs2.forEach((q, k) => { const r = el("div", "card"); r.style.padding = "12px"; const good = a2[k] === q.c; r.append(el("b", "", (k + 1) + ". " + q.q), el("p", "", (good ? "✅ " : "❌ ") + "আপনার উত্তর: " + (a2[k] >= 0 ? q.o[a2[k]] : "দেননি")), el("p", "sub", "ঠিক উত্তর: " + q.o[q.c])); dt.append(r); }); };
-  }
-  draw();
-}
-async function dailyInto(box) {
-  const d = today(); box.textContent = "";
-  try {
-    let Q = null; const qs = await getDoc(doc(db, "questions", d));
-    if (qs.exists() && !qs.data().bank) Q = qs.data();
-    else if (S.bank.length) { const dayNo = Math.floor(new Date(d + "T00:00:00").getTime() / 86400000); Q = S.bank[dayNo % S.bank.length]; }
-    if (!Q) { box.append(el("h3", "", "📅 আজকের প্রশ্ন"), el("p", "sub", "আজকের প্রশ্ন এখনো আসেনি। একটু পরে দেখুন।")); return; }
-    const mine = await getDoc(doc(db, "answers", d + "_" + user.uid));
-    const hd = el("div", "qh"); hd.append(el("b", "", "📅 আজকের প্রশ্ন"), el("span", "gt", d));
-    const ex = el("div", "exp"), ob = el("div"); ex.hidden = true; box.append(hd, el("h3", "", Q.q), ob, ex);
-    function reveal(oi, already) {
-      [...ob.children].forEach(b => { const o = +b.dataset.i; b.disabled = true; if (o === Q.c) { b.classList.add("ok"); b.lastChild.textContent = "✓"; } else if (o === oi) { b.classList.add("bad"); b.lastChild.textContent = "✗"; } });
-      ex.className = "exp " + (oi === Q.c ? "good" : "wrong");
-      ex.textContent = (already ? "আপনি আজ আগেই উত্তর দিয়েছেন। " : "") + (oi === Q.c ? "✅ ঠিক! " : "❌ ভুল! ঠিক উত্তর: " + Q.o[Q.c] + "। ") + (Q.e || "") + " কাল আবার আসুন!"; ex.hidden = false;
-    }
-    shuffle([0, 1, 2, 3].filter(i => Q.o[i])).forEach((oi, pos) => {
-      const b = optBtn(Q.o[oi], pos); b.dataset.i = oi;
-      b.onclick = () => { reveal(oi, false); setDoc(doc(db, "answers", d + "_" + user.uid), { uid: user.uid, date: d, choice: oi, name: me.name, email: me.email || "", qtext: String(Q.q).slice(0, 200), choiceText: String(Q.o[oi]).slice(0, 100), right: oi === Q.c, at: serverTimestamp() }).catch(() => err("উত্তর জমা হয়নি। অ্যাপ বন্ধ করে আবার খুলুন।")); };
-      ob.append(b);
-    });
-    if (mine.exists()) reveal(mine.data().choice, true);
-  } catch (e) { box.append(el("p", "sub", "নেট না থাকায় আজকের প্রশ্ন আনা যায়নি।")); }
-}
-
-/* ---- My Result ---- */
-function rResult() {
-  const v = $("v_result"); header(v, true); pageTitle(v, "My Result");
-  const pg = el("div", "pg"); v.append(pg);
-  const st = el("div", "stat");
-  [["📚 Lessons", doneCount() + " / " + S.lessons.length], ["⭐ Points", String(points())], ["🏅 Best Test", String((me.bestTest || 0)) + " / 100"]].forEach(([a, b]) => { const d = el("div"); d.append(el("small", "", a), el("b", "", b)); st.append(d); });
-  pg.append(st);
-  const pc = el("div", "card"); pc.append(el("h3", "", "📈 Course Progress")); let any = false;
-  S.courses.forEach(c => { const n = courseLessons(c.id).length; if (!n) return; any = true; const d = courseDone(c.id), r = el("div"); r.style.marginTop = "12px"; r.append(el("b", "", (c.icon || "") + " " + c.title), el("span", "sub", "  " + d + "/" + n)); const pb = el("div", "pb"), i = el("i"); i.style.width = (d / n * 100) + "%"; pb.append(i); r.append(pb); pc.append(r); });
-  if (!any) pc.append(el("p", "sub", "এখনো কোনো কোর্স শুরু হয়নি।")); pg.append(pc);
-  const hc = el("div", "card"); hc.append(el("h3", "", "📝 Quiz History")); pg.append(hc);
-  if (!S.attempts.length) hc.append(el("p", "sub", "এখনো কোনো কুইজ দেননি।"));
-  S.attempts.slice(0, 30).forEach(a => {
-    const r = el("div", "rk"), mid = el("div", "nm"); mid.append(el("div", "", a.title), el("small", "sub", (a.type === "test" ? "Test" : "Lesson quiz") + " · " + (a.at ? fmtMs(tms(a.at)) : "Today")));
-    const p = a.total ? a.score / a.total : 0; r.append(mid, el("span", "bdg " + (p >= 0.8 ? "hi" : p >= 0.5 ? "mid2" : "lo"), a.score + " / " + a.total)); hc.append(r);
-  });
-  const cb = el("button", "btn yl", "🏅 Get Certificate"); cb.type = "button"; cb.onclick = () => go("certs"); pg.append(cb);
-}
-function fullCourses() { return S.courses.filter(c => courseLessons(c.id).length && courseDone(c.id) === courseLessons(c.id).length); }
-function rCerts() {
-  const v = $("v_certs"); header(v, () => go("home")); pageTitle(v, "Certificate");
-  const pg = el("div", "pg"); v.append(pg); const full = fullCourses();
-  if (!full.length) { const c = el("div", "card center"); c.append(el("div", "", "🏅"), el("h3", "", "এখনো কোনো সার্টিফিকেট নেই"), el("p", "sub", "কোনো কোর্সের সব পাঠ আর কুইজ শেষ করলে সেই কোর্সের সার্টিফিকেট এখানে পাবেন।")); c.firstChild.style.fontSize = "54px"; pg.append(c); return; }
-  full.forEach(c => { const b = el("button", "btn pu", "🏅 " + c.title + " — Download"); b.type = "button"; b.onclick = () => certificate(c); pg.append(b); });
-}
-function certificate(course) {
-  const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 1130; const g = cv.getContext("2d");
-  const grd = g.createLinearGradient(0, 0, 1600, 1130); grd.addColorStop(0, "#0a2fa8"); grd.addColorStop(1, "#1747e0"); g.fillStyle = grd; g.fillRect(0, 0, 1600, 1130);
-  g.fillStyle = "#fff"; g.fillRect(50, 50, 1500, 1030); g.strokeStyle = "#ffd21f"; g.lineWidth = 14; g.strokeRect(70, 70, 1460, 990);
-  g.textAlign = "center"; g.fillStyle = "#0a2fa8"; g.font = "bold 84px sans-serif"; g.fillText("CERTIFICATE", 800, 240);
-  g.fillStyle = "#0f1a4a"; g.font = "36px sans-serif"; g.fillText("OF COMPLETION", 800, 300);
-  g.font = "34px sans-serif"; g.fillStyle = "#5b6794"; g.fillText("This is to certify that", 800, 410);
-  g.fillStyle = "#1747e0"; g.font = "bold 92px sans-serif"; g.fillText(me.name, 800, 540);
-  g.fillStyle = "#5b6794"; g.font = "34px sans-serif"; g.fillText("has successfully completed all lessons of the course", 800, 640);
-  g.fillStyle = "#0f1a4a"; g.font = "bold 58px sans-serif"; g.fillText(course.title, 800, 740);
-  g.fillStyle = "#5b6794"; g.font = "30px sans-serif"; g.fillText("Date: " + new Date().toLocaleDateString("en-GB"), 800, 850);
-  g.fillStyle = "#0a2fa8"; g.font = "bold 46px sans-serif"; g.fillText("Jit Learning Live", 800, 960);
-  g.fillStyle = "#5b6794"; g.font = "26px sans-serif"; g.fillText("Jit Computer Academy · Learn • Practice • Grow", 800, 1010);
-  cv.toBlob(b => { if (!b) { err("সার্টিফিকেট বানানো যায়নি।"); return; } const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "Certificate-" + course.title.replace(/[^\w\u0980-\u09FF]+/g, "_") + ".png"; document.body.appendChild(a); a.click(); a.remove(); }, "image/png");
-}
-
-/* ---- Rewards / Help / Settings ---- */
-async function rRewards() {
-  const v = $("v_rewards"); header(v, true); pageTitle(v, "Earn Reward");
-  const pg = el("div", "pg"); v.append(pg);
-  const c = el("div", "card center"); c.append(el("div", "", "🏆"), el("h2", "", "⭐ " + points() + " Points"), el("p", "sub", "পাঠের কুইজ আর পরীক্ষায় ঠিক উত্তর দিলে পয়েন্ট বাড়ে (প্রতি ঠিক উত্তরে ১০)।")); c.firstChild.style.fontSize = "56px"; pg.append(c);
-  const lc = el("div", "card"); lc.append(el("h3", "", "🥇 Top Students")); pg.append(lc); lc.append(el("p", "sub", "লোড হচ্ছে…"));
-  try {
-    const s = await getDocs(collection(db, "scores")), arr = s.docs.map(d => d.data()).sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 20);
-    lc.textContent = ""; lc.append(el("h3", "", "🥇 Top Students"));
-    if (!arr.length) lc.append(el("p", "sub", "এখনো কেউ পয়েন্ট পায়নি। প্রথম হোন!"));
-    arr.forEach((x, i) => { const r = el("div", "rk" + (x.uid === user.uid ? " me" : "")); r.append(el("div", "n", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)), el("div", "nm", x.name || "-"), el("span", "bdg", "⭐ " + (x.points || 0))); lc.append(r); });
-  } catch (e) { lc.textContent = ""; lc.append(el("p", "sub", "লোড করা যায়নি।")); }
-}
-/* ---- Live Exam (পেইড, সময় ধরে) ---- */
-const fmtDT = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
-const feeTxt = e => (+e.fee > 0 ? "₹" + e.fee : "ফ্রি");
-const exSt = e => { const n = Date.now(); return n < tms(e.startsAt) ? "soon" : n <= tms(e.endsAt) ? "live" : "over"; };
-async function loadExams() {
-  try { const r = await getDocs(collection(db, "exams")); S.exams = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt)); } catch (e) { S.exams = []; }
-}
-async function rExam(id) {
-  const v = $("v_exam"); header(v, true); pageTitle(v, "Live Exam");
-  const pg = el("div", "pg"); v.append(pg); pg.append(el("p", "sub", "লোড হচ্ছে…"));
-  await loadExams(); if ($("v_exam").hidden) return; pg.textContent = "";
-  if (!S.exams.length) { const c = el("div", "card"); c.append(el("h3", "", "🏆 লাইভ পরীক্ষা"), el("p", "sub", "এখন কোনো লাইভ পরীক্ষা নেই। নতুন পরীক্ষা এলে হোমে জানানো হবে।")); pg.append(c); return; }
-  for (const e of S.exams.slice(0, 6)) { const c = el("div", "card"); pg.append(c); await drawExam(c, e); }
-}
-async function drawExam(c, e) {
-  if (QT) { clearInterval(QT); QT = null; }
-  c.textContent = "";
-  const st = exSt(e), s = tms(e.startsAt), f = tms(e.endsAt);
-  c.append(el("h3", "", "🏆 " + e.title), el("p", "sub", "💰 ফি " + feeTxt(e) + " · 🕒 শুরু " + fmtDT(s) + " · শেষ " + fmtDT(f) + " · " + e.count + "টা প্রশ্ন"));
-  if (e.note) c.append(el("p", "sub", e.note));
-  let en = null, ans = null;
-  try { const g = await getDoc(doc(db, "entries", e.id + "_" + user.uid)); if (g.exists()) en = g.data(); } catch (x) {}
-  try { const g = await getDoc(doc(db, "examAns", e.id + "_" + user.uid)); if (g.exists()) ans = g.data(); } catch (x) {}
-  const msg = (t, cls) => { const m = el("div", "exp " + (cls || "")); m.textContent = t; c.append(m); return m; };
-  const redo = lbl => { const b = el("button", "btn gray", lbl); b.type = "button"; b.onclick = async () => { try { await deleteDoc(doc(db, "entries", e.id + "_" + user.uid)); } catch (x) { err("মোছা যায়নি।"); return; } drawExam(c, e); }; c.append(b); };
-  if (st === "over") return examResult(c, e, en, ans);
-  if (!en && !(+e.fee > 0)) {
-    c.append(el("div", "exp", "এই পরীক্ষা বিনামূল্যে। যোগ দিতে নিচের বোতাম চাপুন।"));
-    const jb = el("button", "btn gr", "✅ বিনামূল্যে যোগ দিন"); jb.type = "button";
-    jb.onclick = async () => {
-      jb.disabled = true; const ref = doc(db, "entries", e.id + "_" + user.uid), base = { examId: e.id, uid: user.uid, name: me.name, phone: me.phone || "", utr: "FREEENTRY", at: serverTimestamp() };
-      try { await setDoc(ref, { ...base, status: "approved" }); }
-      catch (x1) { try { await setDoc(ref, { ...base, status: "pending" }); } catch (x2) { err("যোগ দেওয়া হয়নি। নেট দেখুন বা আবার চেষ্টা করুন।"); jb.disabled = false; return; } }
-      drawExam(c, e);
-    };
-    c.append(jb); return;
-  }
-  if (!en) {
-    const how = el("div", "exp");
-    how.append(el("b", "", "অংশ নিতে ঠিক ₹" + e.fee + " পাঠান:"), el("br"), document.createTextNode("নিচের QR যেকোনো UPI অ্যাপ (GPay, PhonePe, Paytm) দিয়ে স্ক্যান করুন। একই ফোনে থাকলে QR-এর স্ক্রিনশট নিয়ে অ্যাপের 'গ্যালারি থেকে স্ক্যান' দিয়ে দিন, অথবা নিচের UPI ID কপি করে পাঠান। টাকা পাঠিয়ে Transaction ID (UTR) লিখে জমা দিন। অ্যাডমিন মিলিয়ে চালু করে দেবেন।"));
-    c.append(how);
-    const qi = el("img", "payqr"); qi.src = "data:image/png;base64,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"; qi.alt = "UPI QR কোড"; c.append(qi);
-    const uid = e.upi || DEFAULT_UPI, ur = el("div", "upirow"); ur.append(el("span", "", "UPI ID: " + uid));
-    const cp = el("button", "btn gray sm", "📋 কপি"); cp.type = "button"; cp.onclick = async () => { try { await navigator.clipboard.writeText(uid); ok("UPI ID কপি হয়েছে।"); } catch (x) { err("কপি হয়নি। হাতে লিখে নিন: " + uid); } }; ur.append(cp); c.append(ur);
-    const fl = el("div", "field"), inp = document.createElement("input"); inp.placeholder = "Transaction ID / UTR (১২ সংখ্যা)"; inp.setAttribute("aria-label", "Transaction ID"); fl.append(inp); c.append(fl);
-    const b = el("button", "btn", "✅ পেমেন্ট করেছি, জমা দিন"); b.type = "button";
-    b.onclick = async () => {
-      const u = inp.value.trim(); if (!/^[A-Za-z0-9]{8,30}$/.test(u)) { err("Transaction ID ঠিক করে লিখুন (অন্তত ৮টা অক্ষর/সংখ্যা)।"); return; }
-      b.disabled = true;
-      try { await setDoc(doc(db, "entries", e.id + "_" + user.uid), { examId: e.id, uid: user.uid, name: me.name, phone: me.phone || "", utr: u, status: "pending", at: serverTimestamp() }); drawExam(c, e); }
-      catch (x) { err("জমা হয়নি। নেট দেখুন বা পরীক্ষার সময় শেষ হয়েছে কিনা দেখুন।"); b.disabled = false; }
-    };
-    c.append(b); return;
-  }
-  if (en.status === "pending") { msg("⏳ আপনার পেমেন্ট অ্যাডমিন যাচাই করছেন। অনুমোদন হলে এখানে দেখাবে। UTR: " + en.utr); redo("ভুল হলে মুছে আবার দিন"); return; }
-  if (en.status === "rejected") { msg("❌ পেমেন্ট মেলেনি। সঠিক Transaction ID দিয়ে আবার জমা দিন।", "wrong"); redo("আবার জমা দিন"); return; }
-  if (ans) { msg("✅ আপনার উত্তর জমা হয়েছে। পরীক্ষা শেষ হলে ফলাফল আর র‍্যাঙ্ক এখানে আসবে।", "good"); return; }
-  if (st === "soon") {
-    const m = msg("✅ আপনি অনুমোদিত। প্রশ্ন শুরুর সময়ের আগে কেউ দেখতে পাবে না।", "good"), cd = el("h3", "", ""); c.append(cd);
-    const tick = () => { const left = Math.max(0, Math.round((s - Date.now()) / 1000)); if (left <= 0) { clearInterval(QT); QT = null; drawExam(c, e); return; } const h = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60), se = left % 60; cd.textContent = "⏱ শুরু হতে বাকি " + (h ? h + " ঘণ্টা " : "") + mi + " মিনিট " + se + " সেকেন্ড"; };
-    tick(); QT = setInterval(tick, 1000); return;
-  }
-  msg("🔴 পরীক্ষা চলছে! শেষ হবে " + fmtDT(f) + "। সময় শেষে নিজে থেকেই জমা হবে।", "good");
-  const b = el("button", "btn gr", "▶ পরীক্ষা শুরু করুন"); b.type = "button"; b.onclick = () => runExam(e); c.append(b);
-}
-async function runExam(e) {
-  let qs;
-  try { const g = await getDoc(doc(db, "examQ", e.id)); qs = g.data().qs; } catch (x) { err("প্রশ্ন আনা যায়নি। নেট দেখুন, তারপর আবার চাপুন।"); return; }
-  const v = $("v_exam"), n = qs.length, end = tms(e.endsAt), choice = qs.map(() => -1), ord = qs.map(q => shuffle([0, 1, 2, 3].filter(k => q.o[k])));
-  let i = 0, done = false, sending = false;
-  if (EXC) EXC();
-  const MAXL = 3; let leaves = 0; const warnEl = el("div", "exp wrong"); warnEl.hidden = true;
-  const onVis = () => {
-    if (done || sending) return;
-    if (document.hidden) { leaves++; return; }
-    if (leaves > 0) {
-      warnEl.hidden = false;
-      warnEl.textContent = leaves >= MAXL ? "🚫 আপনি " + leaves + " বার অ্যাপ ছেড়েছেন, তাই উত্তর জমা হচ্ছে।" : "⚠️ আপনি অ্যাপ ছেড়ে গিয়েছিলেন (" + leaves + "/" + MAXL + ")। " + MAXL + " বার হলে উত্তর নিজে থেকেই জমা হয়ে যাবে।";
-      if (leaves >= MAXL) submit();
-    }
-  };
-  document.addEventListener("visibilitychange", onVis);
-  EXC = () => document.removeEventListener("visibilitychange", onVis);
-  header(v, () => { if (confirm("এখন বেরোলে উত্তর জমা হবে না, তবে সময় চলতে থাকবে। বেরোবেন?")) go("exam"); }); pageTitle(v, e.title);
-  const pg = el("div", "pg"); v.append(pg); const st = el("div", "stat"), body = el("div"); pg.append(st, warnEl, body);
-  const left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
-  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  let tmEl = null, ringEl = null; const TOT = Math.max(1, Math.round((end - tms(e.startsAt)) / 1000));
-  function stats() {
-    st.textContent = ""; st.className = "xhead";
-    const rw = el("div", "ringt"); rw.innerHTML = '<svg viewBox="0 0 100 100"><circle class="rbg" cx="50" cy="50" r="44"/><circle class="rfg" cx="50" cy="50" r="44"/></svg>';
-    ringEl = rw.querySelector(".rfg"); ringEl.style.strokeDashoffset = String(276.46 * (1 - Math.min(1, left() / TOT)));
-    tmEl = el("b", "", fmt(left())); rw.append(tmEl);
-    const ql = el("div", "qlab"); ql.append(el("b", "", "Question " + (i + 1) + " / " + n), el("span", "", "💰 " + feeTxt(e)));
-    const ds = el("div", "dashes"); for (let k = 0; k < n; k++) ds.append(el("i", k <= i ? "on" : ""));
-    st.append(rw, ql, ds);
-  }
-  async function submit() {
-    if (done || sending) return; sending = true; if (QT) { clearInterval(QT); QT = null; }
-    try { const ref = doc(db, "examAns", e.id + "_" + user.uid), base = { examId: e.id, uid: user.uid, name: me.name, choices: choice, at: serverTimestamp() }; try { await setDoc(ref, { ...base, leaves }); } catch (x0) { await setDoc(ref, base); } done = true; go("exam"); ok("✅ উত্তর জমা হয়েছে। পরীক্ষা শেষে ফলাফল আসবে।"); }
-    catch (x) { sending = false; err("জমা হয়নি! নেট দেখে আবার 'জমা দিন' চাপুন। সময় শেষ হলে আর জমা হবে না।"); }
-  }
-  function draw() {
-    stats(); body.textContent = ""; const q = qs[i];
-    const qc = el("div", "qc"); qc.append(el("div", "qn", "Q." + (i + 1)), el("h3", "", q.q)); body.append(qc);
-    ord[i].forEach((oi, pos) => { const b = optBtn(q.o[oi], pos); if (choice[i] === oi) { b.classList.add("sel"); b.lastChild.textContent = "✓"; } b.onclick = () => { choice[i] = oi; draw(); }; body.append(b); });
-    const nv = el("div", "nvr"), pv = el("button", "btn", "‹ Previous"); pv.type = "button"; pv.disabled = i === 0; pv.onclick = () => { i--; draw(); };
-    const nx = el("button", "btn" + (i === n - 1 ? " gr" : ""), i === n - 1 ? "Submit ✔" : "Next ›"); nx.type = "button";
-    nx.onclick = () => { if (i === n - 1) { if (choice.includes(-1) && !confirm("কিছু প্রশ্নের উত্তর দেননি। তবুও জমা দেবেন?")) return; submit(); } else { i++; draw(); } };
-    nv.append(pv, nx); body.append(nv);
-    const rb = el("div", "rankbar"); rb.append(el("span", "", "📝 উত্তর দিয়েছেন"), el("b", "", choice.filter(x => x >= 0).length + " / " + n)); body.append(rb);
-  }
-  QT = setInterval(() => { const s = left(); if (tmEl) tmEl.textContent = fmt(s); if (ringEl) ringEl.style.strokeDashoffset = String(276.46 * (1 - Math.min(1, s / TOT))); if (s <= 3) submit(); }, 1000);
-  draw();
-}
-async function examResult(c, e, en, ans) {
-  const wait = el("p", "sub", "ফলাফল আনা হচ্ছে…"); c.append(wait);
-  let key = null, qs = null;
-  try { const g = await getDoc(doc(db, "examKey", e.id)); if (g.exists()) key = g.data().c; } catch (x) {}
-  if (ans) { try { const g = await getDoc(doc(db, "examQ", e.id)); if (g.exists()) qs = g.data().qs; } catch (x) {} }
-  let res = []; try { const r = await getDocs(query(collection(db, "examRes"), where("examId", "==", e.id))); res = r.docs.map(d => d.data()).sort((a, b) => b.score - a.score || a.at - b.at); } catch (x) {}
-  wait.remove();
-  if (en && en.status === "approved" && !ans) c.append(el("div", "exp wrong", "আপনি এই পরীক্ষায় উত্তর জমা দেননি।"));
-  if (ans && key) {
-    const sc = key.reduce((s, k, j) => s + (ans.choices[j] === k ? 1 : 0), 0), box = el("div", "exp good"); box.textContent = "🎯 আপনার স্কোর: " + sc + " / " + key.length + " (ঠিক " + sc + ", ভুল " + (key.length - sc) + ")"; c.append(box);
-    if (qs) { const dt = el("details"); dt.append(el("summary", "", "📊 প্রতিটা প্রশ্নের উত্তর দেখুন")); qs.forEach((q, j) => { const good = ans.choices[j] === key[j]; dt.append(el("p", "", (j + 1) + ". " + q.q), el("p", "sub", (good ? "✅ " : "❌ ") + "আপনার: " + (ans.choices[j] >= 0 ? q.o[ans.choices[j]] : "দেননি") + (good ? "" : " · ঠিক: " + q.o[key[j]]))); }); c.append(dt); }
-  } else if (ans) c.append(el("p", "sub", "ফলাফল এখনো প্রকাশ হয়নি। একটু পরে দেখুন।"));
-  if (res.length) {
-    const myr = res.find(r => r.uid === user.uid);
-    if (myr) { const t = el("div", "trophy"); t.append(el("div", "tr", "🏆"), el("h3", "", "অভিনন্দন " + myr.name + "!"), el("p", "sub", "আপনার স্কোর " + myr.score + " / " + myr.total + " · র‍্যাঙ্ক " + (res.indexOf(myr) + 1))); c.append(t); }
-    const pod = el("div", "podium");
-    [1, 0, 2].forEach(k => { const r = res[k]; if (!r) return; const p = el("div", "pod p" + (k + 1)); p.append(el("div", "medal", ["🥇", "🥈", "🥉"][k]), el("b", "", r.name), el("span", "", r.score + " / " + r.total)); pod.append(p); });
-    c.append(pod, el("h3", "", "🏅 র‍্যাঙ্ক তালিকা"));
-    res.slice(0, 10).forEach((r, k) => { const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", (k + 1) + ". " + r.name + (r.uid === user.uid ? " (আপনি)" : "")), el("span", "", r.score + " / " + r.total)); row.append(mid); c.append(row); });
-    const my = res.findIndex(r => r.uid === user.uid); if (my >= 10) c.append(el("p", "sub", "আপনার র‍্যাঙ্ক: " + (my + 1) + " / " + res.length));
-  } else c.append(el("p", "sub", "র‍্যাঙ্ক তালিকা শিগগিরই প্রকাশ হবে।"));
-}
-
-function rHelp() {
-  const v = $("v_help"); header(v, true); pageTitle(v, "Help & Support");
-  const pg = el("div", "pg"); v.append(pg); const c = el("div", "card"); pg.append(c);
-  c.append(el("h3", "", "💬 আমাদের সাথে যোগাযোগ করুন"), el("p", "sub", "কোনো সমস্যা হলে বা কিছু জানতে চাইলে জানান।"));
-  const w = el("a", "btn gr", "WhatsApp-এ মেসেজ করুন"); w.href = "https://wa.me/91" + SUPPORT_PHONE + "?text=" + encodeURIComponent("Jit Learning Live অ্যাপ নিয়ে একটা প্রশ্ন ছিল।"); w.target = "_blank"; w.rel = "noopener";
-  const t = el("a", "btn", "📞 ফোন করুন"); t.href = "tel:+91" + SUPPORT_PHONE; c.append(w, t);
-  const f = el("div", "card"); f.append(el("h3", "", "❓ সাধারণ প্রশ্ন"), el("div", "txt", "• পাসওয়ার্ড ভুলে গেলে: লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন।\n• ভিডিও না চললে: নেট দেখে আবার চেষ্টা করুন।\n• সার্টিফিকেট পেতে: কোর্সের সব পাঠ আর কুইজ শেষ করুন।\n• Facebook/Instagram থেকে লিংক খুললে লগইন হয় না, তাই Chrome-এ খুলুন।")); pg.append(f);
-}
-function rSettings() {
-  const v = $("v_settings"); header(v, true); pageTitle(v, "Settings");
-  const pg = el("div", "pg"); v.append(pg); const card = el("div", "card"); pg.append(card);
-  function paint(edit) {
-    card.textContent = ""; const pr = el("div"); pr.style.cssText = "display:flex;gap:14px;align-items:center;margin-bottom:10px";
-    const nm = el("div"); nm.append(el("h2", "", me.name), el("p", "sub", user.email || "")); pr.append(avatar(), nm); card.append(pr);
-    if (!edit) {
-      card.append(el("p", "", "📱 Mobile: " + (me.phone ? "+91 " + me.phone : "—")));
-      const e = el("button", "btn gray sm", "✏️ নাম / নম্বর বদলান"); e.type = "button"; e.onclick = () => paint(true); card.append(e);
-    } else {
-      const n1 = document.createElement("input"), n2 = document.createElement("input"); n1.value = me.name; n1.setAttribute("aria-label", "নাম"); n2.value = me.phone || ""; n2.inputMode = "numeric"; n2.maxLength = 10; n2.setAttribute("aria-label", "মোবাইল নম্বর");
-      const f1 = el("div", "field"), f2 = el("div", "field"); f1.append(n1); f2.append(n2);
-      const sv = el("button", "btn sm", "Save"); sv.type = "button";
-      sv.onclick = async () => { const a = n1.value.trim(), b = n2.value.replace(/\D/g, ""); if (!a || !/^[6-9]\d{9}$/.test(b)) { err("নাম আর সঠিক ১০ সংখ্যার নম্বর দিন।"); return; } try { await setDoc(doc(db, "users", user.uid), { name: a, phone: b }, { merge: true }); me.name = a; me.phone = b; err(""); syncScore(); paint(false); } catch (e) { err("সেভ হয়নি।"); } };
-      const cn = el("button", "btn gray sm", "Cancel"); cn.type = "button"; cn.onclick = () => paint(false); card.append(f1, f2, sv, cn);
-    }
-  }
-  paint(false);
-  const pw = el("button", "btn", "🔑 পাসওয়ার্ড বদলান (ইমেইলে লিংক যাবে)"); pw.type = "button";
-  pw.onclick = async () => { try { await sendPasswordResetEmail(auth, user.email); ok("✅ " + user.email + " ঠিকানায় লিংক পাঠানো হয়েছে।"); } catch (e) { err(authMsg(e)); } }; pg.append(pw);
-  const hp = el("button", "btn gray", "💬 Help & Support"); hp.type = "button"; hp.onclick = () => go("help"); pg.append(hp);
-  const ins = el("div", "card"); ins.style.marginTop = "14px"; ins.append(el("h3", "", "📲 ফোনে ইনস্টল করুন"), el("p", "sub", "Chrome-এ এই লিংক খুলে ⋮ মেনু → \"Install app\" বা \"Add to Home screen\" চাপুন।")); pg.append(ins);
-  const o = el("button", "btn line", "লগআউট"); o.type = "button"; o.onclick = () => signOut(auth); pg.append(o);
-}
-
-/* ---- Admin ---- */
-const A = { users: [], attempts: [], answers: null, questions: null, scores: {}, sel: null };
-const SEED = [["💻", "কম্পিউটার বেসিক থেকে অ্যাডভান্সড"], ["🖥️", "কম্পিউটার পার্টস ও হার্ডওয়্যার"], ["🪟", "Windows 10 ও 11 ব্যবহার"], ["⌨️", "Keyboard ও Mouse Practical"], ["⚡", "সব Shortcut Keys"], ["📝", "MS Word সম্পূর্ণ Practical"], ["📊", "MS Excel সম্পূর্ণ Practical"], ["📽️", "MS PowerPoint"], ["🌐", "Internet ও Email"], ["🎨", "Paint ও Notepad"], ["⚙️", "Control Panel ও Settings"], ["🧾", "Tally ও GST Practical"]];
-let editId = null;
-const DEFMSG = "নতুন পাঠ আর কুইজ এসে গেছে! Jit Learning Live অ্যাপ খুলে দেখুন।";
-async function rAdmin() {
-  const v = $("v_admin"); header(v, true);
-  if (!isAdmin) { go("home"); return; }
-  v.append(el("p", "res", "লোড হচ্ছে…"));
-  try { await loadAll(); await loadAdminData(); } catch (e) { header(v, true); v.append(el("p", "warn", "অ্যাডমিন ডেটা আনা যায়নি। নেট আর Rules দেখুন।")); return; }
-  drawAdmin();
-}
-async function loadAdminData() {
-  const [us, pr, as, qs, at, sc] = await Promise.all([getDocs(collection(db, "users")), getDocs(collection(db, "progress")), getDocs(collection(db, "answers")), getDocs(collection(db, "questions")), getDocs(collection(db, "attempts")), getDocs(collection(db, "scores"))]);
-  const M = {};
-  us.forEach(d => { const u = d.data(), id = u.uid || d.id; M[id] = { uid: id, name: u.name || "-", phone: u.phone || "", email: u.email || "", joined: tms(u.joined), done: 0, last: tms(u.joined), points: 0 }; });
-  pr.forEach(d => { const p = d.data(), m = M[p.uid]; if (!m) return; if (p.done) m.done++; m.last = Math.max(m.last, tms(p.at)); });
-  as.forEach(d => { const a = d.data(), m = M[a.uid]; if (m) m.last = Math.max(m.last, tms(a.at)); });
-  A.attempts = at.docs.map(d => d.data()).sort((x, y) => tms(y.at) - tms(x.at));
-  A.attempts.forEach(a => { const m = M[a.uid]; if (m) m.last = Math.max(m.last, tms(a.at)); });
-  sc.forEach(d => { const s = d.data(); if (M[s.uid]) M[s.uid].points = s.points || 0; });
-  A.users = Object.values(M).sort((a, b) => b.last - a.last); A.answers = as; A.questions = qs;
-}
-function csvDownload() {
-  const q = x => { let s = String(x == null ? "" : x); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-  const rows = [["Name", "Mobile", "Email", "Joined", "Lessons done", "Points", "Last active"]];
-  A.users.forEach(u => rows.push([u.name, u.phone, u.email, u.joined ? new Date(u.joined).toLocaleDateString("en-GB") : "", u.done, u.points, u.last ? new Date(u.last).toLocaleString("en-GB") : ""]));
-  const blob = new Blob(["\uFEFF" + rows.map(r => r.map(q).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jit-learning-live-members.csv"; document.body.appendChild(a); a.click(); a.remove();
-}
-function drawAdmin() {
-  const v = $("v_admin"); header(v, true); pageTitle(v, "Admin Panel");
-  const pg = el("div"); v.append(pg);
-  const top = el("div", "pg"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"; top.append(el("b", "", A.users.length + " Enrolled"));
-  const dl = el("button", "btn gray sm", "📥 CSV ডাউনলোড"); dl.type = "button"; dl.style.margin = "0"; dl.onclick = csvDownload; top.append(dl); pg.append(top);
-  const start = new Date(); start.setHours(0, 0, 0, 0);
-  const isActive = u => u.last >= start.getTime(), isIdle = u => u.last < Date.now() - 3 * 86400000;
-  const cb = el("div", "chips"); pg.append(cb);
-  chips(cb, [{ id: "all", label: "All (" + A.users.length + ")" }, { id: "act", label: "Active Today" }, { id: "idle", label: "Inactive 3d+" }], F.adm, id => { F.adm = id; drawAdmin(); });
-  const body = el("div", "pg"); pg.append(body);
-  const list = A.users.filter(u => F.adm === "all" || (F.adm === "act" && isActive(u)) || (F.adm === "idle" && isIdle(u)));
-  if (!list.length) body.append(el("p", "res", "কেউ নেই।"));
-  list.forEach(u => {
-    const r = el("button", "row" + (A.sel === u.uid ? " sel" : "")); r.type = "button";
-    const av = el("div", "av", (u.name || "?").charAt(0).toUpperCase()); av.style.background = COLORS[(u.name || "").length % COLORS.length];
-    const mid = el("div", "mid"); mid.append(el("b", "", u.name), el("span", "", u.phone ? "+91 " + u.phone : "—"));
-    const rt = el("div", "rt", fmtMs(u.last)); rt.append(el("div", "bdg" + (u.done && S.lessons.length && u.done >= S.lessons.length ? " hi" : ""), u.done + " / " + S.lessons.length));
-    r.append(av, mid, rt); r.onclick = () => { A.sel = A.sel === u.uid ? null : u.uid; drawAdmin(); }; body.append(r);
-  });
-  const sel = A.users.find(u => u.uid === A.sel);
-  if (sel) {
-    const d = el("div", "card"); d.append(el("h3", "", sel.name), el("p", "sub", "📱 +91 " + sel.phone + "   ✉️ " + sel.email), el("p", "sub", "Joined: " + (sel.joined ? new Date(sel.joined).toLocaleDateString("en-GB") : "—") + " · পাঠ শেষ: " + sel.done + " · ⭐ " + sel.points));
-    const at = A.attempts.filter(a => a.uid === sel.uid).slice(0, 8);
-    if (at.length) { const t = document.createElement("table"); th(t, ["কুইজ", "স্কোর", "কবে"]); at.forEach(a => { const r = t.insertRow(); cell(r, a.title); cell(r, a.score + "/" + a.total); cell(r, fmtMs(tms(a.at))); }); d.append(t); } else d.append(el("p", "sub", "এখনো কোনো কুইজ দেয়নি।"));
-    const lt = A.attempts.find(a => a.uid === sel.uid && a.type === "test" && a.detail);
-    if (lt) { d.append(el("h3", "", "🧾 শেষ পরীক্ষার উত্তর")); lt.detail.forEach(x => d.append(el("p", "sub", (x.ok ? "✅ " : "❌ ") + x.q + " → " + (x.you || "দেয়নি") + (x.ok ? "" : " (ঠিক: " + x.right + ")")))); }
-    body.append(d);
-  }
-  const bar = el("div", "msgbar"), to = el("div", "to"); to.append(el("b", "", sel ? "To: " + sel.name + " (+91 " + sel.phone + ")" : "To: কাউকে বেছে নিন"), el("span", "", "WhatsApp"));
-  const inw = el("div", "in"), bx = el("div", "box"), mi = document.createElement("input"); mi.placeholder = "Send today's quiz reminder..."; mi.setAttribute("aria-label", "মেসেজ"); bx.append(mi);
-  const sd = el("button", "send"); sd.type = "button"; sd.setAttribute("aria-label", "WhatsApp-এ পাঠান"); sd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  sd.onclick = () => { if (!sel || !sel.phone) { err("আগে একজনকে বেছে নিন।"); return; } err(""); window.open("https://wa.me/91" + sel.phone + "?text=" + encodeURIComponent(mi.value.trim() || DEFMSG), "_blank"); };
-  inw.append(bx, sd); bar.append(to, inw);
-  if (sel) { const sm = el("a", "bdg", "SMS পাঠান"); sm.style.cssText = "display:inline-block;margin-top:8px;text-decoration:none"; sm.href = "sms:+91" + sel.phone + "?body=" + encodeURIComponent(DEFMSG); bar.append(sm); }
-  body.append(bar);
-  const mg = el("div", "pg"); pg.append(mg); manage(mg);
-}
-function manage(v) {
-  const w = el("div"); w.innerHTML = `
-  <details open><summary>🏆 লাইভ পরীক্ষা (ফ্রি বা ফি, সময় ধরে)</summary>
-    <p class="sub" style="margin-top:0">শুরুর সময়ের আগে প্রশ্ন বা উত্তর কেউ দেখতে পাবে না (Rules আটকে রাখবে)। ছাত্র UPI-তে ফি দিয়ে UTR জমা দেবে, আপনি অনুমোদন করলে তবেই পরীক্ষা দিতে পারবে।</p>
-    <label for="ex_title">পরীক্ষার নাম</label><div class="field" style="margin-top:0"><input id="ex_title" placeholder="যেমন: রবিবারের কম্পিউটার কুইজ"></div>
-    <label for="ex_fee">ফি (টাকা)। ০ দিলে পরীক্ষা ফ্রি</label><div class="field" style="margin-top:0"><input id="ex_fee" type="number" inputmode="numeric" value="0"></div>
-    <label for="ex_upi">আপনার UPI ID (ঐচ্ছিক, যেমন name@upi)</label><div class="field" style="margin-top:0"><input id="ex_upi" autocapitalize="off" placeholder="খালি রাখলে শুধু ফোন নম্বর দেখাবে"></div>
-    <label for="ex_start">শুরুর তারিখ ও সময়</label><div class="field" style="margin-top:0"><input id="ex_start" type="datetime-local"></div>
-    <label for="ex_dur">পরীক্ষা চলবে (মিনিট)</label><div class="field" style="margin-top:0"><input id="ex_dur" type="number" inputmode="numeric" value="30"></div>
-    <label for="ex_note">ছাত্রদের জন্য নোট (ঐচ্ছিক)</label><div class="field" style="margin-top:0"><input id="ex_note" placeholder="যেমন: প্রাইজ, নিয়ম"></div>
-    <label for="ex_q">প্রশ্ন (প্রতি লাইনে একটা)</label><div class="box"><textarea id="ex_q" rows="7" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
-    <button class="btn" id="ex_save" type="button">পরীক্ষা তৈরি করুন</button><div class="res" id="ex_msg" style="margin-top:8px"></div>
-    <h3 style="margin-top:14px">সব পরীক্ষা</h3><div id="ex_list"></div>
-  </details>
-  <details><summary>📚 প্রশ্ন ব্যাংক (শুধু প্রশ্ন + অপশন + সঠিক নম্বর দিন)</summary>
-    <p class="sub" style="margin-top:0">প্রতি লাইনে একটা প্রশ্ন। ছাত্ররা Quiz &amp; Test আর আজকের প্রশ্নে এগুলো নিজে থেকেই পাবে, উত্তর নিজে থেকেই মিলে যাবে।</p>
-    <div class="box"><textarea id="b_txt" rows="8" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
-    <button class="btn" id="b_save" type="button">সব প্রশ্ন সেভ করুন</button><div class="res" id="b_msg" style="margin-top:8px"></div>
-    <h3 style="margin-top:14px" id="b_cnt"></h3><div id="b_list"></div>
-  </details>
-  <details><summary>📢 নোটিশ (সবার অ্যাপে বড় পপআপ হয়ে আসবে)</summary>
-    <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="5" placeholder="যেমন: আজ রাত ৮টায় লাইভ পরীক্ষা! ফি ₹১০।"></textarea></div>
-    <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
-  </details>
-  <details><summary>🎬 পাঠ যোগ / সম্পাদনা</summary>
-    <button class="btn gray sm" id="seed" type="button">১২টা কোর্স তৈরি করুন (একবারই)</button><div class="res" id="seed_msg"></div>
-    <label for="l_course">কোর্স</label><select id="l_course"></select>
-    <label for="l_order">ক্রম নম্বর (১, ২, ৩…)</label><div class="field" style="margin-top:0"><input id="l_order" type="number" inputmode="numeric" value="1"></div>
-    <label for="l_title">পাঠের নাম</label><div class="field" style="margin-top:0"><input id="l_title" placeholder="যেমন: কম্পিউটার কী?"></div>
-    <label for="l_video">ভিডিওর লিংক (YouTube বা সরাসরি mp4)</label><div class="field" style="margin-top:0"><input id="l_video" placeholder="https://youtu.be/..."></div>
-    <label for="l_notes">বাংলা নোট</label><div class="box"><textarea id="l_notes" rows="6"></textarea></div>
-    <label for="l_task">প্র্যাকটিস টাস্ক</label><div class="box"><textarea id="l_task" rows="3"></textarea></div>
-    <label for="l_quiz">কুইজ (প্রতি লাইনে একটা)</label><div class="box"><textarea id="l_quiz" rows="5" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
-    <button class="btn" id="l_save" type="button">পাঠ সেভ করুন</button><div class="res" id="l_msg" style="margin-top:8px"></div>
-    <h3 style="margin-top:14px">সব পাঠ</h3><div id="l_list"></div>
-  </details>
-  <details><summary>❓ দৈনিক প্রশ্ন দিন</summary>
-    <label for="a_date">তারিখ</label><div class="field" style="margin-top:0"><input id="a_date" type="date"></div>
-    <label for="a_q">প্রশ্ন</label><div class="box"><textarea id="a_q" rows="3"></textarea></div>
-    <label for="a_o0">অপশন ১</label><div class="field" style="margin-top:0"><input id="a_o0"></div>
-    <label for="a_o1">অপশন ২</label><div class="field" style="margin-top:0"><input id="a_o1"></div>
-    <label for="a_o2">অপশন ৩</label><div class="field" style="margin-top:0"><input id="a_o2"></div>
-    <label for="a_o3">অপশন ৪</label><div class="field" style="margin-top:0"><input id="a_o3"></div>
-    <label for="a_c">সঠিক উত্তর</label><select id="a_c"><option value="0">অপশন ১</option><option value="1">অপশন ২</option><option value="2">অপশন ৩</option><option value="3">অপশন ৪</option></select>
-    <label for="a_e">ব্যাখ্যা (ঐচ্ছিক)</label><div class="field" style="margin-top:0"><input id="a_e"></div>
-    <button class="btn" id="a_save" type="button">প্রশ্ন সেভ করুন</button><div class="res" id="a_msg" style="margin-top:8px"></div>
-  </details>
-  <details><summary>📊 সবার কুইজ রেজাল্ট (সব চেষ্টা)</summary>
-    <div style="overflow-x:auto"><table id="t_att"></table></div>
-  </details>
-  <details><summary>📅 আজকের দৈনিক প্রশ্নের উত্তর</summary>
-    <div id="a_today" class="res"></div><div style="overflow-x:auto"><table id="t_today"></table></div>
-    <h3 style="margin-top:14px">🏆 দৈনিক কুইজের স্কোর</h3><div style="overflow-x:auto"><table id="t_lead"></table></div>
-  </details>
-  <details><summary>📲 সবাইকে SMS</summary>
-    <label for="m_txt">মেসেজের লেখা</label><div class="box"><textarea id="m_txt" rows="2"></textarea></div>
-    <a class="btn" id="m_all" href="#">📲 সবাইকে SMS</a>
-  </details>`;
-  v.append(w);
-  $("a_date").value = today(); $("m_txt").value = DEFMSG; $("n_txt").value = S.notice || "";
-  const sel = $("l_course"); S.courses.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = (c.icon || "") + " " + c.title; sel.appendChild(o); });
-  $("seed").hidden = S.courses.length > 0;
-  const L = $("l_list"); sortedLessons().forEach(l => {
-    const c = courseOf(l), row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", l.title), el("span", "", (c ? c.title : "") + " · #" + (l.order || 0)));
-    const e = el("button", "btn gray sm", "✏️"); e.type = "button"; e.onclick = () => editLesson(l);
-    const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.onclick = () => delLesson(l);
-    row.append(mid, e, d); L.append(row);
-  });
-  $("ex_save").onclick = saveExam; drawExamAdmin();
-  $("b_cnt").textContent = "ব্যাংকে মোট প্রশ্ন: " + S.bank.length;
-  S.bank.slice(-30).reverse().forEach(q => { const r = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", q.q), el("span", "", "✔ " + (q.o[q.c] || ""))); const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.setAttribute("aria-label", "মুছুন"); d.onclick = async () => { if (!confirm("এই প্রশ্ন মুছবেন?")) return; try { await deleteDoc(doc(db, "questions", q.id)); await loadAll(); drawAdmin(); } catch (e) { err("মোছা যায়নি।"); } }; r.append(mid, d); $("b_list").append(r); });
-  $("b_save").onclick = async () => {
-    const Q = parseQuiz($("b_txt").value); if (!Q.length) { $("b_msg").textContent = "কোনো সঠিক লাইন পাইনি। ফরম্যাট: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক নম্বর"; return; }
-    $("b_save").disabled = true; let n = 0;
-    try { const t = Date.now(); for (let i = 0; i < Q.length; i++) { await setDoc(doc(db, "questions", "bank_" + t + "_" + String(i).padStart(3, "0")), { bank: true, q: Q[i].q, o: Q[i].o, c: Q[i].c, e: "" }); n++; } $("b_msg").textContent = "✅ " + n + "টা প্রশ্ন সেভ হয়েছে।"; $("b_txt").value = ""; await loadAll(); drawAdmin(); }
-    catch (e) { $("b_msg").textContent = "সেভ হয়নি (" + n + "টা হয়েছে)। আপনি অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর Rules দেখুন।"; }
-    finally { $("b_save").disabled = false; }
-  };
-  $("n_save").onclick = async () => { try { await setDoc(doc(db, "settings", "notice"), { text: $("n_txt").value.trim(), at: serverTimestamp() }); S.notice = $("n_txt").value.trim(); $("n_msg").textContent = "✅ নোটিশ সেভ হয়েছে।"; } catch (e) { $("n_msg").textContent = "সেভ হয়নি। Rules-এ settings যোগ করেছেন কিনা দেখুন।"; } };
-  $("seed").onclick = async () => {
-    try { for (let i = 0; i < SEED.length; i++) await setDoc(doc(db, "courses", "c" + String(i + 1).padStart(2, "0")), { order: i + 1, icon: SEED[i][0], title: SEED[i][1] }); $("seed_msg").textContent = "✅ ১২টা কোর্স তৈরি হয়েছে।"; await rAdmin(); }
-    catch (e) { $("seed_msg").textContent = "হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
-  };
-  $("l_save").onclick = saveLesson; $("a_save").onclick = saveDaily;
-  const ph = A.users.filter(u => u.phone).map(u => "+91" + u.phone);
-  const upd = () => { $("m_all").href = "sms:" + ph.join(",") + "?body=" + encodeURIComponent($("m_txt").value); }; $("m_txt").oninput = upd; upd();
-  const ta = $("t_att"); th(ta, ["নাম", "কুইজ", "স্কোর", "কবে"]);
-  A.attempts.slice(0, 80).forEach(a => { const r = ta.insertRow(); cell(r, a.name); cell(r, (a.type === "test" ? "Test: " : "") + a.title); cell(r, a.score + "/" + a.total); cell(r, fmtMs(tms(a.at))); });
-  const Qm = {}; A.questions.forEach(d => Qm[d.id] = d.data());
-  const d0 = today(), lead = {}, tt = $("t_today"); th(tt, ["নাম", "উত্তর", "ফল"]); let n = 0;
-  A.answers.forEach(s => {
-    const a = s.data(), Q = Qm[a.date] && !Qm[a.date].bank ? Qm[a.date] : null; let right, said;
-    if (Q) { right = a.choice === Q.c; said = Q.o[a.choice] || "-"; } else if (a.qtext !== undefined) { right = !!a.right; said = a.choiceText || "-"; } else return;
-    const Lr = lead[a.uid] || (lead[a.uid] = { name: a.name, ok: 0, n: 0 }); Lr.n++; if (right) Lr.ok++;
-    if (a.date === d0) { n++; const r = tt.insertRow(); cell(r, a.name); cell(r, said); cell(r, right ? "✅" : "❌"); }
-  });
-  $("a_today").textContent = "আজ " + n + " জন উত্তর দিয়েছে";
-  const lt = $("t_lead"); th(lt, ["নাম", "ঠিক", "মোট"]);
-  Object.values(lead).sort((x, y) => y.ok - x.ok || x.n - y.n).forEach(Lr => { const r = lt.insertRow(); cell(r, Lr.name); cell(r, Lr.ok); cell(r, Lr.n); });
-}
-function drawExamAdmin() {
-  const box = $("ex_list"); if (!box) return; box.textContent = "";
-  if (!S.exams.length) box.append(el("p", "sub", "এখনো কোনো পরীক্ষা নেই।"));
-  S.exams.forEach(e => {
-    const c = el("div", "card"), st = exSt(e); box.append(c);
-    c.append(el("h3", "", e.title), el("p", "sub", (st === "soon" ? "⏳ আসছে" : st === "live" ? "🔴 চলছে" : "✔ শেষ") + " · " + feeTxt(e) + " · " + fmtDT(tms(e.startsAt)) + " → " + fmtDT(tms(e.endsAt)) + " · " + e.count + "টা প্রশ্ন"));
-    const out = el("div"); const mk = (t, f, cls) => { const b = el("button", "btn sm " + (cls || "gray"), t); b.type = "button"; b.onclick = f; c.append(b); return b; };
-    mk("👥 এন্ট্রি / পেমেন্ট", async () => {
-      out.textContent = "লোড হচ্ছে…";
-      try {
-        const r = await getDocs(query(collection(db, "entries"), where("examId", "==", e.id))), as = await getDocs(query(collection(db, "examAns"), where("examId", "==", e.id)));
-        const done = new Set(as.docs.map(d => d.data().uid)); out.textContent = "";
-        const rows = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
-        out.append(el("p", "res", "মোট " + rows.length + " জন · অনুমোদিত " + rows.filter(x => x.status === "approved").length + " · উত্তর জমা " + as.docs.length + " · সংগ্রহ ₹" + rows.filter(x => x.status === "approved").length * e.fee));
-        rows.forEach(x => {
-          const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", x.name + " · " + (x.phone || "")), el("span", "", "UTR: " + x.utr + " · " + (x.status === "approved" ? "✅ অনুমোদিত" : x.status === "rejected" ? "❌ বাতিল" : "⏳ অপেক্ষা") + (done.has(x.uid) ? " · উত্তর দিয়েছে" : ""))); row.append(mid);
-          const setS = async s => { try { await setDoc(doc(db, "entries", x.id), { status: s }, { merge: true }); ok("হয়েছে।"); return true; } catch (z) { err("হয়নি। অ্যাডমিন Gmail আর Rules দেখুন।"); return false; } };
-          if (x.status !== "approved") { const a = el("button", "btn sm", "✔ অনুমোদন"); a.type = "button"; a.onclick = async () => { if (!(await setS("approved"))) return; x.status = "approved"; mid.lastChild.textContent = "UTR: " + x.utr + " · ✅ অনুমোদিত"; a.remove(); }; row.append(a); }
-          if (x.status === "pending") { const b = el("button", "btn sm gray", "✖"); b.type = "button"; b.setAttribute("aria-label", "বাতিল"); b.onclick = async () => { if (!(await setS("rejected"))) return; x.status = "rejected"; mid.lastChild.textContent = "UTR: " + x.utr + " · ❌ বাতিল"; b.remove(); }; row.append(b); }
-          out.append(row);
-        });
-      } catch (z) { out.textContent = "লোড হয়নি। Rules দেখুন।"; }
-    });
-    if (!(+e.fee > 0)) mk("✔ সব পেন্ডিং অনুমোদন", async () => {
-      if (!confirm("এই ফ্রি পরীক্ষার সব অপেক্ষমাণ এন্ট্রি অনুমোদন করবেন?")) return;
-      out.textContent = "হচ্ছে…";
-      try { const r = await getDocs(query(collection(db, "entries"), where("examId", "==", e.id))); let n = 0; for (const d of r.docs) { if (d.data().status === "pending") { await setDoc(doc(db, "entries", d.id), { status: "approved" }, { merge: true }); n++; } } out.textContent = "✅ " + n + " জন অনুমোদিত।"; }
-      catch (z) { out.textContent = "হয়নি। অ্যাডমিন Gmail আর Rules দেখুন।"; }
-    });
-    mk("📋 সবার উত্তর", async () => {
-      out.textContent = "লোড হচ্ছে…";
-      try {
-        const [qg, kg, as, en] = await Promise.all([getDoc(doc(db, "examQ", e.id)), getDoc(doc(db, "examKey", e.id)), getDocs(query(collection(db, "examAns"), where("examId", "==", e.id))), getDocs(query(collection(db, "entries"), where("examId", "==", e.id)))]);
-        const qs = qg.data().qs, key = kg.data().c, ph = {}; en.docs.forEach(d => { const x = d.data(); ph[x.uid] = x.phone || ""; });
-        const rows = as.docs.map(d => { const a = d.data(); return { ...a, score: key.reduce((s, k, j) => s + (a.choices[j] === k ? 1 : 0), 0) }; }).sort((x, y) => y.score - x.score || tms(x.at) - tms(y.at));
-        out.textContent = "";
-        out.append(el("p", "res", rows.length + " জন উত্তর দিয়েছে। স্কোর সমান হলে যে আগে জমা দিয়েছে সে এগিয়ে।"));
-        rows.forEach((x, k) => {
-          const dt = el("details"); dt.append(el("summary", "", (k + 1) + ". " + x.name + " — " + x.score + "/" + key.length + (x.leaves ? " · ⚠️ অ্যাপ ছেড়েছে " + x.leaves + " বার" : "")));
-          if (ph[x.uid]) { const w = el("a", "btn sm gr", "WhatsApp"); w.href = "https://wa.me/91" + encodeURIComponent(ph[x.uid]); w.target = "_blank"; w.rel = "noopener"; dt.append(w); }
-          qs.forEach((q, j) => { const good = x.choices[j] === key[j]; dt.append(el("p", "sub", (good ? "✅ " : "❌ ") + (j + 1) + ". " + q.q + " → " + (x.choices[j] >= 0 ? q.o[x.choices[j]] : "দেয়নি") + (good ? "" : " (ঠিক: " + q.o[key[j]] + ")"))); });
-          out.append(dt);
-        });
-      } catch (z) { out.textContent = "লোড হয়নি। Rules দেখুন।"; }
-    });
-    mk("🏁 রেজাল্ট প্রকাশ", async () => {
-      if (Date.now() <= tms(e.endsAt)) { err("পরীক্ষা শেষ হওয়ার পরে রেজাল্ট প্রকাশ করা যাবে।"); return; }
-      out.textContent = "হিসাব হচ্ছে…";
-      try {
-        const kg = await getDoc(doc(db, "examKey", e.id)), key = kg.data().c, as = await getDocs(query(collection(db, "examAns"), where("examId", "==", e.id))); let n = 0;
-        for (const d of as.docs) { const a = d.data(), sc = key.reduce((s, k, j) => s + (a.choices[j] === k ? 1 : 0), 0); await setDoc(doc(db, "examRes", e.id + "_" + a.uid), { examId: e.id, uid: a.uid, name: a.name, score: sc, total: key.length, at: tms(a.at) }); n++; }
-        out.textContent = "✅ " + n + " জনের রেজাল্ট প্রকাশ হয়েছে। ছাত্ররা র‍্যাঙ্ক দেখতে পাবে।";
-      } catch (z) { out.textContent = "প্রকাশ হয়নি। Rules-এ examRes যোগ করেছেন কিনা দেখুন।"; }
-    }, "gr");
-    mk("🗑 মুছুন", async () => {
-      if (!confirm("এই পরীক্ষা মুছবেন? প্রশ্ন আর উত্তরের চাবি মুছে যাবে।")) return;
-      try { await deleteDoc(doc(db, "exams", e.id)); await deleteDoc(doc(db, "examQ", e.id)); await deleteDoc(doc(db, "examKey", e.id)); await loadExams(); drawExamAdmin(); } catch (z) { err("মোছা যায়নি।"); }
-    });
-    c.append(out);
-  });
-}
-async function saveExam() {
-  const t = $("ex_title").value.trim(), fee = Math.max(0, parseInt($("ex_fee").value, 10) || 0), dur = parseInt($("ex_dur").value, 10) || 0, sv = $("ex_start").value, Q = parseQuiz($("ex_q").value), m = $("ex_msg");
-  if (!t) { m.textContent = "পরীক্ষার নাম দিন।"; return; }
-  const sd = new Date(sv); if (!sv || isNaN(sd)) { m.textContent = "শুরুর তারিখ আর সময় দিন।"; return; }
-  if (sd.getTime() < Date.now()) { m.textContent = "শুরুর সময় ভবিষ্যতের হতে হবে।"; return; }
-  if (dur < 5 || dur > 300) { m.textContent = "সময় ৫ থেকে ৩০০ মিনিটের মধ্যে দিন।"; return; }
-  const up = $("ex_upi").value.trim(); if (up && !/^[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}$/.test(up)) { m.textContent = "UPI ID ঠিক নয়। সঠিক ফরম্যাট: 8670914757@ptyes। না জানলে ঘরটা খালি রাখুন।"; return; }
-  if (!Q.length) { m.textContent = "কোনো সঠিক প্রশ্ন পাইনি। ফরম্যাট: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক নম্বর"; return; }
-  $("ex_save").disabled = true; const id = "e" + Date.now();
-  try {
-    await setDoc(doc(db, "examQ", id), { qs: Q.map(q => ({ q: q.q, o: q.o })) });
-    await setDoc(doc(db, "examKey", id), { c: Q.map(q => q.c) });
-    await setDoc(doc(db, "exams", id), { title: t, fee, upi: $("ex_upi").value.trim(), note: $("ex_note").value.trim(), count: Q.length, startsAt: Timestamp.fromDate(sd), endsAt: Timestamp.fromDate(new Date(sd.getTime() + dur * 60000)), createdAt: serverTimestamp() });
-    m.textContent = "✅ পরীক্ষা তৈরি হয়েছে (" + Q.length + "টা প্রশ্ন)। শুরুর আগে কেউ প্রশ্ন বা উত্তর দেখতে পাবে না।"; $("ex_q").value = ""; $("ex_title").value = "";
-    await loadExams(); drawExamAdmin();
-  } catch (z) { m.textContent = "সেভ হয়নি। অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর নতুন Rules Publish করেছেন কিনা দেখুন।"; }
-  finally { $("ex_save").disabled = false; }
-}
-
-function parseQuiz(t) {
-  const out = [];
-  t.split("\n").forEach(line => {
-    const p = line.split("|").map(x => x.trim()); if (p.length < 4 || !p[0]) return;
-    const c = parseInt(p[p.length - 1].replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)), 10);
-    const o = p.slice(1, p.length - 1).slice(0, 4); while (o.length < 4) o.push("");
-    if (c >= 1 && c <= 4 && o[c - 1]) out.push({ q: p[0], o, c: c - 1 });
-  });
-  return out;
-}
-async function saveLesson() {
-  const ttl = $("l_title").value.trim(), cid = $("l_course").value;
-  if (!ttl || !cid) { $("l_msg").textContent = "কোর্স আর পাঠের নাম দিন।"; return; }
-  const video = $("l_video").value.trim();
-  if (video && !/^https:\/\//.test(video)) { $("l_msg").textContent = "ভিডিওর লিংক https:// দিয়ে শুরু হতে হবে।"; return; }
-  const quiz = parseQuiz($("l_quiz").value), id = editId || ("l" + Date.now());
-  try {
-    await setDoc(doc(db, "lessons", id), { courseId: cid, order: +$("l_order").value || 0, title: ttl, videoUrl: video, notes: $("l_notes").value, task: $("l_task").value, quiz });
-    $("l_msg").textContent = "✅ সেভ হয়েছে (কুইজ প্রশ্ন: " + quiz.length + "টা)।";
-    editId = null; ["l_title", "l_video", "l_notes", "l_task", "l_quiz"].forEach(i => $(i).value = ""); $("l_order").value = (+$("l_order").value || 0) + 1;
-    await loadAll();
-  } catch (e) { $("l_msg").textContent = "সেভ হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
-}
-function editLesson(l) {
-  editId = l.id; $("l_course").value = l.courseId; $("l_order").value = l.order || 0; $("l_title").value = l.title; $("l_video").value = l.videoUrl || "";
-  $("l_notes").value = l.notes || ""; $("l_task").value = l.task || "";
-  $("l_quiz").value = (l.quiz || []).map(q => [q.q, ...q.o.filter(Boolean), q.c + 1].join(" | ")).join("\n");
-  $("l_msg").textContent = "✏️ সম্পাদনা চলছে: " + l.title; $("l_title").scrollIntoView({ behavior: "smooth" });
-}
-async function delLesson(l) {
-  if (!confirm("\"" + l.title + "\" মুছে ফেলবেন?")) return;
-  try { await deleteDoc(doc(db, "lessons", l.id)); await rAdmin(); } catch (e) { err("মোছা যায়নি।"); }
-}
-async function saveDaily() {
-  const o = [0, 1, 2, 3].map(i => $("a_o" + i).value.trim()), q = $("a_q").value.trim(), d = $("a_date").value;
-  if (!q || !d || o.filter(Boolean).length < 2) { $("a_msg").textContent = "তারিখ, প্রশ্ন আর অন্তত ২টা অপশন দিন।"; return; }
-  const c = +$("a_c").value; if (!o[c]) { $("a_msg").textContent = "সঠিক উত্তরের অপশনটা ফাঁকা।"; return; }
-  try {
-    await setDoc(doc(db, "questions", d), { q, o, c, e: $("a_e").value.trim() });
-    $("a_msg").textContent = "✅ " + d + " তারিখের প্রশ্ন সেভ হয়েছে।"; ["a_q", "a_o0", "a_o1", "a_o2", "a_o3", "a_e"].forEach(i => $(i).value = "");
-  } catch (e) { $("a_msg").textContent = "সেভ হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
-}
-</script>
-</body>
-</html>
+      <div class="cat-card" onclick="startQuiz('General Knowledge')">
+        <span class="cat-tag tag-free">FREE</span>
+        <h4>🌍 General GK</h4>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Desh o Bidesh</p>
+      </div>
+      <div class="cat-card" onclick="showScreen('videoScreen')">
+        <span class="cat-tag tag-free">VIDEO + QUIZ</span>
+        <h4>🎬 Video Sekha</h4>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Video dekhe khelun</p>
+      </div>
+      <div class="cat-card" onclick="showScreen('paymentScreen')">
+        <span class="cat-tag tag-paid">PRIZE POOL</span>
+        <h4>🏆 Sunday Mega</h4>
