@@ -3,204 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computer Quiz</title>
+<title>Jit Learning Live</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a2fa8">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--g:#22c55e;--gd:#15803d;--gl:#dcfce7;--tx:#0f1a1f;--mut:#6b7780;--bg:#eef1f3;--chip:#eef1f3;--bd:#e5e9ec;--bad:#ef4444;--badl:#fee2e2}
+:root{--bl:#1747e0;--bd:#0a2fa8;--nv:#0b2a9a;--y:#ffd21f;--tx:#0f1a4a;--mut:#5b6794;--bg:#e8f0ff;--line:#d6e0fb;--g:#16a34a;--gl:#dcfce7;--bad:#e11d48;--badl:#ffe4e6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif;display:flex;justify-content:center;line-height:1.45}
-main{width:100%;max-width:480px;min-height:100vh;background:#fff;padding:0 20px 120px;position:relative}
+body{margin:0;background:#dfe8ff;color:var(--tx);font-family:Inter,system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif;display:flex;justify-content:center;line-height:1.45}
+main{width:100%;max-width:480px;min-height:100vh;background:linear-gradient(180deg,#eef4ff,#fff 40%);padding:0 0 120px;position:relative;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button{font:inherit;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 h1,h2,h3,p{margin:0}
-.ttl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:26px 0 14px}
-.ttl h1{font-size:34px;font-weight:800;letter-spacing:-.5px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--gl);color:var(--gd);font-weight:700;font-size:14px;border:0;border-radius:20px;padding:7px 14px;white-space:nowrap}
-.pill.gray{background:var(--chip);color:#3b4a53}
-.sub{color:var(--mut);font-size:15px}
-.spin{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:5px solid var(--bd);border-top-color:var(--g);animation:sp .9s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
+.pg{padding:0 16px}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#2b63ff 0%,#0a2fa8 55%,#061a63 100%);color:#fff;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+.sp-in{text-align:center;padding:24px;width:100%;max-width:420px}
+.ringw{position:relative;width:210px;height:210px;margin:0 auto 18px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,#ffd21f 85%,transparent);animation:spin 1.6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+.ring2{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);animation:spin 9s linear infinite reverse}
+.sp-logo{width:168px;height:168px;border-radius:50%;animation:pop .9s cubic-bezier(.2,1.5,.4,1) both,flt 3s ease-in-out .9s infinite;box-shadow:0 0 50px rgba(255,210,31,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp-in h1{font-size:34px;font-weight:800;letter-spacing:-.5px;animation:up .6s .5s both}
+.sp-in h1 span{color:var(--y)}
+.sp-in .tg{margin-top:4px;font-style:italic;font-size:18px;opacity:.95;animation:up .6s .8s both}
+.sp-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.2);margin:28px auto 10px;max-width:260px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd21f,#ff9f1c);border-radius:8px;animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+#sp_msg{display:block;font-size:14px;opacity:.9;min-height:20px}
+#retry{margin-top:12px;border:0;border-radius:24px;padding:10px 24px;font-weight:800;background:var(--y);color:#3a2a00}
+/* header */
+.hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:12px 14px 14px;color:#fff;background:linear-gradient(180deg,#0a2fa8,#1747e0);border-radius:0 0 26px 26px;box-shadow:0 6px 18px rgba(10,47,168,.35)}
+.hd img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none}
+.hd .tt{flex:1;min-width:0;text-align:center}
+.hd .tt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+.hd .tt b span{color:var(--y)}
+.hd .tt small{display:inline-flex;align-items:center;gap:6px;font-style:italic;font-size:12px}
+.hd .tt small::before,.hd .tt small::after{content:"";width:20px;height:2px;background:var(--y);border-radius:2px}
+.bk{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#2a63ff;color:#fff;font-size:26px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.sp42{flex:none;width:42px}
+.pt{margin:14px 16px 12px;background:linear-gradient(180deg,#2a63ff,#0a2fa8);color:#fff;border-radius:32px;padding:11px 16px;font-weight:800;font-size:24px;text-align:center;border:3px solid #fff;box-shadow:0 8px 20px rgba(10,47,168,.3)}
+.card{background:#fff;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(23,71,224,.13);border:1px solid var(--line)}
+.sub{color:var(--mut);font-size:14px}
 .center{text-align:center}
-.warn{color:var(--bad);text-align:center;font-weight:600;margin-top:12px}
-/* login */
-.logo{display:flex;align-items:center;gap:12px;padding-top:34px;font-weight:800;font-size:22px}
-.logo i{width:46px;height:46px;border-radius:13px;background:var(--g);display:grid;place-items:center}
-.logo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
-.big{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.6px;margin:26px 0 10px}
-.hero{position:relative;height:150px;border-radius:20px;margin:20px 0 18px;overflow:hidden;background:linear-gradient(135deg,#27343b,#0c1317);color:#fff}
-.hero svg{position:absolute;right:-6px;bottom:-4px;width:62%;opacity:.9}
-.hero .cap{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;max-width:64%}
-.hero .cap i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center}
-.hero .cap i svg{position:static;width:14px;height:14px;fill:#fff;opacity:1}
-.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:10px;font-weight:700;color:var(--mut)}
-.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
-.field{display:flex;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:0 14px;border:2px solid transparent}
-.field:focus-within{border-color:var(--g);background:#fff}
-.field svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-input,textarea,select{width:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--tx);outline:none;min-height:50px}
-textarea{padding:12px 0;resize:vertical}
-select{background:var(--chip);border-radius:14px;padding:0 12px;border:2px solid transparent}
-.box{background:var(--chip);border-radius:14px;padding:0 14px;display:block}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:54px;border:0;border-radius:30px;background:#25d366;color:#052e16;font-weight:800;font-size:17px;text-decoration:none;text-align:center}
-.btn.line{background:#fff;border:1.5px solid var(--bd);color:var(--tx);font-weight:700}
-.btn.gray{background:var(--chip);color:var(--tx);font-weight:700}
+.warn{color:var(--bad);text-align:center;font-weight:700;margin:12px 16px 0}
+.okm{color:var(--g)}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:30px;background:linear-gradient(180deg,#2a63ff,#0a2fa8);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 6px 14px rgba(10,47,168,.35)}
+.btn.gr{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 6px 14px rgba(21,128,61,.35)}
+.btn.pu{background:linear-gradient(180deg,#a855f7,#6d28d9);box-shadow:0 6px 14px rgba(109,40,217,.35)}
+.btn.yl{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2500;box-shadow:0 6px 14px rgba(217,134,0,.35)}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--tx);box-shadow:none;font-weight:700}
+.btn.gray{background:#eef2fb;color:var(--tx);box-shadow:none;font-weight:700}
 .btn.sm{display:inline-flex;width:auto;min-height:40px;margin:6px 6px 0 0;padding:0 16px;font-size:14px}
-.btn[disabled]{opacity:.6}
+.btn[disabled]{opacity:.55}
 .btn svg{width:22px;height:22px}
-.terms{color:var(--mut);font-size:13px;text-align:center;margin-top:16px}
-/* nav */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 28px);max-width:452px;z-index:20;background:#fff;border-radius:30px;box-shadow:0 6px 28px rgba(15,26,31,.18);padding:7px;display:flex;gap:4px}
-.nav button{flex:1;border:0;background:transparent;border-radius:24px;padding:8px 2px 7px;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.nav button.on{background:var(--chip);color:var(--g)}
-/* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;background:var(--chip);color:#3b4a53;font-weight:600;font-size:15px;border-radius:22px;padding:9px 16px}
-.chip.on{background:var(--gl);color:var(--gd)}
-.search{display:flex;align-items:center;gap:10px;background:var(--chip);border-radius:24px;padding:0 16px;margin-bottom:12px}
-.search svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
-.search input{min-height:46px}
-/* video + lesson */
-.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#27343b,#0c1317);margin-bottom:14px}
-.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid .nov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5db;padding:20px;font-weight:600}
-.lhead h2{font-size:21px;font-weight:800;line-height:1.3}
-.lhead .sub{margin:3px 0 8px}
-.back{border:0;background:var(--chip);border-radius:20px;padding:8px 16px;font-weight:700;margin:20px 0 4px}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;border:0;background:var(--chip);border-radius:20px;padding:10px 4px;font-weight:700;font-size:14px;color:#3b4a53}
-.tabs button.on{background:var(--gl);color:var(--gd)}
-.txt{white-space:pre-wrap;font-size:16px;line-height:1.75}
-.sep{border:0;border-top:1px solid var(--bd);margin:18px 0}
-.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.qh b{font-size:20px}.gt{color:var(--gd);font-weight:700;font-size:14px}
-.q{font-size:18px;font-weight:700;line-height:1.45;margin:8px 0 12px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:8px 0;padding:15px 16px;border-radius:14px;border:2px solid transparent;background:var(--chip);font-size:16px}
-.opt .ic{font-weight:800;font-size:18px}
-.opt.ok{background:var(--gl);border-color:var(--g)}.opt.ok .ic{color:var(--gd)}
-.opt.bad{background:var(--badl);border-color:var(--bad)}.opt.bad .ic{color:var(--bad)}
-.opt[disabled]{cursor:default}
-.exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:15px}
-.exp.good{background:var(--gl)}.exp.wrong{background:var(--badl)}
-.res{text-align:center;color:var(--mut)}
-.badge{display:inline-block;background:var(--gl);color:var(--gd);font-weight:700;font-size:13px;border-radius:12px;padding:4px 12px}
-/* rows */
-.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--bd);padding:14px 0}
-.row:last-child{border-bottom:0}
-.th{flex:none;width:68px;height:68px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#34d399,#15803d);display:grid;place-items:center;font-size:28px;overflow:hidden}
-.row .mid{flex:1;min-width:0}.row .mid b{display:block;font-size:17px;line-height:1.3}.row .mid span{color:var(--mut);font-size:14px}
-.row .rt{flex:none;text-align:right;font-size:13px;color:var(--mut);font-weight:600}
-.bdg{display:inline-block;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:800;background:var(--chip);color:#111;margin-top:4px}
-.bdg.hi{background:#25d366;color:#052e16}
-.av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;overflow:hidden}
+.lnk{border:0;background:transparent;color:var(--bl);font-weight:700;padding:10px;width:100%;margin-top:4px}
+/* login */
+.banner{display:block;width:100%;height:auto}
+.wcard{position:relative;margin:-26px 14px 0;background:#fff;border-radius:26px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(10,47,168,.22);border:1px solid var(--line)}
+.wt{display:flex;align-items:center;gap:12px;justify-content:center}
+.wt i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--bl))}.wt i:last-child{background:linear-gradient(270deg,transparent,var(--bl))}
+.wt h1{font-size:40px;font-weight:800;color:var(--bd);line-height:1.1}
+.wsub{text-align:center;font-weight:600;margin:4px 0 14px;font-size:17px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 4px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 14px;border:1.5px solid #b7c6f3;margin-top:10px}
+.field:focus-within{border-color:var(--bl);box-shadow:0 0 0 3px rgba(23,71,224,.15)}
+.field svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--bl);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.field::before{content:none}
+input,textarea,select{width:100%;border:0;background:transparent;font:inherit;font-size:17px;color:var(--tx);outline:none;min-height:50px}
+textarea{padding:12px 0;resize:vertical}
+select{background:#fff;border:1.5px solid #b7c6f3;border-radius:14px;padding:0 12px}
+.box{background:#fff;border:1.5px solid #b7c6f3;border-radius:14px;padding:0 14px;display:block}
+.info{background:#dbe8ff;border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px;margin-top:12px;display:flex;gap:10px;align-items:center}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 4px;text-align:center;font-size:12px;font-weight:700;color:var(--bd)}
+.feat div{border-right:1px solid var(--line);padding:0 2px}.feat div:last-child{border:0}
+.feat b{display:block;font-size:26px;line-height:1.2}
+.secure{display:flex;gap:12px;align-items:center;background:#dcfce7;border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px;font-weight:600}
+.secure b{font-size:30px}
+/* home */
+.wb{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:12px;margin:-14px 14px 14px;position:relative;box-shadow:0 8px 22px rgba(10,47,168,.2);border:1px solid var(--line)}
+.av{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 3px #3b82f6;background:#1747e0}
 .av img{width:100%;height:100%;object-fit:cover}
-.row.sel .av{outline:3px solid var(--g);outline-offset:1px}
-.note{border-bottom:1px solid var(--bd);padding:14px 0;text-align:left;width:100%;background:transparent;border-top:0;border-left:0;border-right:0}
-.note .top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}.note .top b{color:var(--gd);font-weight:700}
-.note h3{font-size:18px;margin:3px 0 4px}
-.note p{color:var(--mut);font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
-.note.open p{display:block;color:var(--tx)}
-.card{background:var(--chip);border-radius:20px;padding:16px;margin-bottom:14px}
-.prof{display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid #dfe4e7;margin-bottom:12px}
-.ph{display:flex;align-items:center;gap:12px}
-.ph i{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.ph i svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ph div{flex:1}.ph small{color:var(--mut);display:block;font-size:13px}.ph b{font-size:17px}
-.ph button{border:0;background:#fff;color:var(--gd);font-weight:700;border-radius:18px;padding:8px 18px}
-.sec h2{font-size:21px;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:baseline}
-.sec h2 small{font-size:14px;color:var(--mut);font-weight:600}
+.wb .nm{flex:1;min-width:0}.wb small{color:var(--bl);font-weight:800;display:block}.wb b{font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb span{font-size:13px;color:var(--mut)}
+.wb button{flex:none;border:2px solid #a78bfa;background:#fff;color:#6d28d9;font-weight:800;border-radius:24px;padding:8px 12px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
+.tile{border:0;border-radius:20px;padding:12px 6px 10px;color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.15;box-shadow:0 8px 18px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:space-between}
+.tile .ic{font-size:44px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.tile i{font-style:normal;display:block;width:100%;background:#fff;color:#0f1a4a;border-radius:20px;padding:6px 4px;font-size:13px;font-weight:800}
+.t1{background:linear-gradient(160deg,#38bdf8,#1d4ed8)}.t2{background:linear-gradient(160deg,#4ade80,#15a34a)}.t3{background:linear-gradient(160deg,#c084fc,#6d28d9)}
+.t4{background:linear-gradient(160deg,#fb923c,#ea580c)}.t5{background:linear-gradient(160deg,#fb7185,#be123c)}.t6{background:linear-gradient(160deg,#2dd4bf,#0f766e)}
+.notice{display:flex;align-items:center;gap:12px;background:#fff6d6;border:1.5px solid #f3d37a;border-radius:18px;padding:12px 14px;margin:14px 14px 10px}
+.notice b{color:#dc2626;display:block;font-size:15px}.notice span{font-size:14px;font-weight:600}.notice i{font-size:30px;font-style:normal}
+.dream{margin:10px 14px 0;text-align:center;background:linear-gradient(180deg,#0a2fa8,#0b2a9a);color:#fff;border-radius:18px;padding:12px;font-style:italic;font-weight:700}
+.dream span{color:var(--y)}
+/* nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:20;background:linear-gradient(180deg,#0b2a9a,#071c70);border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;box-shadow:0 -6px 20px rgba(7,28,112,.4)}
+.nav button{flex:1;border:0;background:transparent;color:#fff;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 6px;position:relative}
+.nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nav button.on{color:var(--y)}
+.nav button.on::after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:3px;border-radius:3px;background:var(--y)}
+/* chips, rows */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:#fff;border:1.5px solid var(--line);color:#33427a;font-weight:700;font-size:14px;border-radius:22px;padding:8px 16px}
+.chip.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:10px;margin-bottom:10px;box-shadow:0 4px 14px rgba(23,71,224,.12)}
+.th{flex:none;width:70px;height:70px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.row .mid{flex:1;min-width:0}.row .mid b{display:block;font-size:16px;line-height:1.3}.row .mid span{color:var(--mut);font-size:13px}
+.row .rt{flex:none;text-align:right;font-size:12px;color:var(--mut);font-weight:700}
+.bdg{display:inline-block;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:800;background:#eef2fb;color:#111}
+.bdg.hi{background:#22c55e;color:#fff}.bdg.mid2{background:#fde68a;color:#78350f}.bdg.lo{background:#fecdd3;color:#9f1239}
+.pb{height:9px;border-radius:9px;background:#e1e8fb;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:9px}
+/* video + lesson */
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1e3a8a,#0b1230);margin-bottom:12px}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .nov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#dbe5ff;padding:20px;font-weight:700}
+.lhead h2{font-size:21px;font-weight:800;line-height:1.3}.lhead .sub{margin:3px 0 8px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:10px 4px;font-weight:800;font-size:14px;color:#33427a}
+.tabs button.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.txt{white-space:pre-wrap;font-size:16px;line-height:1.75}
+/* quiz */
+.stat{display:flex;background:#fff;border-radius:20px;padding:10px 6px;margin:0 0 12px;box-shadow:0 6px 18px rgba(23,71,224,.15);border:1px solid var(--line)}
+.stat div{flex:1;text-align:center;border-right:1px solid var(--line);padding:0 4px;font-size:12px;color:var(--mut);font-weight:700}
+.stat div:last-child{border:0}.stat b{display:block;font-size:24px;color:var(--bd);line-height:1.2}.stat b.red{color:#dc2626}
+.qc{position:relative;background:#e4eeff;border:1.5px solid #9db6f3;border-radius:20px;padding:44px 16px 16px;margin:6px 0 12px}
+.qn{position:absolute;left:-1px;top:-14px;background:linear-gradient(180deg,#2a63ff,#0a2fa8);color:#fff;font-weight:800;border-radius:20px;padding:5px 22px;font-size:19px}
+.qc h3{font-size:20px;line-height:1.45}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:9px 0;padding:10px 12px;border-radius:18px;border:1.5px solid #3b5fd0;background:#fff;font-size:17px}
+.lt{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.l0{background:#1d4ed8}.l1{background:#16a34a}.l2{background:#f97316}.l3{background:#9333ea}
+.opt .tx{flex:1}.opt .ic{font-weight:800;font-size:20px}
+.opt.sel{background:#dcfce7;border-color:#22c55e;border-width:2px}.opt.sel .ic{color:#16a34a}
+.opt.ok{background:#dcfce7;border-color:#22c55e;border-width:2px}.opt.ok .ic{color:#16a34a}
+.opt.bad{background:var(--badl);border-color:var(--bad);border-width:2px}.opt.bad .ic{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.nvr{display:flex;gap:12px}.nvr .btn{margin-top:6px}
+.exp{margin-top:12px;padding:12px 14px;border-radius:14px;background:#eef2fb;font-size:15px}
+.exp.good{background:var(--gl)}.exp.wrong{background:var(--badl)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.qh b{font-size:19px}.gt{color:var(--g);font-weight:800;font-size:14px}
+.res{text-align:center;color:var(--mut)}
+.ribbon{position:relative;margin:6px -6px 0;background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;text-align:center;font-weight:800;font-size:28px;padding:10px;border-radius:6px;z-index:1;box-shadow:0 6px 14px rgba(185,28,28,.4)}
+.rc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:22px 12px 14px;margin-top:-10px;box-shadow:0 8px 22px rgba(23,71,224,.18);border:1px solid var(--line)}
+.rg{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;position:relative}
+.rg::after{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}.rg span{position:relative;z-index:1}
+.rn{flex:1;display:flex;flex-wrap:wrap;gap:6px;text-align:center;font-weight:800}
+.rn div{flex:1;min-width:70px}.rn b{display:block;font-size:30px}
+.rn .c b{color:var(--g)}.rn .w b{color:var(--bad)}.rn .o{flex-basis:100%;background:#dbe8ff;border-radius:12px;padding:6px;font-size:16px}
+.exc{display:flex;align-items:center;gap:12px;background:#dcfce7;border:1.5px solid #86efac;border-radius:20px;padding:14px;margin:14px 0}
+.exc b{display:block;font-size:26px;font-style:italic;color:var(--bd)}.exc span{font-style:italic;font-weight:700}.exc i{font-size:48px;font-style:normal}
+.crow{display:flex;gap:10px}.crow .btn{margin-top:0}
+.dt{margin-top:12px}.dt .row{box-shadow:none;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mut)}
-details{margin-top:12px;border:1.5px solid var(--bd);border-radius:16px;padding:2px 14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
+details{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;padding:2px 14px;background:#fff}
 summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:16px}
-.msgbar{position:sticky;bottom:92px;background:#fff;padding:10px 0 4px;border-top:1px solid var(--bd);z-index:5}
-.msgbar .to{color:var(--gd);font-weight:700;font-size:14px;display:flex;justify-content:space-between}
-.msgbar .to span{color:var(--mut);font-weight:600}
-.msgbar .in{display:flex;gap:10px;margin-top:6px}
-.msgbar .in .box{flex:1;display:flex;align-items:center;border-radius:26px}
+.msgbar{position:sticky;bottom:78px;background:#fff;padding:10px 12px 8px;border-radius:18px;box-shadow:0 -4px 18px rgba(10,47,168,.2);z-index:5;margin-top:10px}
+.msgbar .to{color:var(--bl);font-weight:800;font-size:14px;display:flex;justify-content:space-between}.msgbar .to span{color:var(--mut)}
+.msgbar .in{display:flex;gap:10px;margin-top:6px}.msgbar .in .box{flex:1;display:flex;align-items:center;border-radius:26px}
 .send{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#25d366;display:grid;place-items:center}
 .send svg{width:22px;height:22px;fill:none;stroke:#052e16;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.rk .n{width:34px;text-align:center;font-weight:800;font-size:18px}.rk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.rk.me{background:#e4eeff;border-radius:12px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+.row.sel{outline:3px solid var(--bl)}
 </style>
 </head>
 <body>
 <main>
-  <div id="ld" class="center" style="padding-top:140px">
-    <div class="spin"></div>
-    <div id="ldt">লোড হচ্ছে… একটু অপেক্ষা করুন</div>
-    <button class="btn gray" id="retry" type="button" hidden style="max-width:240px;margin:16px auto 0">আবার চেষ্টা করুন</button>
+  <div id="splash">
+    <div class="sp-in">
+      <div class="ringw"><div class="ring2"></div><div class="ring"></div><img class="sp-logo" src="logo.png" alt="Jit Learning Live"></div>
+      <h1>Jit Learning <span>Live</span></h1>
+      <p class="tg">Learn • Practice • Grow</p>
+      <div class="sp-bar"><i></i></div>
+      <small id="sp_msg">লোড হচ্ছে… একটু অপেক্ষা করুন</small>
+      <button id="retry" type="button" hidden>আবার চেষ্টা করুন</button>
+    </div>
   </div>
 
   <section id="login" hidden>
-    <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>Computer Quiz</div>
-    <h1 class="big">Daily video lessons, quick quizzes, and study notes.</h1>
-    <p class="sub">ভিডিও দেখে কম্পিউটার শিখুন, প্রতিদিন কুইজ দিন, নোট পড়ুন আর অগ্রগতি দেখুন।</p>
-    <div class="hero">
-      <svg viewBox="0 0 220 130" aria-hidden="true"><path d="M30 105l22-62a6 6 0 0 1 6-4h104a6 6 0 0 1 5 8l-18 58z" fill="#3a4a53"/><path d="M40 108h150l10 12H28z" fill="#55666f"/><path d="M62 52h92l-12 42H50z" fill="#0f1a1f" opacity=".7"/></svg>
-      <div class="cap"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>Jit Computer Academy</div>
+    <img class="banner" src="banner-login.jpg" alt="কম্পিউটার শিখুন সহজে, ঘরে বসে">
+    <div class="wcard">
+      <div class="wt"><i></i><h1>স্বাগতম</h1><i></i></div>
+      <p class="wsub">Jit Learning Live অ্যাপে লগইন করুন</p>
+      <button class="btn line" id="gbtn" type="button" style="margin-top:0;border-width:2px;border-color:#9db6f3">
+        <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        Google দিয়ে লগইন
+      </button>
+      <div class="or"><span>অথবা ইমেইল ও পাসওয়ার্ড দিয়ে</span></div>
+      <div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><input id="f_em" type="email" placeholder="আপনার ইমেইল" autocomplete="email" aria-label="ইমেইল"></div>
+      <div class="field"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="f_pw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" aria-label="পাসওয়ার্ড"></div>
+      <button class="btn" id="go_btn" type="button">লগইন করুন</button>
+      <button class="lnk" id="forgot" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+      <div class="info"><span>ℹ️</span><span>নতুন হলে আগে "Google দিয়ে লগইন" চাপুন, তারপর নিজের পাসওয়ার্ড বানাতে হবে।</span></div>
+      <div class="feat"><div><b>🖥️</b>Online Learning</div><div><b>▶️</b>Video Tutorial</div><div><b>📝</b>Quiz &amp; Test</div><div><b>🏆</b>Earn Certificate</div></div>
+      <div class="secure"><b>🔒</b><span>আপনার পাসওয়ার্ড সুরক্ষিত থাকে। অ্যাডমিন বা অন্য কেউ আপনার পাসওয়ার্ড দেখতে পায় না।</span></div>
     </div>
-    <div class="seg"><button type="button" id="m_login" class="on">লগইন</button><button type="button" id="m_reg">নতুন রেজিস্টার</button></div>
-    <div id="f_name_w" hidden><label for="f_nm">আপনার নাম</label><div class="field"><input id="f_nm" autocomplete="name"></div></div>
-    <label for="f_em">Email</label>
-    <div class="field"><input id="f_em" type="email" placeholder="apnar@gmail.com" autocomplete="email"></div>
-    <div id="f_ph_w" hidden><label for="f_ph">Mobile number</label>
-    <div class="field"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input id="f_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel"></div></div>
-    <label for="f_pw">Password</label>
-    <div class="field"><input id="f_pw" type="password" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="current-password"></div>
-    <div style="text-align:right"><button class="pill gray" id="forgot" type="button" style="margin-top:10px">Forgot password?</button></div>
-    <button class="btn" id="go_btn" type="button">Continue</button>
-    <button class="btn line" id="gbtn" type="button">
-      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-      Continue with Google
-    </button>
-    <p class="terms">পাসওয়ার্ড ভুলে গেলে "Forgot password?" চাপুন, আপনার ইমেইলে নতুন পাসওয়ার্ড বানানোর লিংক যাবে।</p>
   </section>
 
   <section id="profile" hidden>
-    <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>Computer Quiz</div>
-    <h1 class="big" style="font-size:28px">স্বাগতম! 👋</h1>
-    <p class="sub">শুধু একবারই এই তথ্য দিতে হবে।</p>
-    <label for="p_name">আপনার নাম</label><div class="field"><input id="p_name" autocomplete="name"></div>
-    <label for="p_ph">মোবাইল নম্বর (১০ সংখ্যা)</label><div class="field"><input id="p_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX"></div>
-    <button class="btn" id="p_save" type="button">Continue</button>
-    <button class="btn gray" id="p_out" type="button">লগআউট</button>
+    <div class="hd"><img src="logo.png" alt=""><div class="tt"><b>Jit Learning <span>Live</span></b><small>Learn • Practice • Grow</small></div><div class="sp42"></div></div>
+    <div class="pg">
+      <div class="card" style="margin-top:16px">
+        <h2 style="font-size:26px;color:var(--bd)">প্রোফাইল সম্পূর্ণ করুন 👋</h2>
+        <p class="sub" id="p_mail" style="margin:4px 0 6px"></p>
+        <label for="p_name">আপনার নাম</label><div class="field" style="margin-top:0"><input id="p_name" autocomplete="name"></div>
+        <label for="p_ph">মোবাইল নম্বর (১০ সংখ্যা)</label><div class="field" style="margin-top:0"><input id="p_ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX"></div>
+        <div id="p_pw_w">
+          <label for="p_pw">নতুন পাসওয়ার্ড বানান (কমপক্ষে ৬ অক্ষর)</label><div class="field" style="margin-top:0"><input id="p_pw" type="password" autocomplete="new-password"></div>
+          <label for="p_pw2">পাসওয়ার্ড আবার লিখুন</label><div class="field" style="margin-top:0"><input id="p_pw2" type="password" autocomplete="new-password"></div>
+        </div>
+        <button class="btn" id="p_save" type="button">চালিয়ে যান ➜</button>
+        <button class="btn gray" id="p_out" type="button">লগআউট</button>
+      </div>
+    </div>
   </section>
 
   <div id="app" hidden>
-    <section id="v_today" class="view"></section>
-    <section id="v_lessons" class="view" hidden></section>
+    <section id="v_home" class="view"></section>
+    <section id="v_courses" class="view" hidden></section>
     <section id="v_lesson" class="view" hidden></section>
-    <section id="v_notes" class="view" hidden></section>
-    <section id="v_you" class="view" hidden></section>
+    <section id="v_quiz" class="view" hidden></section>
+    <section id="v_result" class="view" hidden></section>
+    <section id="v_certs" class="view" hidden></section>
+    <section id="v_rewards" class="view" hidden></section>
+    <section id="v_help" class="view" hidden></section>
+    <section id="v_settings" class="view" hidden></section>
     <section id="v_admin" class="view" hidden></section>
   </div>
 
   <p id="err" class="warn" hidden></p>
-  <p id="okm" class="warn" hidden style="color:#15803d"></p>
-  <div class="foot">Computer Quiz · Jit Computer Academy</div>
+  <p id="okm" class="warn okm" hidden></p>
+  <div class="foot">Jit Learning Live · Jit Computer Academy</div>
 </main>
 
 <nav class="nav" id="nav" hidden>
-  <button type="button" data-go="today"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Today</button>
-  <button type="button" data-go="lessons"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Lessons</button>
-  <button type="button" data-go="notes"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Notes</button>
-  <button type="button" data-go="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>You</button>
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+  <button type="button" data-go="courses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>My Courses</button>
+  <button type="button" data-go="result"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>My Result</button>
+  <button type="button" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button>
   <button type="button" data-go="admin" id="nav_admin" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</button>
 </nav>
 
+<script>
+/* মডিউল লোড না হলেও splash-এ মেসেজ আর retry বোতাম দেখাবে */
+setTimeout(function(){var s=document.getElementById("splash");if(s&&!s.hidden&&!s.classList.contains("out")){document.getElementById("sp_msg").textContent="নেট ধীর বা বন্ধ। নেট চেক করে আবার চেষ্টা করুন।";var r=document.getElementById("retry");r.hidden=false;r.onclick=function(){location.reload()};}},15000);
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, EmailAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut, signInWithEmailAndPassword, sendPasswordResetEmail, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, addDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ====== Firebase config আর অ্যাডমিন Gmail ====== */
+/* ====== Firebase config, অ্যাডমিন Gmail আর সাপোর্ট নম্বর ====== */
 const firebaseConfig = {
   apiKey: "AIzaSyAkuEIPbICTkanBPbivBrDmXQVFUviEu2o",
   authDomain: "computer-quiz-e425e.firebaseapp.com",
@@ -208,43 +273,47 @@ const firebaseConfig = {
   appId: "1:221892561911:web:336e6e342fa6a06a4bfcf2"
 };
 const ADMIN_EMAIL = "jitkumarm334@gmail.com";
-/* =============================================== */
+const SUPPORT_PHONE = "8670914757";   // Help & Support-এ এই নম্বর দেখাবে
+/* ============================================================== */
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const today = () => new Date().toLocaleDateString("en-CA");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const err = m => { $("err").textContent = m; $("err").hidden = !m; if (m) { $("okm").hidden = true; } };
+const err = m => { $("err").textContent = m; $("err").hidden = !m; if (m) $("okm").hidden = true; };
+const ok = m => { $("okm").textContent = m; $("okm").hidden = !m; if (m) $("err").hidden = true; };
 const cell = (row, v) => { row.insertCell().textContent = v; };
 const th = (t, arr) => { t.textContent = ""; const r = t.insertRow(); arr.forEach(h => { const c = document.createElement("th"); c.textContent = h; r.appendChild(c); }); };
 const tms = t => (t && t.toMillis ? t.toMillis() : 0);
-const COLORS = ["#16a34a", "#2563eb", "#9333ea", "#ea580c", "#db2777", "#0891b2", "#65a30d"];
-function fmtDate(s) {
-  if (!s) return "";
-  const d = new Date(s + "T00:00:00"); if (isNaN(d)) return s;
-  const t = new Date(); t.setHours(0, 0, 0, 0);
-  const diff = Math.round((t - d) / 86400000);
-  if (diff === 0) return "Today"; if (diff === 1) return "Yesterday";
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const COLORS = ["#1747e0", "#16a34a", "#9333ea", "#ea580c", "#db2777", "#0891b2", "#65a30d"];
+const LET = ["A", "B", "C", "D"];
+const EMAILRE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function fmtMs(ms) {
+  if (!ms) return "—"; const t = new Date(); t.setHours(0, 0, 0, 0);
+  if (ms >= t.getTime()) return "Today"; if (ms >= t.getTime() - 86400000) return "Yesterday";
+  return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
-const fmtTs = ms => { if (!ms) return "—"; const d = new Date(ms), t = new Date(); t.setHours(0, 0, 0, 0); if (ms >= t.getTime()) return "Today"; if (ms >= t.getTime() - 86400000) return "Yesterday"; return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 function chips(box, items, cur, pick) {
   box.textContent = "";
   items.forEach(it => { const b = el("button", "chip" + (it.id === cur ? " on" : ""), it.label); b.type = "button"; b.onclick = () => pick(it.id); box.append(b); });
 }
 
-setTimeout(() => { if (!$("ld").hidden) $("ldt").textContent = "নেট ধীর, তাই একটু দেরি হচ্ছে। অপেক্ষা করুন…"; }, 6000);
-setTimeout(() => { if (!$("ld").hidden) { $("ldt").textContent = "নেট খুব ধীর বা বন্ধ। নেট চেক করে আবার চেষ্টা করুন।"; $("retry").hidden = false; } }, 20000);
+/* ---- splash (কমপক্ষে ৪ সেকেন্ড) ---- */
+const splashMin = new Promise(r => setTimeout(r, 4000));
+async function hideSplash() { await splashMin; const s = $("splash"); s.classList.add("out"); setTimeout(() => { s.hidden = true; }, 500); }
+setTimeout(() => { if (!$("splash").classList.contains("out")) $("sp_msg").textContent = "নেট ধীর, তাই একটু দেরি হচ্ছে। অপেক্ষা করুন…"; }, 8000);
 $("retry").onclick = () => location.reload();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 function pre(which) {   // login | profile | none
-  $("ld").hidden = true; $("app").hidden = true; $("nav").hidden = true;
+  $("app").hidden = true; $("nav").hidden = true;
   $("login").hidden = which !== "login"; $("profile").hidden = which !== "profile";
+  hideSplash();
 }
 function appShell() {
-  $("ld").hidden = true; $("login").hidden = true; $("profile").hidden = true;
+  $("login").hidden = true; $("profile").hidden = true;
   $("app").hidden = false; $("nav").hidden = false; $("nav_admin").hidden = !isAdmin;
+  hideSplash();
 }
 
 if (firebaseConfig.apiKey === "YOUR_API_KEY") { pre(""); err("⚠️ Firebase এখনো সেট করা হয়নি।"); throw new Error("firebase not configured"); }
@@ -253,128 +322,149 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache() });
 
-let user = null, isAdmin = false, me = null, registering = false, mode = "login";
-const S = { courses: [], lessons: [], prog: {} };
-const F = { lessons: "all", notes: "all", q: "", adm: "all" };
+let user = null, isAdmin = false, me = null, QT = null;
+const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "" };
+const F = { courses: "all", adm: "all" };
 
 /* ---- login ---- */
-function setMode(m) {
-  mode = m; err("");
-  $("m_login").classList.toggle("on", m === "login"); $("m_reg").classList.toggle("on", m === "reg");
-  $("f_name_w").hidden = m !== "reg"; $("f_ph_w").hidden = m !== "reg"; $("forgot").hidden = m === "reg"; $("okm").hidden = true;
-  $("f_pw").autocomplete = m === "reg" ? "new-password" : "current-password";
-}
-$("m_login").onclick = () => setMode("login"); $("m_reg").onclick = () => setMode("reg");
 function authMsg(e) {
   const c = (e && e.code) || "";
-  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "ইমেইল বা পাসওয়ার্ড ভুল। নতুন হলে \"নতুন রেজিস্টার\" চাপুন।";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "ইমেইল বা পাসওয়ার্ড ভুল। নতুন হলে আগে \"Google দিয়ে লগইন\" চাপুন।";
   if (/invalid-email/.test(c)) return "সঠিক ইমেইল দিন।";
-  if (/email-already-in-use/.test(c)) return "এই ইমেইল আগেই রেজিস্টার করা আছে। \"লগইন\" চাপুন।";
   if (/operation-not-allowed|admin-restricted/.test(c)) return "পাসওয়ার্ড লগইন এখনো চালু করা হয়নি। অ্যাডমিন Firebase-এ Email/Password চালু করুন।";
   if (/network/.test(c)) return "নেট নেই বা খুব ধীর। নেট দেখে আবার চেষ্টা করুন।";
   if (/too-many-requests/.test(c)) return "অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।";
   if (/weak-password/.test(c)) return "পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।";
-  return "লগইন হয়নি, আবার চেষ্টা করুন।";
+  if (/credential-already-in-use|email-already-in-use|provider-already-linked/.test(c)) return "এই ইমেইলে আগেই পাসওয়ার্ড বানানো আছে। ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন।";
+  return "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।";
 }
+$("gbtn").onclick = async () => {
+  err(""); const p = new GoogleAuthProvider();
+  try { await signInWithPopup(auth, p); }
+  catch (e) { if (e && e.code === "auth/popup-closed-by-user") return; try { await signInWithRedirect(auth, p); } catch (e2) { err("লগইন হয়নি। Chrome-এ খুলে আবার চেষ্টা করুন।"); } }
+};
 $("go_btn").onclick = async () => {
-  err("");
-  const em = $("f_em").value.trim().toLowerCase(), pw = $("f_pw").value, nm = $("f_nm").value.trim(), ph = $("f_ph").value.replace(/\D/g, "");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err("সঠিক ইমেইল দিন।"); return; }
+  err(""); const em = $("f_em").value.trim().toLowerCase(), pw = $("f_pw").value;
+  if (!EMAILRE.test(em)) { err("সঠিক ইমেইল দিন।"); return; }
   if (pw.length < 6) { err("পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।"); return; }
-  if (mode === "reg" && !nm) { err("আপনার নাম দিন।"); return; }
-  if (mode === "reg" && !/^[6-9]\d{9}$/.test(ph)) { err("সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।"); return; }
   const b = $("go_btn"); b.disabled = true;
-  try {
-    if (mode === "reg") {
-      registering = true;
-      const c = await createUserWithEmailAndPassword(auth, em, pw);
-      user = c.user; isAdmin = em === ADMIN_EMAIL;
-      me = { uid: user.uid, name: nm, phone: ph, email: em };
-      await setDoc(doc(db, "users", user.uid), { ...me, joined: serverTimestamp() });
-      registering = false; await enter();
-    } else await signInWithEmailAndPassword(auth, em, pw);
-  } catch (e) { registering = false; err(authMsg(e)); }
-  finally { b.disabled = false; }
+  try { await signInWithEmailAndPassword(auth, em, pw); } catch (e) { err(authMsg(e)); } finally { b.disabled = false; }
 };
 $("forgot").onclick = async () => {
   err(""); const em = $("f_em").value.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err("আগে উপরে আপনার ইমেইল লিখুন, তারপর Forgot password চাপুন।"); return; }
-  try { await sendPasswordResetEmail(auth, em); $("okm").textContent = "✅ " + em + " ঠিকানায় নতুন পাসওয়ার্ড বানানোর লিংক পাঠানো হয়েছে। Inbox না পেলে Spam ফোল্ডার দেখুন।"; $("okm").hidden = false; }
-  catch (e) { err(authMsg(e)); }
-};
-$("gbtn").onclick = async () => {
-  err("");
-  const p = new GoogleAuthProvider();
-  try { await signInWithPopup(auth, p); }
-  catch (e) { try { await signInWithRedirect(auth, p); } catch (e2) { err("লগইন হয়নি, আবার চেষ্টা করুন।"); } }
+  if (!EMAILRE.test(em)) { err("আগে উপরে আপনার ইমেইল লিখুন, তারপর \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন।"); return; }
+  try { await sendPasswordResetEmail(auth, em); ok("✅ " + em + " ঠিকানায় নতুন পাসওয়ার্ড বানানোর লিংক পাঠানো হয়েছে। Inbox না পেলে Spam ফোল্ডার দেখুন।"); } catch (e) { err(authMsg(e)); }
 };
 $("p_out").onclick = () => signOut(auth);
 
+const hasPw = u => (u.providerData || []).some(p => p.providerId === "password");
 onAuthStateChanged(auth, async u => {
-  if (registering) return;
   user = u; err("");
   if (!u) { me = null; pre("login"); return; }
   isAdmin = (u.email || "") === ADMIN_EMAIL;
   try {
     const m = await getDoc(doc(db, "users", u.uid));
-    if (!m.exists()) { $("p_name").value = u.displayName || ""; pre("profile"); return; }
+    if (!m.exists() || (!hasPw(u) && u.email)) {   // প্রোফাইল বা পাসওয়ার্ড এখনো বানানো হয়নি
+      me = m.exists() ? m.data() : null;
+      $("p_name").value = (me && me.name) || u.displayName || ""; $("p_ph").value = (me && me.phone) || "";
+      $("p_mail").textContent = u.email || ""; $("p_pw_w").hidden = hasPw(u); pre("profile"); return;
+    }
     me = m.data(); await enter();
-  } catch (e) { pre(""); err("ডেটা আনতে সমস্যা হয়েছে। নেট দেখে আবার চেষ্টা করুন।"); $("retry").hidden = false; $("ld").hidden = false; $("ldt").textContent = ""; }
+  } catch (e) { pre(""); $("splash").hidden = false; $("splash").classList.remove("out"); $("sp_msg").textContent = "ডেটা আনতে সমস্যা হয়েছে। নেট দেখে আবার চেষ্টা করুন।"; $("retry").hidden = false; }
 });
 $("p_save").onclick = async () => {
-  const name = $("p_name").value.trim(), ph = $("p_ph").value.replace(/\D/g, "");
+  err(""); const name = $("p_name").value.trim(), ph = $("p_ph").value.replace(/\D/g, ""), pw = $("p_pw").value, pw2 = $("p_pw2").value, needPw = !hasPw(user);
   if (!name || !/^[6-9]\d{9}$/.test(ph)) { err("নাম আর সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।"); return; }
-  err("");
+  if (needPw) {
+    if (pw.length < 6) { err("পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন।"); return; }
+    if (pw !== pw2) { err("দুটো পাসওয়ার্ড মিলছে না।"); return; }
+  }
+  const b = $("p_save"); b.disabled = true;
   try {
-    me = { uid: user.uid, name, phone: ph, email: user.email || "" };
-    await setDoc(doc(db, "users", user.uid), { ...me, joined: serverTimestamp() });
+    if (needPw) await linkWithCredential(user, EmailAuthProvider.credential(user.email, pw));
+    const first = !me;
+    me = { ...(me || {}), uid: user.uid, name, phone: ph, email: user.email || "" };
+    await setDoc(doc(db, "users", user.uid), first ? { ...me, joined: serverTimestamp() } : { name, phone: ph }, { merge: true });
     await enter();
-  } catch (e) { err("জমা হয়নি, নেট দেখে আবার চাপুন।"); }
+  } catch (e) { err(authMsg(e)); } finally { b.disabled = false; }
 };
-async function enter() { appShell(); await loadAll(); go("today"); }
+async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
 
 /* ---- data ---- */
 async function loadAll() {
-  const [c, l, p] = await Promise.all([
+  const [c, l, p, a, n] = await Promise.all([
     getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
-    getDocs(query(collection(db, "progress"), where("uid", "==", user.uid)))
+    getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
+    getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
+    getDoc(doc(db, "settings", "notice")).catch(() => null)
   ]);
-  S.courses = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0));
+  S.courses = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.order || 0) - (y.order || 0));
   S.lessons = l.docs.map(d => ({ id: d.id, ...d.data() }));
   S.prog = {}; p.docs.forEach(d => { const x = d.data(); S.prog[x.lessonId] = x; });
+  S.attempts = a.docs.map(d => d.data()).sort((x, y) => (tms(y.at) || y._l || 0) - (tms(x.at) || x._l || 0));
+  S.notice = n && n.exists && n.exists() ? (n.data().text || "") : "";
 }
 const courseOf = l => S.courses.find(c => c.id === l.courseId);
 const courseLessons = cid => S.lessons.filter(l => l.courseId === cid).sort((a, b) => (a.order || 0) - (b.order || 0));
 const courseDone = cid => courseLessons(cid).filter(l => S.prog[l.id] && S.prog[l.id].done).length;
 const doneCount = () => Object.values(S.prog).filter(p => p.done).length;
-const sortedLessons = () => S.lessons.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || (courseOf(a) ? courseOf(a).order : 99) - (courseOf(b) ? courseOf(b).order : 99) || (a.order || 0) - (b.order || 0));
-function todayLesson() {
-  const d = today(), L = S.lessons; if (!L.length) return null;
-  const x = L.find(l => l.date === d); if (x) return x;
-  const past = L.filter(l => l.date && l.date <= d).sort((a, b) => b.date.localeCompare(a.date)); if (past.length) return past[0];
-  const bySeq = L.slice().sort((a, b) => ((courseOf(a) || {}).order || 99) - ((courseOf(b) || {}).order || 99) || (a.order || 0) - (b.order || 0));
-  return bySeq.find(l => !(S.prog[l.id] && S.prog[l.id].done)) || bySeq[0];
+const sortedLessons = () => S.lessons.slice().sort((a, b) => ((courseOf(a) || {}).order || 99) - ((courseOf(b) || {}).order || 99) || (a.order || 0) - (b.order || 0));
+const allQ = () => S.lessons.flatMap(l => (l.quiz || []).filter(q => q && q.q));
+const points = () => Object.values(S.prog).reduce((s, p) => s + (p.quizScore || 0) * 10, 0) + ((me && me.bestTest) || 0);
+async function syncScore() {
+  try { await setDoc(doc(db, "scores", user.uid), { uid: user.uid, name: me.name, points: points(), lessons: doneCount(), at: serverTimestamp() }); } catch (e) {}
 }
 async function saveProg(lesson, patch) {
   const cur = S.prog[lesson.id] || { uid: user.uid, lessonId: lesson.id, courseId: lesson.courseId };
   const nx = { ...cur, ...patch }; S.prog[lesson.id] = nx;
   try { await setDoc(doc(db, "progress", user.uid + "_" + lesson.id), { ...nx, at: serverTimestamp() }); } catch (e) { err("সেভ হয়নি, নেট দেখুন।"); }
+  syncScore();
+}
+async function logAttempt(type, title, score, total) {
+  S.attempts.unshift({ type, title, score, total, at: null, _l: Date.now() });
+  try { await addDoc(collection(db, "attempts"), { uid: user.uid, name: me.name, type, title, score, total, at: serverTimestamp() }); } catch (e) {}
 }
 
 /* ---- navigation ---- */
-const VIEWS = ["today", "lessons", "lesson", "notes", "you", "admin"];
-const NAVMAP = { lesson: "lessons" };
+const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "settings", "admin"];
+const NAVMAP = { lesson: "courses", quiz: "home", certs: "result", rewards: "home", help: "home" };
 function go(v, arg) {
-  err("");
+  err(""); ok(""); if (QT) { clearInterval(QT); QT = null; }
   VIEWS.forEach(x => $("v_" + x).hidden = x !== v);
   const on = NAVMAP[v] || v;
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === on));
   window.scrollTo(0, 0);
-  ({ today: rToday, lessons: rLessons, lesson: rLesson, notes: rNotes, you: rYou, admin: rAdmin })[v](arg);
+  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, settings: rSettings, admin: rAdmin })[v](arg);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
-const title = (v, text, right) => { const h = el("div", "ttl"); h.append(el("h1", "", text)); if (right) { const r = el("div"); r.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"; right.forEach(x => r.append(x)); h.append(r); } v.append(h); };
-const pillBtn = (text, to, gray) => { const b = el("button", "pill" + (gray ? " gray" : ""), text); b.type = "button"; b.onclick = () => go(to); return b; };
+function header(v, back) {
+  const h = el("div", "hd");
+  if (back) { const b = el("button", "bk", "‹"); b.type = "button"; b.setAttribute("aria-label", "পিছনে"); b.onclick = () => (typeof back === "function" ? back() : go("home")); h.append(b); }
+  else { const i = el("img"); i.src = "logo.png"; i.alt = ""; h.append(i); }
+  const t = el("div", "tt"); t.innerHTML = "<b>Jit Learning <span>Live</span></b><small>Learn • Practice • Grow</small>"; h.append(t);
+  if (back) { const i = el("img"); i.src = "logo.png"; i.alt = ""; i.style.cssText = "width:42px;height:42px"; h.append(i); } else h.append(el("div", "sp42"));
+  v.textContent = ""; v.append(h);
+}
+const pageTitle = (v, t) => v.append(el("div", "pt", t));
+const avatar = (cls) => { const a = el("div", cls || "av"); a.style.background = COLORS[(me.name || "").length % COLORS.length]; if (user.photoURL) { const im = document.createElement("img"); im.src = user.photoURL; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); a.textContent = (me.name || "?").charAt(0).toUpperCase(); }; a.append(im); } else a.textContent = (me.name || "?").charAt(0).toUpperCase(); return a; };
+
+/* ---- Home ---- */
+function rHome() {
+  const v = $("v_home"); header(v, false);
+  const bi = el("img", "banner"); bi.src = "banner-home.jpg"; bi.alt = "Online Learning For A Better Future"; v.append(bi);
+  const wb = el("div", "wb"), nm = el("div", "nm");
+  nm.append(el("small", "", "Welcome Back!"), el("b", "", me.name), el("span", "", me.phone ? "📱 +91 " + me.phone : ""));
+  const pb = el("button", "", "👤 My Profile ›"); pb.type = "button"; pb.onclick = () => go("settings");
+  wb.append(avatar(), nm, pb); v.append(wb);
+  const tiles = el("div", "tiles");
+  [["t1", "🎬", "Video Tutorial", "Watch Now", "courses"], ["t2", "📝", "Quiz & Test", "Start Test", "quiz"], ["t3", "🏅", "Get Certificate", "Download", "certs"],
+   ["t4", "📈", "Track Progress", "View Report", "result"], ["t5", "🏆", "Earn Reward", "Get Prize", "rewards"], ["t6", "💬", "Help & Support", "Contact Us", "help"]].forEach(([c, ic, t, b, to]) => {
+    const x = el("button", "tile " + c); x.type = "button"; x.append(el("span", "ic", ic), el("span", "", t), el("i", "", b + " ›")); x.onclick = () => go(to); tiles.append(x);
+  });
+  v.append(tiles);
+  const n = el("div", "notice"); const nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); v.append(n);
+  const d = el("div", "dream"); d.innerHTML = "★ Dream Big... <span>Learn More...</span> ★"; v.append(d);
+}
 
 /* ---- video + lesson ---- */
 function ytId(u) { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/.exec(u || ""); return m && m[1]; }
@@ -385,32 +475,54 @@ function videoBox(url) {
   else box.append(el("div", "nov", "🎬 ভিডিও শীঘ্রই আসছে"));
   return box;
 }
-function lessonView(v, l, tab) {
-  const pg = S.prog[l.id] || {}, c = courseOf(l);
-  v.append(videoBox(l.videoUrl));
-  const hd = el("div", "lhead"); hd.append(el("h2", "", l.title), el("p", "sub", (c ? c.title : "") + (l.date ? " · " + fmtDate(l.date) : "") + (pg.done ? " · ✅ শেষ" : "")));
-  v.append(hd);
-  const w = el("button", "btn gray sm", pg.watched ? "✅ ভিডিও দেখেছি" : "ভিডিও দেখা শেষ ✔"); w.type = "button";
-  w.onclick = async () => { w.textContent = "✅ ভিডিও দেখেছি"; await saveProg(l, { watched: true }); }; v.append(w);
-  const tabs = el("div", "tabs"), pane = el("div"), btns = {};
+function thumb(l) {
+  const id = ytId(l.videoUrl), c = courseOf(l);
+  if (id) { const im = el("img", "th"); im.loading = "lazy"; im.alt = ""; im.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; im.onerror = () => im.replaceWith(el("div", "th", (c && c.icon) || "🎬")); return im; }
+  return el("div", "th", (c && c.icon) || "🎬");
+}
+function rCourses() {
+  const v = $("v_courses"); header(v, true); pageTitle(v, "My Courses");
+  const cb = el("div", "chips"); v.append(cb);
+  const items = [{ id: "all", label: "All" }].concat(S.courses.filter(c => courseLessons(c.id).length).map(c => ({ id: c.id, label: c.title })));
+  chips(cb, items, F.courses, id => { F.courses = id; rCourses(); });
+  const pg = el("div", "pg"); v.append(pg);
+  const list = sortedLessons().filter(l => F.courses === "all" || l.courseId === F.courses);
+  if (!list.length) { const c = el("div", "card center"); c.append(el("div", "", "📚"), el("h2", "", "শীঘ্রই পাঠ আসছে"), el("p", "sub", "নতুন ভিডিও পাঠ যোগ হলেই এখানে দেখা যাবে।")); c.firstChild.style.fontSize = "48px"; pg.append(c); return; }
+  list.forEach(l => {
+    const b = el("button", "row"); b.type = "button"; const done = S.prog[l.id] && S.prog[l.id].done, c = courseOf(l);
+    const mid = el("div", "mid"); mid.append(el("b", "", l.title), el("span", "", c ? c.title : ""));
+    const rt = el("div", "rt"); if (done) rt.append(el("div", "bdg hi", "✓ Done"));
+    b.append(thumb(l), mid, rt); b.onclick = () => go("lesson", l.id); pg.append(b);
+  });
+}
+function rLesson(lid) {
+  const l = S.lessons.find(x => x.id === lid), v = $("v_lesson"); header(v, () => go("courses"));
+  const pg = el("div", "pg"); pg.style.paddingTop = "14px"; v.append(pg);
+  const p = S.prog[l.id] || {}, c = courseOf(l);
+  pg.append(videoBox(l.videoUrl));
+  const hd = el("div", "lhead"); hd.append(el("h2", "", l.title), el("p", "sub", (c ? c.title : "") + (p.done ? " · ✅ শেষ" : ""))); pg.append(hd);
+  const w = el("button", "btn gray sm", p.watched ? "✅ ভিডিও দেখেছি" : "ভিডিও দেখা শেষ ✔"); w.type = "button";
+  w.onclick = async () => { w.textContent = "✅ ভিডিও দেখেছি"; await saveProg(l, { watched: true }); }; pg.append(w);
+  const tabs = el("div", "tabs"), pane = el("div", "card"), btns = {};
   [["note", "📝 Notes"], ["task", "🛠 Practice"], ["quiz", "❓ Quiz"]].forEach(([k, t]) => { const b = el("button", "", t); b.type = "button"; b.onclick = () => show(k); tabs.append(b); btns[k] = b; });
-  v.append(tabs, pane);
+  pg.append(tabs, pane);
   function show(k) {
     Object.entries(btns).forEach(([x, b]) => b.classList.toggle("on", x === k)); pane.textContent = "";
     if (k === "note") pane.append(el("div", "txt", l.notes || "নোট শীঘ্রই আসছে।"));
     if (k === "task") {
       pane.append(el("div", "txt", l.task || "এই পাঠে আলাদা প্র্যাকটিস টাস্ক নেই।"));
-      if (l.task) { const b = el("button", "btn", S.prog[l.id] && S.prog[l.id].practiced ? "✅ প্র্যাকটিস করেছি" : "আমি করেছি ✔"); b.type = "button"; b.onclick = async () => { b.textContent = "✅ প্র্যাকটিস করেছি"; await saveProg(l, { practiced: true }); }; pane.append(b); }
+      if (l.task) { const b = el("button", "btn gr", S.prog[l.id] && S.prog[l.id].practiced ? "✅ প্র্যাকটিস করেছি" : "আমি করেছি ✔"); b.type = "button"; b.onclick = async () => { b.textContent = "✅ প্র্যাকটিস করেছি"; await saveProg(l, { practiced: true }); }; pane.append(b); }
     }
     if (k === "quiz") lessonQuiz(l, pane);
   }
-  show(tab || "note");
+  show("note");
 }
+function optBtn(text, pos) { const b = el("button", "opt"); b.type = "button"; b.append(el("span", "lt l" + pos, LET[pos]), el("span", "tx", text), el("span", "ic", "")); return b; }
 function lessonQuiz(l, pane) {
   const Q = (l.quiz || []).filter(q => q && q.q);
   if (!Q.length) {
     pane.append(el("p", "txt", "এই পাঠে কুইজ নেই। ভিডিও দেখা শেষ হলে নিচের বোতাম চাপুন।"));
-    if (!(S.prog[l.id] && S.prog[l.id].done)) { const b = el("button", "btn", "পাঠ শেষ করুন ✔"); b.type = "button"; b.onclick = async () => { await saveProg(l, { watched: true, done: true, quizScore: 0, total: 0 }); b.textContent = "✅ শেষ হয়েছে"; }; pane.append(b); }
+    if (!(S.prog[l.id] && S.prog[l.id].done)) { const b = el("button", "btn gr", "পাঠ শেষ করুন ✔"); b.type = "button"; b.onclick = async () => { await saveProg(l, { watched: true, done: true, quizScore: 0, total: 0 }); b.textContent = "✅ শেষ হয়েছে"; }; pane.append(b); }
     else pane.append(el("p", "res", "✅ এই পাঠ শেষ হয়েছে"));
     return;
   }
@@ -418,15 +530,15 @@ function lessonQuiz(l, pane) {
   function ask() {
     pane.textContent = "";
     if (i >= Q.length) return result();
-    const q = Q[i], hd = el("div", "qh"); hd.append(el("b", "", "Daily Quiz"), el("span", "gt", Q.length + " questions"));
-    pane.append(hd, el("div", "q", (i + 1) + ". " + q.q));
+    const q = Q[i], hd = el("div", "qh"); hd.append(el("b", "", "Quiz"), el("span", "gt", (i + 1) + " / " + Q.length));
+    pane.append(hd, el("h3", "", q.q));
     const box = el("div"), idx = shuffle([0, 1, 2, 3].filter(k => q.o[k])), ex = el("div", "exp"); ex.hidden = true;
-    idx.forEach(oi => {
-      const b = el("button", "opt"); b.type = "button"; b.append(el("span", "tx", q.o[oi]), el("span", "ic", ""));
+    idx.forEach((oi, pos) => {
+      const b = optBtn(q.o[oi], pos);
       b.onclick = () => {
         [...box.children].forEach((bb, p) => { bb.disabled = true; const o = idx[p]; if (o === q.c) { bb.classList.add("ok"); bb.lastChild.textContent = "✓"; } else if (o === oi) { bb.classList.add("bad"); bb.lastChild.textContent = "✗"; } });
-        const ok = oi === q.c; if (ok) sc++;
-        ex.className = "exp " + (ok ? "good" : "wrong"); ex.textContent = ok ? "✅ ঠিক!" : "❌ ভুল! ঠিক উত্তর: " + q.o[q.c]; ex.hidden = false;
+        const right = oi === q.c; if (right) sc++;
+        ex.className = "exp " + (right ? "good" : "wrong"); ex.textContent = right ? "✅ ঠিক!" : "❌ ভুল! ঠিক উত্তর: " + q.o[q.c]; ex.hidden = false;
         const nx = el("button", "btn", i === Q.length - 1 ? "রেজাল্ট দেখুন" : "পরের প্রশ্ন ➜"); nx.type = "button"; nx.onclick = () => { i++; ask(); }; pane.append(nx);
       };
       box.append(b);
@@ -438,218 +550,254 @@ function lessonQuiz(l, pane) {
     pane.textContent = "";
     const big = el("div", "", pass ? "🎉" : "💪"); big.style.cssText = "font-size:60px;text-align:center";
     pane.append(big, el("h2", "res", sc + " / " + Q.length), el("p", "res", pass ? "দারুণ! পাঠ শেষ হয়েছে।" : "পাস করতে অন্তত " + Math.ceil(Q.length * 0.6) + "টা ঠিক লাগবে। আবার চেষ্টা করুন।"));
-    if (pass) await saveProg(l, { watched: true, done: true, quizScore: sc, total: Q.length });
-    else await saveProg(l, { lastScore: sc, total: Q.length });
+    logAttempt("lesson", l.title, sc, Q.length);
+    if (pass) await saveProg(l, { watched: true, done: true, quizScore: Math.max(sc, (S.prog[l.id] || {}).quizScore || 0), total: Q.length });
     const r = el("button", "btn gray", "আবার খেলুন"); r.type = "button"; r.onclick = () => { i = 0; sc = 0; ask(); }; pane.append(r);
-    const nl = sortedLessons().filter(x => x.courseId === l.courseId).sort((a, b) => (a.order || 0) - (b.order || 0)), k = nl.findIndex(x => x.id === l.id);
+    const nl = sortedLessons().filter(x => x.courseId === l.courseId), k = nl.findIndex(x => x.id === l.id);
     if (pass && nl[k + 1]) { const n = el("button", "btn", "পরের পাঠ ➜"); n.type = "button"; n.onclick = () => go("lesson", nl[k + 1].id); pane.append(n); }
   }
   ask();
 }
 
-/* ---- Today ---- */
-function rToday() {
-  const v = $("v_today"); v.textContent = "";
-  title(v, "Today", [pillBtn("All lessons", "lessons"), pillBtn("Study notes", "notes")]);
-  const l = todayLesson();
-  if (!l) {
-    const c = el("div", "card center"); c.append(el("div", "", "📚"), el("h2", "", "শীঘ্রই পাঠ আসছে"), el("p", "sub", "নতুন ভিডিও পাঠ যোগ হলেই এখানে দেখা যাবে।")); c.firstChild.style.fontSize = "48px"; v.append(c);
-  } else lessonView(v, l, "quiz");
-  const dq = el("div"); v.append(el("hr", "sep"), dq); dailyInto(dq);
+/* ---- Quiz & Test ---- */
+function rQuiz() {
+  const v = $("v_quiz"); header(v, true); pageTitle(v, "Quiz & Test");
+  const pg = el("div", "pg"); v.append(pg);
+  const pool = allQ(), n = Math.min(10, pool.length), mins = Math.max(1, Math.round(n * 1.5));
+  const c = el("div", "card"); pg.append(c);
+  if (!pool.length) { c.append(el("h3", "", "পূর্ণ পরীক্ষা"), el("p", "sub", "এখনো কোনো কুইজ প্রশ্ন নেই। পাঠে কুইজ যোগ হলে এখানে পরীক্ষা দিতে পারবেন।")); }
+  else {
+    c.append(el("h3", "", "🎓 পূর্ণ পরীক্ষা (Test)"), el("p", "sub", n + "টা প্রশ্ন · মোট নম্বর " + n * 10 + " · সময় " + mins + " মিনিট · সময় শেষ হলে নিজে থেকেই জমা হবে।"));
+    const b = el("button", "btn gr", "Start Test ▶"); b.type = "button"; b.onclick = () => startTest(v, pool, n, mins); c.append(b);
+  }
+  const dq = el("div", "card"); pg.append(dq); dailyInto(dq);
+}
+function startTest(v, pool, n, mins) {
+  const Qs = shuffle(pool).slice(0, n).map(q => ({ ...q, ord: shuffle([0, 1, 2, 3].filter(k => q.o[k])) }));
+  const ans = Qs.map(() => -1); let i = 0, finished = false; const end = Date.now() + mins * 60000;
+  header(v, () => { if (confirm("পরীক্ষা ছেড়ে বেরিয়ে যাবেন? এই পরীক্ষা জমা হবে না।")) go("quiz"); }); pageTitle(v, "Quiz & Test");
+  const pg = el("div", "pg"); v.append(pg); const st = el("div", "stat"), body = el("div"); pg.append(st, body);
+  let tm = null;
+  const left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  function stats() { st.textContent = ""; const a = el("div"), b = el("div"), c = el("div"); a.append(el("small", "", "🏆 Total Marks"), el("b", "", String(n * 10))); const t = el("b", "red", fmt(left())); tm = t; b.append(el("small", "", "⏱ Time Left"), t); c.append(el("small", "", "✅ Questions"), el("b", "", (i + 1) + " / " + n)); st.append(a, b, c); }
+  function draw() {
+    stats(); body.textContent = ""; const q = Qs[i];
+    const qc = el("div", "qc"); qc.append(el("div", "qn", "Q." + (i + 1)), el("h3", "", q.q)); body.append(qc);
+    q.ord.forEach((oi, pos) => { const b = optBtn(q.o[oi], pos); if (ans[i] === oi) { b.classList.add("sel"); b.lastChild.textContent = "✓"; } b.onclick = () => { ans[i] = oi; draw(); }; body.append(b); });
+    const nv = el("div", "nvr"); const pv = el("button", "btn", "‹ Previous"); pv.type = "button"; pv.disabled = i === 0; pv.onclick = () => { i--; draw(); };
+    const nx = el("button", "btn" + (i === n - 1 ? " gr" : ""), i === n - 1 ? "Submit ✔" : "Next ›"); nx.type = "button"; nx.onclick = () => { if (i === n - 1) { if (ans.includes(-1) && !confirm("কিছু প্রশ্নের উত্তর দেননি। তবুও জমা দেবেন?")) return; finish(); } else { i++; draw(); } };
+    nv.append(pv, nx); body.append(nv);
+  }
+  QT = setInterval(() => { if (finished) return; const s = left(); if (tm) tm.textContent = fmt(s); if (s <= 0) finish(); }, 1000);
+  async function finish() {
+    if (finished) return; finished = true; if (QT) { clearInterval(QT); QT = null; }
+    const right = Qs.reduce((s, q, k) => s + (ans[k] === q.c ? 1 : 0), 0), score = right * 10, pct = Math.round(right / n * 100);
+    logAttempt("test", "পূর্ণ পরীক্ষা", score, n * 10);
+    if (score > ((me && me.bestTest) || 0)) { me.bestTest = score; try { await setDoc(doc(db, "users", user.uid), { bestTest: score }, { merge: true }); } catch (e) {} }
+    syncScore(); showResult(Qs, ans, right, n, pct);
+  }
+  function showResult(Qs2, a2, right, total, pct) {
+    header(v, true); v.textContent = ""; header(v, () => go("home"));
+    const rb = el("div", "pg"); rb.style.paddingTop = "14px"; v.append(rb);
+    rb.append(el("div", "ribbon", "Quiz Result"));
+    const rc = el("div", "rc"), rg = el("div", "rg"); rg.style.background = "conic-gradient(#22c55e " + pct * 3.6 + "deg,#dbe8ff 0)"; rg.append(el("span", "", pct + "%"));
+    const rn = el("div", "rn"), c1 = el("div", "c"), c2 = el("div", "w"), c3 = el("div", "o", "⭐ Out of " + total);
+    c1.append(el("b", "", "✓ " + right), el("span", "", "Correct")); c2.append(el("b", "", "✗ " + (total - right)), el("span", "", "Wrong")); rn.append(c1, c2, c3); rc.append(rg, rn); rb.append(rc);
+    const msg = pct >= 80 ? ["Excellent!", "Keep Learning & Growing...", "👍"] : pct >= 60 ? ["Good Job!", "আরেকটু অনুশীলন করলেই সেরা হবেন।", "🙂"] : ["Keep Trying!", "পাঠগুলো আবার দেখে নিয়ে চেষ্টা করুন।", "💪"];
+    const ex = el("div", "exc"), ex2 = el("div"); ex2.append(el("b", "", msg[0]), el("span", "", msg[1])); ex.append(el("i", "", msg[2]), ex2); rb.append(ex);
+    const cr = el("div", "crow"); const ta = el("button", "btn pu", "↻ Try Again"); ta.type = "button"; ta.onclick = () => go("quiz"); const hm = el("button", "btn gr", "🏠 Home"); hm.type = "button"; hm.onclick = () => go("home"); cr.append(ta, hm); rb.append(cr);
+    const vd = el("button", "btn", "📊 View Details"); vd.type = "button"; rb.append(vd); const dt = el("div", "dt"); dt.hidden = true; rb.append(dt);
+    vd.onclick = () => { dt.hidden = !dt.hidden; dt.textContent = ""; Qs2.forEach((q, k) => { const r = el("div", "card"); r.style.padding = "12px"; const good = a2[k] === q.c; r.append(el("b", "", (k + 1) + ". " + q.q), el("p", "", (good ? "✅ " : "❌ ") + "আপনার উত্তর: " + (a2[k] >= 0 ? q.o[a2[k]] : "দেননি")), el("p", "sub", "ঠিক উত্তর: " + q.o[q.c])); dt.append(r); }); };
+  }
+  draw();
 }
 async function dailyInto(box) {
-  const d = today();
+  const d = today(); box.textContent = "";
   try {
-    const qs = await getDoc(doc(db, "questions", d)); if (!qs.exists()) { box.previousSibling.remove(); return; }
+    const qs = await getDoc(doc(db, "questions", d));
+    if (!qs.exists()) { box.append(el("h3", "", "📅 আজকের প্রশ্ন"), el("p", "sub", "আজকের প্রশ্ন এখনো আসেনি। একটু পরে দেখুন।")); return; }
     const Q = qs.data(), mine = await getDoc(doc(db, "answers", d + "_" + user.uid));
-    const hd = el("div", "qh"); hd.append(el("b", "", "আজকের প্রশ্ন"), el("span", "gt", d));
-    const ex = el("div", "exp"), ob = el("div"); ex.hidden = true;
-    box.append(hd, el("div", "q", Q.q), ob, ex);
-    const idx = shuffle([0, 1, 2, 3].filter(i => Q.o[i]));
+    const hd = el("div", "qh"); hd.append(el("b", "", "📅 আজকের প্রশ্ন"), el("span", "gt", d));
+    const ex = el("div", "exp"), ob = el("div"); ex.hidden = true; box.append(hd, el("h3", "", Q.q), ob, ex);
     function reveal(oi, already) {
       [...ob.children].forEach(b => { const o = +b.dataset.i; b.disabled = true; if (o === Q.c) { b.classList.add("ok"); b.lastChild.textContent = "✓"; } else if (o === oi) { b.classList.add("bad"); b.lastChild.textContent = "✗"; } });
       ex.className = "exp " + (oi === Q.c ? "good" : "wrong");
-      ex.textContent = (already ? "আপনি আজ আগেই উত্তর দিয়েছেন। " : "") + (oi === Q.c ? "✅ ঠিক! " : "❌ ভুল! ঠিক উত্তর: " + Q.o[Q.c] + "। ") + (Q.e || "") + " কাল আবার আসুন!";
-      ex.hidden = false;
+      ex.textContent = (already ? "আপনি আজ আগেই উত্তর দিয়েছেন। " : "") + (oi === Q.c ? "✅ ঠিক! " : "❌ ভুল! ঠিক উত্তর: " + Q.o[Q.c] + "। ") + (Q.e || "") + " কাল আবার আসুন!"; ex.hidden = false;
     }
-    idx.forEach(oi => {
-      const b = el("button", "opt"); b.type = "button"; b.dataset.i = oi; b.append(el("span", "tx", Q.o[oi]), el("span", "ic", ""));
-      b.onclick = () => {
-        reveal(oi, false);
-        setDoc(doc(db, "answers", d + "_" + user.uid), { uid: user.uid, date: d, choice: oi, name: me.name, email: me.email || "", at: serverTimestamp() }).catch(() => err("উত্তর জমা হয়নি। অ্যাপ বন্ধ করে আবার খুলুন।"));
-      };
+    shuffle([0, 1, 2, 3].filter(i => Q.o[i])).forEach((oi, pos) => {
+      const b = optBtn(Q.o[oi], pos); b.dataset.i = oi;
+      b.onclick = () => { reveal(oi, false); setDoc(doc(db, "answers", d + "_" + user.uid), { uid: user.uid, date: d, choice: oi, name: me.name, email: me.email || "", at: serverTimestamp() }).catch(() => err("উত্তর জমা হয়নি। অ্যাপ বন্ধ করে আবার খুলুন।")); };
       ob.append(b);
     });
     if (mine.exists()) reveal(mine.data().choice, true);
-  } catch (e) { /* নেট না থাকলে চুপচাপ বাদ */ }
+  } catch (e) { box.append(el("p", "sub", "নেট না থাকায় আজকের প্রশ্ন আনা যায়নি।")); }
 }
 
-/* ---- Lessons ---- */
-function thumb(l) {
-  const id = ytId(l.videoUrl), c = courseOf(l);
-  if (id) { const im = el("img", "th"); im.loading = "lazy"; im.alt = ""; im.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; im.onerror = () => { const d = el("div", "th", (c && c.icon) || "🎬"); im.replaceWith(d); }; return im; }
-  return el("div", "th", (c && c.icon) || "🎬");
-}
-function rLessons() {
-  const v = $("v_lessons"); v.textContent = "";
-  title(v, "Lessons");
-  const cb = el("div", "chips"); v.append(cb);
-  const items = [{ id: "all", label: "All" }].concat(S.courses.filter(c => courseLessons(c.id).length).map(c => ({ id: c.id, label: c.title })));
-  chips(cb, items, F.lessons, id => { F.lessons = id; rLessons(); });
-  const list = sortedLessons().filter(l => F.lessons === "all" || l.courseId === F.lessons);
-  if (!list.length) { v.append(el("p", "res", "এখনো কোনো পাঠ নেই।")); return; }
-  list.forEach(l => {
-    const b = el("button", "row"); b.type = "button"; const done = S.prog[l.id] && S.prog[l.id].done, c = courseOf(l);
-    const mid = el("div", "mid"); mid.append(el("b", "", l.title), el("span", "", c ? c.title : ""));
-    const rt = el("div", "rt", l.date ? fmtDate(l.date) : ""); if (done) { const g = el("div", "bdg hi", "✓ Done"); rt.append(g); }
-    b.append(thumb(l), mid, rt); b.onclick = () => go("lesson", l.id); v.append(b);
+/* ---- My Result ---- */
+function rResult() {
+  const v = $("v_result"); header(v, true); pageTitle(v, "My Result");
+  const pg = el("div", "pg"); v.append(pg);
+  const st = el("div", "stat");
+  [["📚 Lessons", doneCount() + " / " + S.lessons.length], ["⭐ Points", String(points())], ["🏅 Best Test", String((me.bestTest || 0)) + " / 100"]].forEach(([a, b]) => { const d = el("div"); d.append(el("small", "", a), el("b", "", b)); st.append(d); });
+  pg.append(st);
+  const pc = el("div", "card"); pc.append(el("h3", "", "📈 Course Progress")); let any = false;
+  S.courses.forEach(c => { const n = courseLessons(c.id).length; if (!n) return; any = true; const d = courseDone(c.id), r = el("div"); r.style.marginTop = "12px"; r.append(el("b", "", (c.icon || "") + " " + c.title), el("span", "sub", "  " + d + "/" + n)); const pb = el("div", "pb"), i = el("i"); i.style.width = (d / n * 100) + "%"; pb.append(i); r.append(pb); pc.append(r); });
+  if (!any) pc.append(el("p", "sub", "এখনো কোনো কোর্স শুরু হয়নি।")); pg.append(pc);
+  const hc = el("div", "card"); hc.append(el("h3", "", "📝 Quiz History")); pg.append(hc);
+  if (!S.attempts.length) hc.append(el("p", "sub", "এখনো কোনো কুইজ দেননি।"));
+  S.attempts.slice(0, 30).forEach(a => {
+    const r = el("div", "rk"), mid = el("div", "nm"); mid.append(el("div", "", a.title), el("small", "sub", (a.type === "test" ? "Test" : "Lesson quiz") + " · " + (a.at ? fmtMs(tms(a.at)) : "Today")));
+    const p = a.total ? a.score / a.total : 0; r.append(mid, el("span", "bdg " + (p >= 0.8 ? "hi" : p >= 0.5 ? "mid2" : "lo"), a.score + " / " + a.total)); hc.append(r);
   });
+  const cb = el("button", "btn yl", "🏅 Get Certificate"); cb.type = "button"; cb.onclick = () => go("certs"); pg.append(cb);
 }
-function rLesson(lid) {
-  const l = S.lessons.find(x => x.id === lid), v = $("v_lesson"); v.textContent = "";
-  const back = el("button", "back", "← Lessons"); back.type = "button"; back.onclick = () => go("lessons"); v.append(back, el("div")); v.lastChild.style.height = "12px";
-  lessonView(v, l, "note");
-}
-
-/* ---- Notes ---- */
-function rNotes() {
-  const v = $("v_notes"); v.textContent = "";
-  title(v, "Study Notes");
-  const s = el("div", "search"); s.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
-  const inp = document.createElement("input"); inp.placeholder = "Search study notes"; inp.value = F.q; inp.setAttribute("aria-label", "Search study notes"); s.append(inp); v.append(s);
-  const cb = el("div", "chips"), box = el("div"); v.append(cb, box);
-  const items = [{ id: "all", label: "All" }].concat(S.courses.filter(c => S.lessons.some(l => l.courseId === c.id && l.notes)).map(c => ({ id: c.id, label: c.title })));
-  chips(cb, items, F.notes, id => { F.notes = id; rNotes(); });
-  function draw() {
-    box.textContent = ""; const q = F.q.trim().toLowerCase();
-    const list = sortedLessons().filter(l => l.notes && (F.notes === "all" || l.courseId === F.notes) && (!q || (l.title + " " + l.notes).toLowerCase().includes(q)));
-    if (!list.length) { box.append(el("p", "res", "কোনো নোট পাওয়া যায়নি।")); return; }
-    list.forEach(l => {
-      const n = el("button", "note"), c = courseOf(l); n.type = "button";
-      const top = el("div", "top"); top.append(el("b", "", c ? c.title : ""), el("span", "", fmtDate(l.date)));
-      n.append(top, el("h3", "", l.title), el("p", "", l.notes)); n.onclick = () => n.classList.toggle("open"); box.append(n);
-    });
-  }
-  inp.oninput = () => { F.q = inp.value; draw(); }; draw();
-}
-
-/* ---- You ---- */
-function rYou() {
-  const v = $("v_you"); v.textContent = "";
-  title(v, "You", [el("span", "pill", "✓ " + doneCount() + " done")]);
-  const card = el("div", "card"); v.append(card);
-  function paint(edit) {
-    card.textContent = "";
-    const pr = el("div", "prof"), av = el("div", "av"); av.style.background = COLORS[(me.name || "").length % COLORS.length];
-    if (user.photoURL) { const im = document.createElement("img"); im.src = user.photoURL; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => { im.remove(); av.textContent = (me.name || "?").charAt(0).toUpperCase(); }; av.append(im); } else av.textContent = (me.name || "?").charAt(0).toUpperCase();
-    const nm = el("div"); nm.append(el("h2", "", me.name), el("p", "sub", user.email || ""));
-    pr.append(av, nm); card.append(pr);
-    if (!edit) {
-      const ph = el("div", "ph"); ph.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>';
-      const t = el("div"); t.append(el("small", "", "Mobile number"), el("b", "", me.phone ? "+91 " + me.phone : "—")); ph.append(t);
-      const e = el("button", "", "Edit"); e.type = "button"; e.onclick = () => paint(true); ph.append(e); card.append(ph);
-    } else {
-      const n1 = document.createElement("input"), n2 = document.createElement("input");
-      n1.value = me.name; n1.setAttribute("aria-label", "নাম"); n2.value = me.phone || ""; n2.inputMode = "numeric"; n2.maxLength = 10; n2.setAttribute("aria-label", "মোবাইল নম্বর");
-      const f1 = el("div", "field"), f2 = el("div", "field"); f1.append(n1); f2.append(n2); f2.style.marginTop = "8px";
-      const sv = el("button", "btn sm", "Save"); sv.type = "button";
-      sv.onclick = async () => {
-        const nm2 = n1.value.trim(), p2 = n2.value.replace(/\D/g, "");
-        if (!nm2 || !/^[6-9]\d{9}$/.test(p2)) { err("নাম আর সঠিক ১০ সংখ্যার নম্বর দিন।"); return; }
-        try { await setDoc(doc(db, "users", user.uid), { name: nm2, phone: p2 }, { merge: true }); me.name = nm2; me.phone = p2; err(""); paint(false); } catch (e) { err("সেভ হয়নি।"); }
-      };
-      const cn = el("button", "btn gray sm", "Cancel"); cn.type = "button"; cn.onclick = () => paint(false);
-      card.append(f1, f2, sv, cn);
-    }
-  }
-  paint(false);
-  const h = el("div", "sec"), hh = el("h2", "", "Quiz History"); const done = S.lessons.filter(l => S.prog[l.id] && S.prog[l.id].done);
-  hh.append(el("small", "", done.length + " completed")); h.append(hh); v.append(h);
-  if (!done.length) v.append(el("p", "res", "এখনো কোনো পাঠ শেষ হয়নি।"));
-  done.sort((a, b) => tms((S.prog[b.id] || {}).at) - tms((S.prog[a.id] || {}).at)).forEach(l => {
-    const p = S.prog[l.id], r = el("div", "row"), mid = el("div", "mid");
-    mid.append(el("b", "", l.title), el("span", "", (p.at && p.at.toMillis ? fmtTs(tms(p.at)) : "Today") + " · Saved"));
-    const hi = p.total && p.quizScore / p.total >= 1; r.append(mid, el("span", "bdg" + (hi ? " hi" : ""), p.total ? p.quizScore + " / " + p.total : "✓")); v.append(r);
-  });
-  const full = S.courses.filter(c => courseLessons(c.id).length && courseDone(c.id) === courseLessons(c.id).length);
-  if (full.length) { const h2 = el("div", "sec"); h2.append(el("h2", "", "🎓 Certificates")); v.append(h2); full.forEach(c => { const b = el("button", "btn", c.title); b.type = "button"; b.onclick = () => certificate(c); v.append(b); }); }
-  const o = el("button", "btn gray", "লগআউট"); o.type = "button"; o.onclick = () => signOut(auth); v.append(o);
+function fullCourses() { return S.courses.filter(c => courseLessons(c.id).length && courseDone(c.id) === courseLessons(c.id).length); }
+function rCerts() {
+  const v = $("v_certs"); header(v, () => go("home")); pageTitle(v, "Certificate");
+  const pg = el("div", "pg"); v.append(pg); const full = fullCourses();
+  if (!full.length) { const c = el("div", "card center"); c.append(el("div", "", "🏅"), el("h3", "", "এখনো কোনো সার্টিফিকেট নেই"), el("p", "sub", "কোনো কোর্সের সব পাঠ আর কুইজ শেষ করলে সেই কোর্সের সার্টিফিকেট এখানে পাবেন।")); c.firstChild.style.fontSize = "54px"; pg.append(c); return; }
+  full.forEach(c => { const b = el("button", "btn pu", "🏅 " + c.title + " — Download"); b.type = "button"; b.onclick = () => certificate(c); pg.append(b); });
 }
 function certificate(course) {
   const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 1130; const g = cv.getContext("2d");
-  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1600, 1130);
-  g.strokeStyle = "#22c55e"; g.lineWidth = 14; g.strokeRect(40, 40, 1520, 1050);
-  g.strokeStyle = "#0f1a1f"; g.lineWidth = 3; g.strokeRect(68, 68, 1464, 994);
-  g.textAlign = "center"; g.fillStyle = "#15803d"; g.font = "bold 84px sans-serif"; g.fillText("CERTIFICATE", 800, 240);
-  g.fillStyle = "#0f1a1f"; g.font = "36px sans-serif"; g.fillText("OF COMPLETION", 800, 300);
-  g.font = "34px sans-serif"; g.fillStyle = "#6b7780"; g.fillText("This is to certify that", 800, 410);
-  g.fillStyle = "#15803d"; g.font = "bold 92px sans-serif"; g.fillText(me.name, 800, 540);
-  g.fillStyle = "#6b7780"; g.font = "34px sans-serif"; g.fillText("has successfully completed all lessons of the course", 800, 640);
-  g.fillStyle = "#0f1a1f"; g.font = "bold 58px sans-serif"; g.fillText(course.title, 800, 740);
-  g.fillStyle = "#6b7780"; g.font = "30px sans-serif"; g.fillText("Date: " + new Date().toLocaleDateString("en-GB"), 800, 850);
-  g.fillStyle = "#15803d"; g.font = "bold 44px sans-serif"; g.fillText("Jit Computer Academy", 800, 960);
-  g.fillStyle = "#6b7780"; g.font = "26px sans-serif"; g.fillText("Computer Quiz App", 800, 1010);
-  cv.toBlob(b => {
-    if (!b) { err("সার্টিফিকেট বানানো যায়নি।"); return; }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "Certificate-" + course.title.replace(/[^\w\u0980-\u09FF]+/g, "_") + ".png";
-    document.body.appendChild(a); a.click(); a.remove();
-  }, "image/png");
+  const grd = g.createLinearGradient(0, 0, 1600, 1130); grd.addColorStop(0, "#0a2fa8"); grd.addColorStop(1, "#1747e0"); g.fillStyle = grd; g.fillRect(0, 0, 1600, 1130);
+  g.fillStyle = "#fff"; g.fillRect(50, 50, 1500, 1030); g.strokeStyle = "#ffd21f"; g.lineWidth = 14; g.strokeRect(70, 70, 1460, 990);
+  g.textAlign = "center"; g.fillStyle = "#0a2fa8"; g.font = "bold 84px sans-serif"; g.fillText("CERTIFICATE", 800, 240);
+  g.fillStyle = "#0f1a4a"; g.font = "36px sans-serif"; g.fillText("OF COMPLETION", 800, 300);
+  g.font = "34px sans-serif"; g.fillStyle = "#5b6794"; g.fillText("This is to certify that", 800, 410);
+  g.fillStyle = "#1747e0"; g.font = "bold 92px sans-serif"; g.fillText(me.name, 800, 540);
+  g.fillStyle = "#5b6794"; g.font = "34px sans-serif"; g.fillText("has successfully completed all lessons of the course", 800, 640);
+  g.fillStyle = "#0f1a4a"; g.font = "bold 58px sans-serif"; g.fillText(course.title, 800, 740);
+  g.fillStyle = "#5b6794"; g.font = "30px sans-serif"; g.fillText("Date: " + new Date().toLocaleDateString("en-GB"), 800, 850);
+  g.fillStyle = "#0a2fa8"; g.font = "bold 46px sans-serif"; g.fillText("Jit Learning Live", 800, 960);
+  g.fillStyle = "#5b6794"; g.font = "26px sans-serif"; g.fillText("Jit Computer Academy · Learn • Practice • Grow", 800, 1010);
+  cv.toBlob(b => { if (!b) { err("সার্টিফিকেট বানানো যায়নি।"); return; } const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "Certificate-" + course.title.replace(/[^\w\u0980-\u09FF]+/g, "_") + ".png"; document.body.appendChild(a); a.click(); a.remove(); }, "image/png");
+}
+
+/* ---- Rewards / Help / Settings ---- */
+async function rRewards() {
+  const v = $("v_rewards"); header(v, true); pageTitle(v, "Earn Reward");
+  const pg = el("div", "pg"); v.append(pg);
+  const c = el("div", "card center"); c.append(el("div", "", "🏆"), el("h2", "", "⭐ " + points() + " Points"), el("p", "sub", "পাঠের কুইজ আর পরীক্ষায় ঠিক উত্তর দিলে পয়েন্ট বাড়ে (প্রতি ঠিক উত্তরে ১০)।")); c.firstChild.style.fontSize = "56px"; pg.append(c);
+  const lc = el("div", "card"); lc.append(el("h3", "", "🥇 Top Students")); pg.append(lc); lc.append(el("p", "sub", "লোড হচ্ছে…"));
+  try {
+    const s = await getDocs(collection(db, "scores")), arr = s.docs.map(d => d.data()).sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 20);
+    lc.textContent = ""; lc.append(el("h3", "", "🥇 Top Students"));
+    if (!arr.length) lc.append(el("p", "sub", "এখনো কেউ পয়েন্ট পায়নি। প্রথম হোন!"));
+    arr.forEach((x, i) => { const r = el("div", "rk" + (x.uid === user.uid ? " me" : "")); r.append(el("div", "n", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)), el("div", "nm", x.name || "-"), el("span", "bdg", "⭐ " + (x.points || 0))); lc.append(r); });
+  } catch (e) { lc.textContent = ""; lc.append(el("p", "sub", "লোড করা যায়নি।")); }
+}
+function rHelp() {
+  const v = $("v_help"); header(v, true); pageTitle(v, "Help & Support");
+  const pg = el("div", "pg"); v.append(pg); const c = el("div", "card"); pg.append(c);
+  c.append(el("h3", "", "💬 আমাদের সাথে যোগাযোগ করুন"), el("p", "sub", "কোনো সমস্যা হলে বা কিছু জানতে চাইলে জানান।"));
+  const w = el("a", "btn gr", "WhatsApp-এ মেসেজ করুন"); w.href = "https://wa.me/91" + SUPPORT_PHONE + "?text=" + encodeURIComponent("Jit Learning Live অ্যাপ নিয়ে একটা প্রশ্ন ছিল।"); w.target = "_blank"; w.rel = "noopener";
+  const t = el("a", "btn", "📞 ফোন করুন"); t.href = "tel:+91" + SUPPORT_PHONE; c.append(w, t);
+  const f = el("div", "card"); f.append(el("h3", "", "❓ সাধারণ প্রশ্ন"), el("div", "txt", "• পাসওয়ার্ড ভুলে গেলে: লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন।\n• ভিডিও না চললে: নেট দেখে আবার চেষ্টা করুন।\n• সার্টিফিকেট পেতে: কোর্সের সব পাঠ আর কুইজ শেষ করুন।\n• Facebook/Instagram থেকে লিংক খুললে লগইন হয় না, তাই Chrome-এ খুলুন।")); pg.append(f);
+}
+function rSettings() {
+  const v = $("v_settings"); header(v, true); pageTitle(v, "Settings");
+  const pg = el("div", "pg"); v.append(pg); const card = el("div", "card"); pg.append(card);
+  function paint(edit) {
+    card.textContent = ""; const pr = el("div"); pr.style.cssText = "display:flex;gap:14px;align-items:center;margin-bottom:10px";
+    const nm = el("div"); nm.append(el("h2", "", me.name), el("p", "sub", user.email || "")); pr.append(avatar(), nm); card.append(pr);
+    if (!edit) {
+      card.append(el("p", "", "📱 Mobile: " + (me.phone ? "+91 " + me.phone : "—")));
+      const e = el("button", "btn gray sm", "✏️ নাম / নম্বর বদলান"); e.type = "button"; e.onclick = () => paint(true); card.append(e);
+    } else {
+      const n1 = document.createElement("input"), n2 = document.createElement("input"); n1.value = me.name; n1.setAttribute("aria-label", "নাম"); n2.value = me.phone || ""; n2.inputMode = "numeric"; n2.maxLength = 10; n2.setAttribute("aria-label", "মোবাইল নম্বর");
+      const f1 = el("div", "field"), f2 = el("div", "field"); f1.append(n1); f2.append(n2);
+      const sv = el("button", "btn sm", "Save"); sv.type = "button";
+      sv.onclick = async () => { const a = n1.value.trim(), b = n2.value.replace(/\D/g, ""); if (!a || !/^[6-9]\d{9}$/.test(b)) { err("নাম আর সঠিক ১০ সংখ্যার নম্বর দিন।"); return; } try { await setDoc(doc(db, "users", user.uid), { name: a, phone: b }, { merge: true }); me.name = a; me.phone = b; err(""); syncScore(); paint(false); } catch (e) { err("সেভ হয়নি।"); } };
+      const cn = el("button", "btn gray sm", "Cancel"); cn.type = "button"; cn.onclick = () => paint(false); card.append(f1, f2, sv, cn);
+    }
+  }
+  paint(false);
+  const pw = el("button", "btn", "🔑 পাসওয়ার্ড বদলান (ইমেইলে লিংক যাবে)"); pw.type = "button";
+  pw.onclick = async () => { try { await sendPasswordResetEmail(auth, user.email); ok("✅ " + user.email + " ঠিকানায় লিংক পাঠানো হয়েছে।"); } catch (e) { err(authMsg(e)); } }; pg.append(pw);
+  const hp = el("button", "btn gray", "💬 Help & Support"); hp.type = "button"; hp.onclick = () => go("help"); pg.append(hp);
+  const ins = el("div", "card"); ins.style.marginTop = "14px"; ins.append(el("h3", "", "📲 ফোনে ইনস্টল করুন"), el("p", "sub", "Chrome-এ এই লিংক খুলে ⋮ মেনু → \"Install app\" বা \"Add to Home screen\" চাপুন।")); pg.append(ins);
+  const o = el("button", "btn line", "লগআউট"); o.type = "button"; o.onclick = () => signOut(auth); pg.append(o);
 }
 
 /* ---- Admin ---- */
-const A = { users: [], sel: null, answers: null, questions: null };
+const A = { users: [], attempts: [], answers: null, questions: null, scores: {}, sel: null };
 const SEED = [["💻", "কম্পিউটার বেসিক থেকে অ্যাডভান্সড"], ["🖥️", "কম্পিউটার পার্টস ও হার্ডওয়্যার"], ["🪟", "Windows 10 ও 11 ব্যবহার"], ["⌨️", "Keyboard ও Mouse Practical"], ["⚡", "সব Shortcut Keys"], ["📝", "MS Word সম্পূর্ণ Practical"], ["📊", "MS Excel সম্পূর্ণ Practical"], ["📽️", "MS PowerPoint"], ["🌐", "Internet ও Email"], ["🎨", "Paint ও Notepad"], ["⚙️", "Control Panel ও Settings"], ["🧾", "Tally ও GST Practical"]];
 let editId = null;
-const DEFMSG = "নতুন পাঠ আর কুইজ এসে গেছে! Computer Quiz অ্যাপ খুলে দেখুন।";
+const DEFMSG = "নতুন পাঠ আর কুইজ এসে গেছে! Jit Learning Live অ্যাপ খুলে দেখুন।";
 async function rAdmin() {
-  if (!isAdmin) { go("today"); return; }
-  const v = $("v_admin"); v.textContent = ""; v.append(el("p", "res", "লোড হচ্ছে…"));
-  try { await loadAll(); await loadAdminData(); } catch (e) { v.textContent = ""; v.append(el("p", "warn", "অ্যাডমিন ডেটা আনা যায়নি। নেট আর Rules দেখুন।")); return; }
+  const v = $("v_admin"); header(v, true);
+  if (!isAdmin) { go("home"); return; }
+  v.append(el("p", "res", "লোড হচ্ছে…"));
+  try { await loadAll(); await loadAdminData(); } catch (e) { header(v, true); v.append(el("p", "warn", "অ্যাডমিন ডেটা আনা যায়নি। নেট আর Rules দেখুন।")); return; }
   drawAdmin();
 }
 async function loadAdminData() {
-  const [us, pr, as, qs] = await Promise.all([getDocs(collection(db, "users")), getDocs(collection(db, "progress")), getDocs(collection(db, "answers")), getDocs(collection(db, "questions"))]);
+  const [us, pr, as, qs, at, sc] = await Promise.all([getDocs(collection(db, "users")), getDocs(collection(db, "progress")), getDocs(collection(db, "answers")), getDocs(collection(db, "questions")), getDocs(collection(db, "attempts")), getDocs(collection(db, "scores"))]);
   const M = {};
-  us.forEach(d => { const u = d.data(), id = u.uid || d.id; M[id] = { uid: id, name: u.name || "-", phone: u.phone || "", done: 0, last: tms(u.joined) }; });
+  us.forEach(d => { const u = d.data(), id = u.uid || d.id; M[id] = { uid: id, name: u.name || "-", phone: u.phone || "", email: u.email || "", joined: tms(u.joined), done: 0, last: tms(u.joined), points: 0 }; });
   pr.forEach(d => { const p = d.data(), m = M[p.uid]; if (!m) return; if (p.done) m.done++; m.last = Math.max(m.last, tms(p.at)); });
-  as.forEach(d => { const a = d.data(), m = M[a.uid]; if (!m) return; m.last = Math.max(m.last, tms(a.at)); });
+  as.forEach(d => { const a = d.data(), m = M[a.uid]; if (m) m.last = Math.max(m.last, tms(a.at)); });
+  A.attempts = at.docs.map(d => d.data()).sort((x, y) => tms(y.at) - tms(x.at));
+  A.attempts.forEach(a => { const m = M[a.uid]; if (m) m.last = Math.max(m.last, tms(a.at)); });
+  sc.forEach(d => { const s = d.data(); if (M[s.uid]) M[s.uid].points = s.points || 0; });
   A.users = Object.values(M).sort((a, b) => b.last - a.last); A.answers = as; A.questions = qs;
 }
+function csvDownload() {
+  const q = x => { let s = String(x == null ? "" : x); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const rows = [["Name", "Mobile", "Email", "Joined", "Lessons done", "Points", "Last active"]];
+  A.users.forEach(u => rows.push([u.name, u.phone, u.email, u.joined ? new Date(u.joined).toLocaleDateString("en-GB") : "", u.done, u.points, u.last ? new Date(u.last).toLocaleString("en-GB") : ""]));
+  const blob = new Blob(["\uFEFF" + rows.map(r => r.map(q).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jit-learning-live-members.csv"; document.body.appendChild(a); a.click(); a.remove();
+}
 function drawAdmin() {
-  const v = $("v_admin"); v.textContent = "";
-  const t = el("div", "ttl"); t.append(el("h1", "", "Admin Panel"), el("span", "pill", A.users.length + " Enrolled")); v.append(t);
+  const v = $("v_admin"); header(v, true); pageTitle(v, "Admin Panel");
+  const pg = el("div"); v.append(pg);
+  const top = el("div", "pg"); top.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"; top.append(el("b", "", A.users.length + " Enrolled"));
+  const dl = el("button", "btn gray sm", "📥 CSV ডাউনলোড"); dl.type = "button"; dl.style.margin = "0"; dl.onclick = csvDownload; top.append(dl); pg.append(top);
   const start = new Date(); start.setHours(0, 0, 0, 0);
   const isActive = u => u.last >= start.getTime(), isIdle = u => u.last < Date.now() - 3 * 86400000;
-  const cb = el("div", "chips"); v.append(cb);
+  const cb = el("div", "chips"); pg.append(cb);
   chips(cb, [{ id: "all", label: "All (" + A.users.length + ")" }, { id: "act", label: "Active Today" }, { id: "idle", label: "Inactive 3d+" }], F.adm, id => { F.adm = id; drawAdmin(); });
+  const body = el("div", "pg"); pg.append(body);
   const list = A.users.filter(u => F.adm === "all" || (F.adm === "act" && isActive(u)) || (F.adm === "idle" && isIdle(u)));
-  if (!list.length) v.append(el("p", "res", "কেউ নেই।"));
+  if (!list.length) body.append(el("p", "res", "কেউ নেই।"));
   list.forEach(u => {
     const r = el("button", "row" + (A.sel === u.uid ? " sel" : "")); r.type = "button";
     const av = el("div", "av", (u.name || "?").charAt(0).toUpperCase()); av.style.background = COLORS[(u.name || "").length % COLORS.length];
     const mid = el("div", "mid"); mid.append(el("b", "", u.name), el("span", "", u.phone ? "+91 " + u.phone : "—"));
-    const rt = el("div", "rt", fmtTs(u.last)); rt.append(el("div", "bdg" + (u.done && u.done >= S.lessons.length && S.lessons.length ? " hi" : ""), u.done + " / " + S.lessons.length));
-    r.append(av, mid, rt); r.onclick = () => { A.sel = u.uid; drawAdmin(); }; v.append(r);
+    const rt = el("div", "rt", fmtMs(u.last)); rt.append(el("div", "bdg" + (u.done && S.lessons.length && u.done >= S.lessons.length ? " hi" : ""), u.done + " / " + S.lessons.length));
+    r.append(av, mid, rt); r.onclick = () => { A.sel = A.sel === u.uid ? null : u.uid; drawAdmin(); }; body.append(r);
   });
   const sel = A.users.find(u => u.uid === A.sel);
+  if (sel) {
+    const d = el("div", "card"); d.append(el("h3", "", sel.name), el("p", "sub", "📱 +91 " + sel.phone + "   ✉️ " + sel.email), el("p", "sub", "Joined: " + (sel.joined ? new Date(sel.joined).toLocaleDateString("en-GB") : "—") + " · পাঠ শেষ: " + sel.done + " · ⭐ " + sel.points));
+    const at = A.attempts.filter(a => a.uid === sel.uid).slice(0, 8);
+    if (at.length) { const t = document.createElement("table"); th(t, ["কুইজ", "স্কোর", "কবে"]); at.forEach(a => { const r = t.insertRow(); cell(r, a.title); cell(r, a.score + "/" + a.total); cell(r, fmtMs(tms(a.at))); }); d.append(t); } else d.append(el("p", "sub", "এখনো কোনো কুইজ দেয়নি।"));
+    body.append(d);
+  }
   const bar = el("div", "msgbar"), to = el("div", "to"); to.append(el("b", "", sel ? "To: " + sel.name + " (+91 " + sel.phone + ")" : "To: কাউকে বেছে নিন"), el("span", "", "WhatsApp"));
   const inw = el("div", "in"), bx = el("div", "box"), mi = document.createElement("input"); mi.placeholder = "Send today's quiz reminder..."; mi.setAttribute("aria-label", "মেসেজ"); bx.append(mi);
   const sd = el("button", "send"); sd.type = "button"; sd.setAttribute("aria-label", "WhatsApp-এ পাঠান"); sd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   sd.onclick = () => { if (!sel || !sel.phone) { err("আগে একজনকে বেছে নিন।"); return; } err(""); window.open("https://wa.me/91" + sel.phone + "?text=" + encodeURIComponent(mi.value.trim() || DEFMSG), "_blank"); };
   inw.append(bx, sd); bar.append(to, inw);
-  if (sel) { const sm = el("a", "pill gray", "SMS পাঠান"); sm.style.cssText = "display:inline-block;margin-top:8px;text-decoration:none"; sm.href = "sms:+91" + sel.phone + "?body=" + encodeURIComponent(DEFMSG); bar.append(sm); }
-  v.append(bar);
-  manage(v);
+  if (sel) { const sm = el("a", "bdg", "SMS পাঠান"); sm.style.cssText = "display:inline-block;margin-top:8px;text-decoration:none"; sm.href = "sms:+91" + sel.phone + "?body=" + encodeURIComponent(DEFMSG); bar.append(sm); }
+  body.append(bar);
+  const mg = el("div", "pg"); pg.append(mg); manage(mg);
 }
 function manage(v) {
   const w = el("div"); w.innerHTML = `
+  <details><summary>📢 Latest Notice (হোমে দেখাবে)</summary>
+    <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="2"></textarea></div>
+    <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
+  </details>
   <details><summary>🎬 পাঠ যোগ / সম্পাদনা</summary>
     <button class="btn gray sm" id="seed" type="button">১২টা কোর্স তৈরি করুন (একবারই)</button><div class="res" id="seed_msg"></div>
     <label for="l_course">কোর্স</label><select id="l_course"></select>
-    <label for="l_order">ক্রম নম্বর (১, ২, ৩…)</label><div class="field"><input id="l_order" type="number" inputmode="numeric" value="1"></div>
-    <label for="l_date">Today-তে দেখানোর তারিখ (ঐচ্ছিক)</label><div class="field"><input id="l_date" type="date"></div>
-    <label for="l_title">পাঠের নাম</label><div class="field"><input id="l_title" placeholder="যেমন: কম্পিউটার কী?"></div>
-    <label for="l_video">ভিডিওর লিংক (YouTube বা সরাসরি mp4)</label><div class="field"><input id="l_video" placeholder="https://youtu.be/..."></div>
+    <label for="l_order">ক্রম নম্বর (১, ২, ৩…)</label><div class="field" style="margin-top:0"><input id="l_order" type="number" inputmode="numeric" value="1"></div>
+    <label for="l_title">পাঠের নাম</label><div class="field" style="margin-top:0"><input id="l_title" placeholder="যেমন: কম্পিউটার কী?"></div>
+    <label for="l_video">ভিডিওর লিংক (YouTube বা সরাসরি mp4)</label><div class="field" style="margin-top:0"><input id="l_video" placeholder="https://youtu.be/..."></div>
     <label for="l_notes">বাংলা নোট</label><div class="box"><textarea id="l_notes" rows="6"></textarea></div>
     <label for="l_task">প্র্যাকটিস টাস্ক</label><div class="box"><textarea id="l_task" rows="3"></textarea></div>
     <label for="l_quiz">কুইজ (প্রতি লাইনে একটা)</label><div class="box"><textarea id="l_quiz" rows="5" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
@@ -657,17 +805,20 @@ function manage(v) {
     <h3 style="margin-top:14px">সব পাঠ</h3><div id="l_list"></div>
   </details>
   <details><summary>❓ দৈনিক প্রশ্ন দিন</summary>
-    <label for="a_date">তারিখ</label><div class="field"><input id="a_date" type="date"></div>
+    <label for="a_date">তারিখ</label><div class="field" style="margin-top:0"><input id="a_date" type="date"></div>
     <label for="a_q">প্রশ্ন</label><div class="box"><textarea id="a_q" rows="3"></textarea></div>
-    <label for="a_o0">অপশন ১</label><div class="field"><input id="a_o0"></div>
-    <label for="a_o1">অপশন ২</label><div class="field"><input id="a_o1"></div>
-    <label for="a_o2">অপশন ৩</label><div class="field"><input id="a_o2"></div>
-    <label for="a_o3">অপশন ৪</label><div class="field"><input id="a_o3"></div>
+    <label for="a_o0">অপশন ১</label><div class="field" style="margin-top:0"><input id="a_o0"></div>
+    <label for="a_o1">অপশন ২</label><div class="field" style="margin-top:0"><input id="a_o1"></div>
+    <label for="a_o2">অপশন ৩</label><div class="field" style="margin-top:0"><input id="a_o2"></div>
+    <label for="a_o3">অপশন ৪</label><div class="field" style="margin-top:0"><input id="a_o3"></div>
     <label for="a_c">সঠিক উত্তর</label><select id="a_c"><option value="0">অপশন ১</option><option value="1">অপশন ২</option><option value="2">অপশন ৩</option><option value="3">অপশন ৪</option></select>
-    <label for="a_e">ব্যাখ্যা (ঐচ্ছিক)</label><div class="field"><input id="a_e"></div>
+    <label for="a_e">ব্যাখ্যা (ঐচ্ছিক)</label><div class="field" style="margin-top:0"><input id="a_e"></div>
     <button class="btn" id="a_save" type="button">প্রশ্ন সেভ করুন</button><div class="res" id="a_msg" style="margin-top:8px"></div>
   </details>
-  <details><summary>📊 আজকের উত্তর ও স্কোর</summary>
+  <details><summary>📊 সবার কুইজ রেজাল্ট (সব চেষ্টা)</summary>
+    <div style="overflow-x:auto"><table id="t_att"></table></div>
+  </details>
+  <details><summary>📅 আজকের দৈনিক প্রশ্নের উত্তর</summary>
     <div id="a_today" class="res"></div><div style="overflow-x:auto"><table id="t_today"></table></div>
     <h3 style="margin-top:14px">🏆 দৈনিক কুইজের স্কোর</h3><div style="overflow-x:auto"><table id="t_lead"></table></div>
   </details>
@@ -676,7 +827,7 @@ function manage(v) {
     <a class="btn" id="m_all" href="#">📲 সবাইকে SMS</a>
   </details>`;
   v.append(w);
-  $("a_date").value = today(); $("m_txt").value = DEFMSG;
+  $("a_date").value = today(); $("m_txt").value = DEFMSG; $("n_txt").value = S.notice || "";
   const sel = $("l_course"); S.courses.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = (c.icon || "") + " " + c.title; sel.appendChild(o); });
   $("seed").hidden = S.courses.length > 0;
   const L = $("l_list"); sortedLessons().forEach(l => {
@@ -685,20 +836,22 @@ function manage(v) {
     const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.onclick = () => delLesson(l);
     row.append(mid, e, d); L.append(row);
   });
+  $("n_save").onclick = async () => { try { await setDoc(doc(db, "settings", "notice"), { text: $("n_txt").value.trim(), at: serverTimestamp() }); S.notice = $("n_txt").value.trim(); $("n_msg").textContent = "✅ নোটিশ সেভ হয়েছে।"; } catch (e) { $("n_msg").textContent = "সেভ হয়নি। Rules-এ settings যোগ করেছেন কিনা দেখুন।"; } };
   $("seed").onclick = async () => {
     try { for (let i = 0; i < SEED.length; i++) await setDoc(doc(db, "courses", "c" + String(i + 1).padStart(2, "0")), { order: i + 1, icon: SEED[i][0], title: SEED[i][1] }); $("seed_msg").textContent = "✅ ১২টা কোর্স তৈরি হয়েছে।"; await rAdmin(); }
     catch (e) { $("seed_msg").textContent = "হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
   };
-  $("l_save").onclick = saveLesson;
-  $("a_save").onclick = saveDaily;
+  $("l_save").onclick = saveLesson; $("a_save").onclick = saveDaily;
   const ph = A.users.filter(u => u.phone).map(u => "+91" + u.phone);
   const upd = () => { $("m_all").href = "sms:" + ph.join(",") + "?body=" + encodeURIComponent($("m_txt").value); }; $("m_txt").oninput = upd; upd();
+  const ta = $("t_att"); th(ta, ["নাম", "কুইজ", "স্কোর", "কবে"]);
+  A.attempts.slice(0, 80).forEach(a => { const r = ta.insertRow(); cell(r, a.name); cell(r, (a.type === "test" ? "Test: " : "") + a.title); cell(r, a.score + "/" + a.total); cell(r, fmtMs(tms(a.at))); });
   const Qm = {}; A.questions.forEach(d => Qm[d.id] = d.data());
   const d0 = today(), lead = {}, tt = $("t_today"); th(tt, ["নাম", "উত্তর", "ফল"]); let n = 0;
   A.answers.forEach(s => {
     const a = s.data(), Q = Qm[a.date]; if (!Q) return;
-    const ok = a.choice === Q.c, Lr = lead[a.uid] || (lead[a.uid] = { name: a.name, ok: 0, n: 0 }); Lr.n++; if (ok) Lr.ok++;
-    if (a.date === d0) { n++; const r = tt.insertRow(); cell(r, a.name); cell(r, Q.o[a.choice] || "-"); cell(r, ok ? "✅" : "❌"); }
+    const right = a.choice === Q.c, Lr = lead[a.uid] || (lead[a.uid] = { name: a.name, ok: 0, n: 0 }); Lr.n++; if (right) Lr.ok++;
+    if (a.date === d0) { n++; const r = tt.insertRow(); cell(r, a.name); cell(r, Q.o[a.choice] || "-"); cell(r, right ? "✅" : "❌"); }
   });
   $("a_today").textContent = "আজ " + n + " জন উত্তর দিয়েছে";
   const lt = $("t_lead"); th(lt, ["নাম", "ঠিক", "মোট"]);
@@ -721,14 +874,14 @@ async function saveLesson() {
   if (video && !/^https:\/\//.test(video)) { $("l_msg").textContent = "ভিডিওর লিংক https:// দিয়ে শুরু হতে হবে।"; return; }
   const quiz = parseQuiz($("l_quiz").value), id = editId || ("l" + Date.now());
   try {
-    await setDoc(doc(db, "lessons", id), { courseId: cid, order: +$("l_order").value || 0, date: $("l_date").value || "", title: ttl, videoUrl: video, notes: $("l_notes").value, task: $("l_task").value, quiz });
+    await setDoc(doc(db, "lessons", id), { courseId: cid, order: +$("l_order").value || 0, title: ttl, videoUrl: video, notes: $("l_notes").value, task: $("l_task").value, quiz });
     $("l_msg").textContent = "✅ সেভ হয়েছে (কুইজ প্রশ্ন: " + quiz.length + "টা)।";
-    editId = null; ["l_title", "l_video", "l_notes", "l_task", "l_quiz", "l_date"].forEach(i => $(i).value = ""); $("l_order").value = (+$("l_order").value || 0) + 1;
+    editId = null; ["l_title", "l_video", "l_notes", "l_task", "l_quiz"].forEach(i => $(i).value = ""); $("l_order").value = (+$("l_order").value || 0) + 1;
     await loadAll();
   } catch (e) { $("l_msg").textContent = "সেভ হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
 }
 function editLesson(l) {
-  editId = l.id; $("l_course").value = l.courseId; $("l_order").value = l.order || 0; $("l_date").value = l.date || ""; $("l_title").value = l.title; $("l_video").value = l.videoUrl || "";
+  editId = l.id; $("l_course").value = l.courseId; $("l_order").value = l.order || 0; $("l_title").value = l.title; $("l_video").value = l.videoUrl || "";
   $("l_notes").value = l.notes || ""; $("l_task").value = l.task || "";
   $("l_quiz").value = (l.quiz || []).map(q => [q.q, ...q.o.filter(Boolean), q.c + 1].join(" | ")).join("\n");
   $("l_msg").textContent = "✏️ সম্পাদনা চলছে: " + l.title; $("l_title").scrollIntoView({ behavior: "smooth" });
