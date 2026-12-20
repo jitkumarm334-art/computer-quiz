@@ -323,7 +323,7 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache() });
 
 let user = null, isAdmin = false, me = null, QT = null;
-const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "" };
+const S = { courses: [], lessons: [], prog: {}, attempts: [], notice: "", bank: [] };
 const F = { courses: "all", adm: "all" };
 
 /* ---- login ---- */
@@ -392,12 +392,14 @@ async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
 
 /* ---- data ---- */
 async function loadAll() {
-  const [c, l, p, a, n] = await Promise.all([
+  const [c, l, p, a, n, bk] = await Promise.all([
     getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
     getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
     getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
-    getDoc(doc(db, "settings", "notice")).catch(() => null)
+    getDoc(doc(db, "settings", "notice")).catch(() => null),
+    getDocs(collection(db, "questions")).catch(() => ({ docs: [] }))
   ]);
+  S.bank = bk.docs.filter(d => d.data().bank).map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.id < y.id ? -1 : 1));
   S.courses = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.order || 0) - (y.order || 0));
   S.lessons = l.docs.map(d => ({ id: d.id, ...d.data() }));
   S.prog = {}; p.docs.forEach(d => { const x = d.data(); S.prog[x.lessonId] = x; });
@@ -409,7 +411,7 @@ const courseLessons = cid => S.lessons.filter(l => l.courseId === cid).sort((a, 
 const courseDone = cid => courseLessons(cid).filter(l => S.prog[l.id] && S.prog[l.id].done).length;
 const doneCount = () => Object.values(S.prog).filter(p => p.done).length;
 const sortedLessons = () => S.lessons.slice().sort((a, b) => ((courseOf(a) || {}).order || 99) - ((courseOf(b) || {}).order || 99) || (a.order || 0) - (b.order || 0));
-const allQ = () => S.lessons.flatMap(l => (l.quiz || []).filter(q => q && q.q));
+const allQ = () => S.lessons.flatMap(l => (l.quiz || []).filter(q => q && q.q)).concat(S.bank.filter(q => q && q.q && Array.isArray(q.o)));
 const points = () => Object.values(S.prog).reduce((s, p) => s + (p.quizScore || 0) * 10, 0) + ((me && me.bestTest) || 0);
 async function syncScore() {
   try { await setDoc(doc(db, "scores", user.uid), { uid: user.uid, name: me.name, points: points(), lessons: doneCount(), at: serverTimestamp() }); } catch (e) {}
@@ -420,9 +422,9 @@ async function saveProg(lesson, patch) {
   try { await setDoc(doc(db, "progress", user.uid + "_" + lesson.id), { ...nx, at: serverTimestamp() }); } catch (e) { err("সেভ হয়নি, নেট দেখুন।"); }
   syncScore();
 }
-async function logAttempt(type, title, score, total) {
+async function logAttempt(type, title, score, total, detail) {
   S.attempts.unshift({ type, title, score, total, at: null, _l: Date.now() });
-  try { await addDoc(collection(db, "attempts"), { uid: user.uid, name: me.name, type, title, score, total, at: serverTimestamp() }); } catch (e) {}
+  try { await addDoc(collection(db, "attempts"), { uid: user.uid, name: me.name, type, title, score, total, ...(detail ? { detail } : {}), at: serverTimestamp() }); } catch (e) {}
 }
 
 /* ---- navigation ---- */
@@ -565,7 +567,7 @@ function rQuiz() {
   const pg = el("div", "pg"); v.append(pg);
   const pool = allQ(), n = Math.min(10, pool.length), mins = Math.max(1, Math.round(n * 1.5));
   const c = el("div", "card"); pg.append(c);
-  if (!pool.length) { c.append(el("h3", "", "পূর্ণ পরীক্ষা"), el("p", "sub", "এখনো কোনো কুইজ প্রশ্ন নেই। পাঠে কুইজ যোগ হলে এখানে পরীক্ষা দিতে পারবেন।")); }
+  if (!pool.length) { c.append(el("h3", "", "পূর্ণ পরীক্ষা"), el("p", "sub", "এখনো কোনো প্রশ্ন নেই। প্রশ্ন যোগ হলে এখানে পরীক্ষা দিতে পারবেন।")); }
   else {
     c.append(el("h3", "", "🎓 পূর্ণ পরীক্ষা (Test)"), el("p", "sub", n + "টা প্রশ্ন · মোট নম্বর " + n * 10 + " · সময় " + mins + " মিনিট · সময় শেষ হলে নিজে থেকেই জমা হবে।"));
     const b = el("button", "btn gr", "Start Test ▶"); b.type = "button"; b.onclick = () => startTest(v, pool, n, mins); c.append(b);
@@ -584,7 +586,12 @@ function startTest(v, pool, n, mins) {
   function draw() {
     stats(); body.textContent = ""; const q = Qs[i];
     const qc = el("div", "qc"); qc.append(el("div", "qn", "Q." + (i + 1)), el("h3", "", q.q)); body.append(qc);
-    q.ord.forEach((oi, pos) => { const b = optBtn(q.o[oi], pos); if (ans[i] === oi) { b.classList.add("sel"); b.lastChild.textContent = "✓"; } b.onclick = () => { ans[i] = oi; draw(); }; body.append(b); });
+    const done = ans[i] >= 0;
+    q.ord.forEach((oi, pos) => { const b = optBtn(q.o[oi], pos);
+      if (done) { b.disabled = true; if (oi === q.c) { b.classList.add("ok"); b.lastChild.textContent = "✓"; } else if (oi === ans[i]) { b.classList.add("bad"); b.lastChild.textContent = "✗"; } }
+      else b.onclick = () => { ans[i] = oi; draw(); };
+      body.append(b); });
+    if (done) { const fb = el("div", "exp " + (ans[i] === q.c ? "good" : "wrong")); fb.textContent = ans[i] === q.c ? "✅ ঠিক উত্তর!" : "❌ ভুল! ঠিক উত্তর: " + q.o[q.c]; body.append(fb); }
     const nv = el("div", "nvr"); const pv = el("button", "btn", "‹ Previous"); pv.type = "button"; pv.disabled = i === 0; pv.onclick = () => { i--; draw(); };
     const nx = el("button", "btn" + (i === n - 1 ? " gr" : ""), i === n - 1 ? "Submit ✔" : "Next ›"); nx.type = "button"; nx.onclick = () => { if (i === n - 1) { if (ans.includes(-1) && !confirm("কিছু প্রশ্নের উত্তর দেননি। তবুও জমা দেবেন?")) return; finish(); } else { i++; draw(); } };
     nv.append(pv, nx); body.append(nv);
@@ -593,7 +600,7 @@ function startTest(v, pool, n, mins) {
   async function finish() {
     if (finished) return; finished = true; if (QT) { clearInterval(QT); QT = null; }
     const right = Qs.reduce((s, q, k) => s + (ans[k] === q.c ? 1 : 0), 0), score = right * 10, pct = Math.round(right / n * 100);
-    logAttempt("test", "পূর্ণ পরীক্ষা", score, n * 10);
+    logAttempt("test", "পূর্ণ পরীক্ষা", score, n * 10, Qs.map((q, k) => ({ q: String(q.q).slice(0, 140), you: ans[k] >= 0 ? String(q.o[ans[k]]).slice(0, 80) : "", right: String(q.o[q.c]).slice(0, 80), ok: ans[k] === q.c })));
     if (score > ((me && me.bestTest) || 0)) { me.bestTest = score; try { await setDoc(doc(db, "users", user.uid), { bestTest: score }, { merge: true }); } catch (e) {} }
     syncScore(); showResult(Qs, ans, right, n, pct);
   }
@@ -615,9 +622,11 @@ function startTest(v, pool, n, mins) {
 async function dailyInto(box) {
   const d = today(); box.textContent = "";
   try {
-    const qs = await getDoc(doc(db, "questions", d));
-    if (!qs.exists()) { box.append(el("h3", "", "📅 আজকের প্রশ্ন"), el("p", "sub", "আজকের প্রশ্ন এখনো আসেনি। একটু পরে দেখুন।")); return; }
-    const Q = qs.data(), mine = await getDoc(doc(db, "answers", d + "_" + user.uid));
+    let Q = null; const qs = await getDoc(doc(db, "questions", d));
+    if (qs.exists() && !qs.data().bank) Q = qs.data();
+    else if (S.bank.length) { const dayNo = Math.floor(new Date(d + "T00:00:00").getTime() / 86400000); Q = S.bank[dayNo % S.bank.length]; }
+    if (!Q) { box.append(el("h3", "", "📅 আজকের প্রশ্ন"), el("p", "sub", "আজকের প্রশ্ন এখনো আসেনি। একটু পরে দেখুন।")); return; }
+    const mine = await getDoc(doc(db, "answers", d + "_" + user.uid));
     const hd = el("div", "qh"); hd.append(el("b", "", "📅 আজকের প্রশ্ন"), el("span", "gt", d));
     const ex = el("div", "exp"), ob = el("div"); ex.hidden = true; box.append(hd, el("h3", "", Q.q), ob, ex);
     function reveal(oi, already) {
@@ -627,7 +636,7 @@ async function dailyInto(box) {
     }
     shuffle([0, 1, 2, 3].filter(i => Q.o[i])).forEach((oi, pos) => {
       const b = optBtn(Q.o[oi], pos); b.dataset.i = oi;
-      b.onclick = () => { reveal(oi, false); setDoc(doc(db, "answers", d + "_" + user.uid), { uid: user.uid, date: d, choice: oi, name: me.name, email: me.email || "", at: serverTimestamp() }).catch(() => err("উত্তর জমা হয়নি। অ্যাপ বন্ধ করে আবার খুলুন।")); };
+      b.onclick = () => { reveal(oi, false); setDoc(doc(db, "answers", d + "_" + user.uid), { uid: user.uid, date: d, choice: oi, name: me.name, email: me.email || "", qtext: String(Q.q).slice(0, 200), choiceText: String(Q.o[oi]).slice(0, 100), right: oi === Q.c, at: serverTimestamp() }).catch(() => err("উত্তর জমা হয়নি। অ্যাপ বন্ধ করে আবার খুলুন।")); };
       ob.append(b);
     });
     if (mine.exists()) reveal(mine.data().choice, true);
@@ -775,6 +784,8 @@ function drawAdmin() {
     const d = el("div", "card"); d.append(el("h3", "", sel.name), el("p", "sub", "📱 +91 " + sel.phone + "   ✉️ " + sel.email), el("p", "sub", "Joined: " + (sel.joined ? new Date(sel.joined).toLocaleDateString("en-GB") : "—") + " · পাঠ শেষ: " + sel.done + " · ⭐ " + sel.points));
     const at = A.attempts.filter(a => a.uid === sel.uid).slice(0, 8);
     if (at.length) { const t = document.createElement("table"); th(t, ["কুইজ", "স্কোর", "কবে"]); at.forEach(a => { const r = t.insertRow(); cell(r, a.title); cell(r, a.score + "/" + a.total); cell(r, fmtMs(tms(a.at))); }); d.append(t); } else d.append(el("p", "sub", "এখনো কোনো কুইজ দেয়নি।"));
+    const lt = A.attempts.find(a => a.uid === sel.uid && a.type === "test" && a.detail);
+    if (lt) { d.append(el("h3", "", "🧾 শেষ পরীক্ষার উত্তর")); lt.detail.forEach(x => d.append(el("p", "sub", (x.ok ? "✅ " : "❌ ") + x.q + " → " + (x.you || "দেয়নি") + (x.ok ? "" : " (ঠিক: " + x.right + ")")))); }
     body.append(d);
   }
   const bar = el("div", "msgbar"), to = el("div", "to"); to.append(el("b", "", sel ? "To: " + sel.name + " (+91 " + sel.phone + ")" : "To: কাউকে বেছে নিন"), el("span", "", "WhatsApp"));
@@ -788,6 +799,12 @@ function drawAdmin() {
 }
 function manage(v) {
   const w = el("div"); w.innerHTML = `
+  <details open><summary>📚 প্রশ্ন ব্যাংক (শুধু প্রশ্ন + অপশন + সঠিক নম্বর দিন)</summary>
+    <p class="sub" style="margin-top:0">প্রতি লাইনে একটা প্রশ্ন। ছাত্ররা Quiz &amp; Test আর আজকের প্রশ্নে এগুলো নিজে থেকেই পাবে, উত্তর নিজে থেকেই মিলে যাবে।</p>
+    <div class="box"><textarea id="b_txt" rows="8" placeholder="প্রশ্ন | অপশন ১ | অপশন ২ | অপশন ৩ | অপশন ৪ | সঠিক নম্বর (১-৪)"></textarea></div>
+    <button class="btn" id="b_save" type="button">সব প্রশ্ন সেভ করুন</button><div class="res" id="b_msg" style="margin-top:8px"></div>
+    <h3 style="margin-top:14px" id="b_cnt"></h3><div id="b_list"></div>
+  </details>
   <details><summary>📢 Latest Notice (হোমে দেখাবে)</summary>
     <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="2"></textarea></div>
     <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
@@ -836,6 +853,15 @@ function manage(v) {
     const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.onclick = () => delLesson(l);
     row.append(mid, e, d); L.append(row);
   });
+  $("b_cnt").textContent = "ব্যাংকে মোট প্রশ্ন: " + S.bank.length;
+  S.bank.slice(-30).reverse().forEach(q => { const r = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", q.q), el("span", "", "✔ " + (q.o[q.c] || ""))); const d = el("button", "btn gray sm", "🗑"); d.type = "button"; d.setAttribute("aria-label", "মুছুন"); d.onclick = async () => { if (!confirm("এই প্রশ্ন মুছবেন?")) return; try { await deleteDoc(doc(db, "questions", q.id)); await loadAll(); drawAdmin(); } catch (e) { err("মোছা যায়নি।"); } }; r.append(mid, d); $("b_list").append(r); });
+  $("b_save").onclick = async () => {
+    const Q = parseQuiz($("b_txt").value); if (!Q.length) { $("b_msg").textContent = "কোনো সঠিক লাইন পাইনি। ফরম্যাট: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক নম্বর"; return; }
+    $("b_save").disabled = true; let n = 0;
+    try { const t = Date.now(); for (let i = 0; i < Q.length; i++) { await setDoc(doc(db, "questions", "bank_" + t + "_" + String(i).padStart(3, "0")), { bank: true, q: Q[i].q, o: Q[i].o, c: Q[i].c, e: "" }); n++; } $("b_msg").textContent = "✅ " + n + "টা প্রশ্ন সেভ হয়েছে।"; $("b_txt").value = ""; await loadAll(); drawAdmin(); }
+    catch (e) { $("b_msg").textContent = "সেভ হয়নি (" + n + "টা হয়েছে)। আপনি অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর Rules দেখুন।"; }
+    finally { $("b_save").disabled = false; }
+  };
   $("n_save").onclick = async () => { try { await setDoc(doc(db, "settings", "notice"), { text: $("n_txt").value.trim(), at: serverTimestamp() }); S.notice = $("n_txt").value.trim(); $("n_msg").textContent = "✅ নোটিশ সেভ হয়েছে।"; } catch (e) { $("n_msg").textContent = "সেভ হয়নি। Rules-এ settings যোগ করেছেন কিনা দেখুন।"; } };
   $("seed").onclick = async () => {
     try { for (let i = 0; i < SEED.length; i++) await setDoc(doc(db, "courses", "c" + String(i + 1).padStart(2, "0")), { order: i + 1, icon: SEED[i][0], title: SEED[i][1] }); $("seed_msg").textContent = "✅ ১২টা কোর্স তৈরি হয়েছে।"; await rAdmin(); }
@@ -849,9 +875,10 @@ function manage(v) {
   const Qm = {}; A.questions.forEach(d => Qm[d.id] = d.data());
   const d0 = today(), lead = {}, tt = $("t_today"); th(tt, ["নাম", "উত্তর", "ফল"]); let n = 0;
   A.answers.forEach(s => {
-    const a = s.data(), Q = Qm[a.date]; if (!Q) return;
-    const right = a.choice === Q.c, Lr = lead[a.uid] || (lead[a.uid] = { name: a.name, ok: 0, n: 0 }); Lr.n++; if (right) Lr.ok++;
-    if (a.date === d0) { n++; const r = tt.insertRow(); cell(r, a.name); cell(r, Q.o[a.choice] || "-"); cell(r, right ? "✅" : "❌"); }
+    const a = s.data(), Q = Qm[a.date] && !Qm[a.date].bank ? Qm[a.date] : null; let right, said;
+    if (Q) { right = a.choice === Q.c; said = Q.o[a.choice] || "-"; } else if (a.qtext !== undefined) { right = !!a.right; said = a.choiceText || "-"; } else return;
+    const Lr = lead[a.uid] || (lead[a.uid] = { name: a.name, ok: 0, n: 0 }); Lr.n++; if (right) Lr.ok++;
+    if (a.date === d0) { n++; const r = tt.insertRow(); cell(r, a.name); cell(r, said); cell(r, right ? "✅" : "❌"); }
   });
   $("a_today").textContent = "আজ " + n + " জন উত্তর দিয়েছে";
   const lt = $("t_lead"); th(lt, ["নাম", "ঠিক", "মোট"]);
