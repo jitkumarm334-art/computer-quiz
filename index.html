@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jit Learning Live</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#6c5ce7">
+<meta name="theme-color" content="#070a2b">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -341,128 +341,45 @@ body.green .exp.good{background:rgba(34,197,94,.18)}
 .pod.p1 .pa{width:90px;height:90px;font-size:32px;border-color:#d6ff3d}
 .pa em{position:absolute;top:-12px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
 
-/* ===== theme v3: light lavender (exam-prep) + blue wave hub ===== */
-:root,body.green{--bl:#6c5ce7;--bd:#6c5ce7;--tx:#1f1b3a;--mut:#7d7aa8;--line:rgba(108,92,231,.18);--card:#fff;--y:#6c5ce7;--bad:#e11d48;--badl:#ffe4e9;--gl:#dcfce7}
-body,body.green{background:#e6e3ff;color:var(--tx)}
-main,body.green main{background:radial-gradient(circle at 108% 6%,rgba(108,92,231,.12) 0 150px,transparent 151px),radial-gradient(circle at -12% 62%,rgba(108,92,231,.09) 0 180px,transparent 181px),#f1efff}
-#splash{background:radial-gradient(circle at 50% 36%,#8a7bff 0%,#5b4bd5 55%,#3b2ea8 100%)}
-.sp-in h1 span{color:#ffd84d}.sp-bar i{background:linear-gradient(90deg,#ff8a3d,#ffd84d)}#retry{background:#ff8a3d}
-.hd,body.green .hd{background:rgba(241,239,255,.94);color:var(--tx);border-bottom:0;box-shadow:0 6px 18px rgba(108,92,231,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.hd img{box-shadow:none;border:1px solid var(--line)}
-.hd .tt b span{color:#6c5ce7}.hd .tt small{color:var(--mut)}.hd .tt small::before,.hd .tt small::after{background:#ff8a3d}
-.bk{background:#fff;border:1px solid var(--line);color:#6c5ce7}
-.pt,body.green .pt{background:none;color:var(--tx);-webkit-text-fill-color:var(--tx);font-size:24px}
-.card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 22px rgba(108,92,231,.12)}
-.btn,body.green .btn{background:#6c5ce7;color:#fff;box-shadow:0 8px 18px rgba(108,92,231,.3)}
-.btn.gr{background:linear-gradient(180deg,#34d399,#16a34a);box-shadow:0 8px 18px rgba(22,163,74,.3)}
-.btn.pu{background:#5b4bd5}.btn.yl{background:#ff8a3d;color:#fff;box-shadow:0 8px 18px rgba(255,138,61,.35)}
-.btn.line{background:#fff;border:1.5px solid var(--line);color:#5b50c9;box-shadow:none}
-.btn.gray,body.green .btn.gray{background:#ece9ff;color:#4b3fc4;border:0;box-shadow:none}
-.btn.out2,.btn.out{background:transparent;border:1.5px solid #6c5ce7;color:#6c5ce7;box-shadow:none}
-.lnk{color:#6c5ce7}
-label{color:#4b4680}
-.field{background:#fff;border:1.5px solid rgba(108,92,231,.22)}.field svg{stroke:#6c5ce7}
-input::placeholder,textarea::placeholder{color:#a9a6cc}
-select,.box{background:#fff;border:1.5px solid rgba(108,92,231,.22);color:var(--tx)}select option{background:#fff;color:var(--tx)}
-.info{background:#ece9ff}.secure{background:#e8f8ee;border-color:#bbe5c8;color:#166534}
-.or{color:var(--mut)}
-.lhero{background:linear-gradient(160deg,#7d6df2,#5b4bd5)}.orb{border-color:rgba(255,255,255,.25)}
-.sheet{background:#fff;border:0;box-shadow:0 -8px 24px rgba(60,40,160,.18)}.sheet .btn.line{background:#fff}
-.nmcard{background:#fff;border-top-color:#6c5ce7}.nmcard h2{color:#6c5ce7}.nmcard p{color:var(--tx)}
-.pbar{background:#e3e0fb}.pbar i{background:#6c5ce7;color:#fff}
-.nav{background:#fff;border-top:0;box-shadow:0 -6px 20px rgba(108,92,231,.15);border-radius:22px 22px 0 0}
-.nav button{color:#a6a3cf}.nav button.on{color:#6c5ce7}.nav button.on::after{background:#6c5ce7}
-.chip{background:#fff;border-color:var(--line);color:#5b50c9}.chip.on{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
-.row{background:#fff;border:0;box-shadow:0 4px 14px rgba(108,92,231,.1)}.dt .row{border:1px solid var(--line)}
-.th{background:linear-gradient(135deg,#ddd6ff,#ffd9bf)}
-.bdg{background:#ece9ff;color:#5b50c9}.bdg.hi{background:#22c55e;color:#04210f}.bdg.mid2{background:#fde68a;color:#78350f}.bdg.lo{background:#fecdd3;color:#9f1239}
-.pb{background:#e3e0fb}.pb i{background:#6c5ce7}
-.vid{background:#ddd8ff}.vid .nov{color:#5b50c9}
-.tabs button{background:#fff;color:#5b50c9;border-color:var(--line)}.tabs button.on{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
-.stat{background:#fff;box-shadow:0 6px 16px rgba(108,92,231,.1)}.stat b{color:var(--tx)}
-.qc{background:#fff;border:1.5px solid var(--line);box-shadow:0 6px 16px rgba(108,92,231,.08)}.qn{background:#6c5ce7}
-.opt{background:#fff;border:1.5px solid #e1ddfa;color:var(--tx)}.opt .ic{border-color:#cfc9f5}
-.opt.sel,.opt.ok{background:#e8f8ee;border-color:#22c55e}.opt.bad{background:var(--badl);border-color:var(--bad)}
-.exp{background:#fff;border:1px solid var(--line)}.exp.good{background:#e8f8ee;color:#166534}.exp.wrong{background:#ffe4e9;color:#9f1239}
-.rbg,body.green .rbg{stroke:#e3e0fb}.rfg,body.green .rfg{stroke:#6c5ce7}
-.dashes i{background:#ddd9fb}.dashes i.on,body.green .dashes i.on{background:#6c5ce7}
-.qlab b,body.green .qlab b{color:var(--tx)}
-.rankbar,body.green .rankbar{background:#fff;border:1.5px solid #6c5ce7}.rankbar b{color:#6c5ce7}
-body.green .rankbar span{color:#6c5ce7}body.green .rankbar b{background:#ece9ff;color:#5b50c9}
-body.green .opt{background:#fff;border:1.5px solid #e1ddfa;color:var(--tx)}
-body.green .opt.sel{background:#ece9ff;border-color:#6c5ce7}
-body.green .opt.sel .ic{background:#6c5ce7;border-color:#6c5ce7;color:#fff}
-body.green .exp.good{background:#e8f8ee}
-.pod{background:none}.pod.p1 .pa{border-color:#ff8a3d}.pa{border-color:#6c5ce7}
-.trophy{background:#fff7e6;border:1px solid #fbbf24}.trophy h3{color:#b45309}
-.cg{color:#6c5ce7}.prz{background:linear-gradient(180deg,#8a7bff,#5b4bd5);color:#fff}
-.exc{background:#ece9ff;border-color:rgba(108,92,231,.3)}.exc b{color:#6c5ce7}
-.rc{background:#fff}.rg::after{background:#fff}.rn .o{background:#ece9ff}.rn .c b{color:#16a34a}
-details,.msgbar{background:#fff}.rk.me{background:#ece9ff}
-.notice{background:#fff3e6;border-color:#ffc58f}.notice b{color:#c2410c}
-.av{border:3px solid #fff;box-shadow:0 0 0 2px rgba(108,92,231,.45)}
-/* top bar + home */
-.tb3{display:flex;align-items:center;gap:10px;padding:16px 16px 0}
-.mn{width:40px;height:40px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(108,92,231,.15);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 11px}
-.mn i{display:block;height:2.5px;border-radius:2px;background:#6c5ce7}.mn i:nth-child(1),.mn i:nth-child(3){width:16px}.mn i:nth-child(2){width:11px}
-.sr{width:40px;height:40px;border:0;background:transparent;font-size:20px;padding:0}
-.tav{width:40px;height:40px;font-size:17px;border-width:2px;box-shadow:none;cursor:pointer}
-.hi3{padding:14px 18px 0}.hi3 h2{font-size:22px;font-weight:800}.hi3 p{color:var(--mut);font-size:13px;margin-top:2px}
-.hero2{display:flex;align-items:center;gap:6px;margin:14px 16px 0;background:#6c5ce7;color:#fff;border-radius:20px;padding:18px 8px 0 18px;min-height:150px;overflow:hidden;box-shadow:0 12px 26px rgba(108,92,231,.35)}
-.hero2 .hl{flex:1;padding-bottom:16px}.hero2 h3{font-size:20px;line-height:1.3;font-weight:800}
-.hp{display:flex;align-items:center;gap:8px;margin-top:14px;border:0;background:none;color:#fff;padding:0;font-size:12px;font-weight:700}.hp u{text-underline-offset:3px}
-.pl{width:34px;height:34px;border-radius:50%;background:#ff8a3d;display:grid;place-items:center;font-size:14px;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.hero2 .hr{flex:none;width:130px;height:130px;align-self:flex-end;border-radius:65px 65px 0 0;background:#ff9f55;display:grid;place-items:end center;font-size:84px;line-height:1}
-.tl3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 16px 0}
-.tl3 button{background:#fff;border:0;border-radius:16px;padding:14px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(108,92,231,.12);font-size:12px;font-weight:800;color:#5b50c9}
-.tl3 .ti{font-size:34px;line-height:1}
-.mini{display:flex;margin:14px 16px 0;background:#fff;border-radius:16px;padding:10px 4px;box-shadow:0 6px 16px rgba(108,92,231,.1)}
-.mini div{flex:1;text-align:center;border-right:1px solid var(--line)}.mini div:last-child{border:0}.mini b{display:block;font-size:20px;color:#5b50c9}.mini small{font-size:11px;color:var(--mut);font-weight:700}
-.sh h3{font-size:17px;font-weight:800}.sh button,.sh.y button{color:#6c5ce7;text-decoration:none;font-weight:700;font-size:13px}
-.hs{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
-.lc3{flex:none;width:200px;min-height:112px;border:0;border-radius:16px;padding:12px;text-align:left;position:relative;overflow:hidden;color:#fff;background:#6c5ce7;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 18px rgba(108,92,231,.25)}
-.lc3.c1{background:#ffd9bf;color:#2c2160}
-.lc3 b{font-size:15px;line-height:1.3;max-width:62%;display:block}
-.lc3 .pill{align-self:flex-start;background:rgba(255,255,255,.22);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;margin-top:10px}.lc3.c1 .pill{background:rgba(108,92,231,.14)}
-.lc3 .em{position:absolute;right:8px;top:6px;font-size:52px;line-height:1}
-.lc3 .pp{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:#ff8a3d;color:#fff;display:grid;place-items:center;font-size:12px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px}
-.g3 button{aspect-ratio:1/1;background:#fff;border:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;box-shadow:0 6px 16px rgba(108,92,231,.12);font-size:11.5px;font-weight:700;color:#3b3570;line-height:1.2;text-align:center}
-.g3 .gi{font-size:32px;line-height:1}
-/* hub (blue wave) */
-.wv{position:relative;background:linear-gradient(135deg,#4f8cf7,#6c5ce7);color:#fff;padding:16px 12px 44px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.wv b{font-size:15px;letter-spacing:.8px}.wv button{border:0;background:transparent;color:#fff;font-size:22px;width:38px;height:38px}
-.wv svg{position:absolute;left:0;bottom:-1px;width:100%;height:24px}
-.lr{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 10px;background:#fff;border:0;border-radius:14px;padding:12px 14px;box-shadow:0 5px 14px rgba(108,92,231,.1);text-align:left;font-weight:700;font-size:15px;color:#2b2552}
-.lr .li{font-size:24px}.lr .mid{flex:1;min-width:0}.lr .ch{color:#3b82f6;font-weight:800;font-size:22px}
-/* courses */
-.chd{display:flex;justify-content:space-between;padding:16px 16px 0}
-.cx{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#6c5ce7;font-size:16px;font-weight:800;box-shadow:0 4px 10px rgba(108,92,231,.15)}
-.ct{font-size:24px;font-weight:800;padding:14px 18px 4px}.cs{font-size:15px;font-weight:800;padding:14px 18px 8px}
-.pc{flex:none;width:230px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(108,92,231,.14)}
-.pct{height:96px;background:#ddd6ff;display:grid;place-items:center;font-size:52px}.pc.b .pct{background:#ffd9bf}
-.pcb{padding:10px 12px 12px}.pcb b{display:block;font-size:13px;line-height:1.3}.pcb span{font-size:11px;color:var(--mut)}
-.pcb .btn.pcbtn{display:flex;width:100%;margin:10px 0 0;min-height:34px;font-size:12px;border-radius:8px;padding:0}
-/* drawer */
-#drawer{position:fixed;inset:0;z-index:70;display:flex}
-.dw-bg{position:absolute;inset:0;background:rgba(20,15,60,.45)}
-.dw{position:relative;width:78%;max-width:340px;height:100%;background:#6c5ce7;color:#fff;padding:22px 20px;overflow:auto;border-radius:0 28px 28px 0;animation:dwin .25s ease}
-@keyframes dwin{from{transform:translateX(-100%)}to{transform:none}}
-.dw-x{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#6c5ce7;font-size:18px;font-weight:800}
-.dw-pr{display:flex;align-items:center;gap:12px;margin:18px 0 20px}.dw-pr b{font-size:20px;display:block}.dw-pr small{opacity:.8;font-size:12px;display:block;word-break:break-all}
-.dwav{width:54px;height:54px;border:3px solid #fff;box-shadow:none}
-.dw-it{display:flex;align-items:center;gap:14px;width:100%;padding:13px 4px;background:transparent;border:0;color:#fff;font-size:16px;text-align:left}.dw-it span:first-child{font-size:20px;width:28px;text-align:center}
-.dw-lo{margin-top:22px;border-top:1px solid rgba(255,255,255,.28);padding-top:18px}
-/* Ask AI chat */
-.botrow{background:#fff;border:1px solid var(--line)}.bot{background:linear-gradient(135deg,#8a7bff,#5b4bd5);box-shadow:0 0 14px rgba(108,92,231,.4)}
-.aino{font-size:12px;color:var(--mut);background:#ece9ff;border-radius:12px;padding:8px 12px}
+/* ===== theme v4: Skillora dark neon (Quiz Competition app) ===== */
+body.green{--bl:#7c5cff;--card:rgba(22,28,92,.7);--line:rgba(120,135,255,.22);--mut:#9ba6e0}
+body.green{background:#060824}
+body.green main{background:radial-gradient(110% 46% at 25% -4%,rgba(124,58,237,.6),transparent 62%),radial-gradient(90% 40% at 105% 18%,rgba(37,99,235,.38),transparent 65%),linear-gradient(180deg,#0b0f3f,#070a2b 50%,#050720)}
+body.green .btn{background:linear-gradient(90deg,#8b3dff,#5b4bf0);box-shadow:0 8px 22px rgba(124,92,255,.45)}
+body.green .btn.gray{background:rgba(255,255,255,.1)}
+body.green .hd{background:rgba(7,10,43,.85)}
+body.green .dashes i.on{background:#a78bfa}
+body.green .rankbar{border-color:#a78bfa;background:rgba(40,30,120,.9)}body.green .rankbar span{color:#c4b5fd}
+.btn{background:linear-gradient(90deg,#8b3dff,#5b4bf0);box-shadow:0 8px 22px rgba(124,92,255,.45)}
+.card{border:1px solid rgba(124,92,255,.4);box-shadow:0 0 18px rgba(124,92,255,.16),0 10px 30px rgba(0,0,0,.35)}
+.nav button.on{color:#a78bfa}.nav button.on::after{background:#a78bfa}
+.hello{display:flex;align-items:center;gap:12px;padding:16px 16px 4px}
+.hello .tav{width:52px;height:52px;font-size:20px;cursor:pointer;box-shadow:0 0 0 2px #7c5cff,0 0 14px rgba(124,92,255,.7)}
+.hello .hi{flex:1;min-width:0}.hello .hi b{font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hello .hi small{color:var(--mut);font-size:13px}
+.gcb{position:relative;margin:14px 14px 0;border-radius:20px;padding:16px;background:linear-gradient(120deg,#4c1d95,#9333ea 55%,#c026d3);box-shadow:0 0 24px rgba(168,85,247,.5);overflow:hidden;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.25)}
+.gcb .tx{flex:1;min-width:0}.gcb .tr{font-size:78px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.gcb h3{font-size:22px;line-height:1.2;color:#ffd54a}.gcb p{font-size:14px;margin:4px 0 10px}
+.gcb .jn{border:0;border-radius:20px;background:linear-gradient(180deg,#ffd54a,#f59e0b);color:#2a1a00;font-weight:800;padding:9px 24px;font-size:15px}
+.tl4{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 0}
+.tl4 button{border:1.5px solid rgba(124,92,255,.55);border-radius:18px;background:linear-gradient(160deg,rgba(44,36,140,.85),rgba(18,20,80,.92));min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;color:#fff;box-shadow:0 0 16px rgba(124,92,255,.25);text-align:center;line-height:1.2}
+.tl4 .ti{font-size:50px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.prog{margin:12px 14px 0;border-radius:16px;padding:14px;background:rgba(20,26,100,.7);border:1px solid var(--line)}
+.prog .ph{display:flex;justify-content:space-between;align-items:center}.prog b{font-size:15px}.prog .pv{color:#4ade80;font-weight:800;font-size:22px;display:block}
+.prog .vw{border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font-weight:700;padding:8px 18px}
+.prog .pbb{height:10px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:8px}.prog .pbb i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:10px}
+.vrow .th{width:112px;height:70px;border-radius:12px}.vth{position:relative;flex:none}
+.vth .po{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-size:12px}
+.pstat{display:flex;gap:10px;margin:6px 0 12px}.pstat div{flex:1;text-align:center;border:1px solid rgba(124,92,255,.5);border-radius:14px;padding:10px 4px;background:rgba(20,26,100,.7);font-size:12px;color:var(--mut);font-weight:700}
+.pstat b{display:block;font-size:22px;color:#fff;margin-top:2px}.pstat div:last-child b{color:#ffd54a}
+.aino{font-size:12px;color:var(--mut);background:rgba(124,92,255,.14);border-radius:12px;padding:8px 12px}
 .bub{scroll-margin-bottom:170px;white-space:pre-wrap}
-.bub.u{align-self:flex-end;background:#6c5ce7;color:#fff;border-radius:18px 18px 4px 18px}
-.bub.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px}
-.abtn{display:inline-block;margin:8px 8px 0 0;border:0;border-radius:18px;padding:8px 14px;background:#6c5ce7;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
-.chatin .ib2{background:#fff;border-color:#cfc9fb;box-shadow:0 6px 18px rgba(108,92,231,.15)}.chatin input{color:var(--tx)}.chatin .sd{background:#6c5ce7}
-.chatin .qa{padding-bottom:2px;scrollbar-width:none}.qb{flex:none;border:1.5px solid var(--line);background:#fff;color:#5b50c9;font-weight:700;font-size:13px;border-radius:18px;padding:9px 14px}
+.bub.u{align-self:flex-end;background:linear-gradient(90deg,#8b3dff,#5b4bf0);color:#fff;border-radius:18px 18px 4px 18px}
+.bub.a{align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.abtn{display:inline-block;margin:8px 8px 0 0;border:0;border-radius:18px;padding:8px 14px;background:#4753e8;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.chatin .qa{padding-bottom:2px;scrollbar-width:none}.qb{flex:none;border:1.5px solid var(--line);background:rgba(20,26,100,.9);color:#dbe0ff;font-weight:700;font-size:13px;border-radius:18px;padding:9px 14px}
 .chat{padding-bottom:190px}
+.wv{position:relative;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 12px 44px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wv b{font-size:15px;letter-spacing:.8px}.wv button{border:0;background:transparent;color:#fff;font-size:22px;width:38px;height:38px}.wv svg{position:absolute;left:0;bottom:-1px;width:100%;height:24px}
 </style>
 </head>
 <body>
@@ -526,6 +443,7 @@ details,.msgbar{background:#fff}.rk.me{background:#ece9ff}
     <section id="v_help" class="view" hidden></section>
     <section id="v_exam" class="view" hidden></section>
     <section id="v_hub" class="view" hidden></section>
+    <section id="v_board" class="view" hidden></section>
     <section id="v_settings" class="view" hidden></section>
     <section id="v_admin" class="view" hidden></section>
   </div>
@@ -535,15 +453,14 @@ details,.msgbar{background:#fff}.rk.me{background:#ece9ff}
   <div class="foot">Jit Learning Live · Jit Computer Academy</div>
 </main>
 
-<div id="nmodal" class="nmodal" hidden role="dialog" aria-modal="true" aria-labelledby="nm_h"><div class="nmcard"><div class="nmic">📢</div><h2 id="nm_h">নতুন নোটিশ</h2><p id="nm_txt"></p><button id="nm_ok" type="button" class="btn">ঠিক আছে ✔</button></div></div>
+<div id="nmodal" class="nmodal" hidden role="dialog" aria-modal="true" aria-labelledby="nm_h"><div class="nmcard"><div class="nmic">📢</div><h2 id="nm_h">নতুন নোটিশ</h2><img id="nm_img" alt="নোটিশের ছবি" hidden style="width:100%;border-radius:14px;margin:0 0 12px;max-height:50vh;object-fit:contain"><p id="nm_txt"></p><button id="nm_ok" type="button" class="btn">ঠিক আছে ✔</button></div></div>
 <div id="updbar" class="updbar" hidden><span>🔄 নতুন আপডেট এসেছে!</span><button id="upd_btn" type="button">Update করুন</button></div>
 <div id="drawer" hidden></div>
 <nav class="nav" id="nav" hidden>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-  <button type="button" data-go="courses"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg>Courses</button>
-  <button type="button" data-go="exam"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Live</button>
-  <button type="button" data-go="result"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Scorecard</button>
-  <button type="button" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button>
+  <button type="button" data-go="result"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Results</button>
+  <button type="button" data-go="board"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Leaderboard</button>
+  <button type="button" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/></svg>Profile</button>
   <button type="button" data-go="admin" id="nav_admin" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</button>
 </nav>
 
@@ -695,13 +612,14 @@ async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
 
 /* ---- data ---- */
 async function loadAll() {
-  const [c, l, p, a, n, bk, ex] = await Promise.all([
+  const [c, l, p, a, n, bk, ex, ai] = await Promise.all([
     getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
     getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
     getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
     getDoc(doc(db, "settings", "notice")).catch(() => null),
     getDocs(collection(db, "questions")).catch(() => ({ docs: [] })),
-    getDocs(collection(db, "exams")).catch(() => ({ docs: [] }))
+    getDocs(collection(db, "exams")).catch(() => ({ docs: [] })),
+    getDoc(doc(db, "settings", "ai")).catch(() => null)
   ]);
   S.exams = ex.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt));
   S.bank = bk.docs.filter(d => d.data().bank).map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.id < y.id ? -1 : 1));
@@ -710,6 +628,8 @@ async function loadAll() {
   S.prog = {}; p.docs.forEach(d => { const x = d.data(); S.prog[x.lessonId] = x; });
   S.attempts = a.docs.map(d => d.data()).sort((x, y) => (tms(y.at) || y._l || 0) - (tms(x.at) || x._l || 0));
   S.notice = n && n.exists && n.exists() ? (n.data().text || "") : "";
+  S.noticeImg = n && n.exists && n.exists() ? (n.data().img || "") : "";
+  S.aiKey = ai && ai.exists && ai.exists() ? (ai.data().key || "") : "";
 }
 const courseOf = l => S.courses.find(c => c.id === l.courseId);
 const courseLessons = cid => S.lessons.filter(l => l.courseId === cid).sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -733,15 +653,15 @@ async function logAttempt(type, title, score, total, detail) {
 }
 
 /* ---- navigation ---- */
-const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "exam", "settings", "admin", "hub"];
-const NAVMAP = { lesson: "courses", quiz: "home", certs: "result", rewards: "home", help: "home", hub: "home" };
+const VIEWS = ["home", "courses", "lesson", "quiz", "result", "certs", "rewards", "help", "exam", "settings", "admin", "hub", "board"];
+const NAVMAP = { courses: "home", lesson: "home", quiz: "home", exam: "home", certs: "result", rewards: "home", help: "home", hub: "home" };
 function go(v, arg) {
   closeDrawer(); err(""); ok(""); if (QT) { clearInterval(QT); QT = null; } if (EXC) { EXC(); EXC = null; }
   VIEWS.forEach(x => $("v_" + x).hidden = x !== v); document.body.classList.toggle("green", v === "exam");
   const on = NAVMAP[v] || v;
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === on));
   window.scrollTo(0, 0);
-  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, exam: rExam, settings: rSettings, admin: rAdmin, hub: rHub })[v](arg);
+  ({ home: rHome, courses: rCourses, lesson: rLesson, quiz: rQuiz, result: rResult, certs: rCerts, rewards: rRewards, help: rHelp, exam: rExam, settings: rSettings, admin: rAdmin, hub: rHub, board: rBoard })[v](arg);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 function header(v, back) {
@@ -757,9 +677,10 @@ const avatar = (cls) => { const a = el("div", cls || "av"); a.style.background =
 
 /* ---- Notice popup ---- */
 let noticeShown = false; const NKEY = "jl_seen_notice";
-function showNotice() { if (!S.notice) { ok("এখন কোনো নতুন নোটিশ নেই।"); return; } $("nm_txt").textContent = S.notice; $("nmodal").hidden = false; }
-function maybeNotice() { if (!S.notice) return; let seen = ""; try { seen = localStorage.getItem(NKEY) || ""; } catch (e) {} if (seen !== S.notice) showNotice(); }
-$("nm_ok").onclick = () => { try { localStorage.setItem(NKEY, S.notice); } catch (e) {} $("nmodal").hidden = true; };
+const nkey = () => (S.notice || "") + "|" + (S.noticeImg || "").length;
+function showNotice() { if (!S.notice && !S.noticeImg) { ok("এখন কোনো নতুন নোটিশ নেই।"); return; } $("nm_txt").textContent = S.notice || ""; $("nm_txt").hidden = !S.notice; const im = $("nm_img"); if (S.noticeImg) { im.src = S.noticeImg; im.hidden = false; } else { im.hidden = true; im.removeAttribute("src"); } $("nmodal").hidden = false; }
+function maybeNotice() { if (!S.notice && !S.noticeImg) return; let seen = ""; try { seen = localStorage.getItem(NKEY) || ""; } catch (e) {} if (seen !== nkey()) showNotice(); }
+$("nm_ok").onclick = () => { try { localStorage.setItem(NKEY, nkey()); } catch (e) {} $("nmodal").hidden = true; };
 $("nmodal").addEventListener("click", e => { if (e.target.id === "nmodal") $("nm_ok").click(); });
 /* ---- Home ---- */
 function streakDays() {
@@ -783,42 +704,39 @@ function openDrawer() {
 function closeDrawer() { $("drawer").hidden = true; }
 function rHome() {
   const v = $("v_home"); v.textContent = "";
-  const tb = el("div", "tb3"), mn = el("button", "mn"), sp = el("div"), sr = el("button", "sr", "🔍"), pa = avatar("av tav");
-  mn.type = "button"; mn.setAttribute("aria-label", "মেনু"); mn.append(el("i"), el("i"), el("i")); mn.onclick = openDrawer;
-  sp.style.flex = "1"; sr.type = "button"; sr.setAttribute("aria-label", "Ask AI"); sr.onclick = () => go("help"); pa.onclick = () => go("settings");
-  tb.append(mn, sp, sr, pa); v.append(tb);
-  const hi = el("div", "hi3"); hi.append(el("h2", "", "Hi " + (me.name || "").split(" ")[0] + "!"), el("p", "", "Start your computer learning")); v.append(hi);
-  const h = el("div", "hero2"), hl = el("div", "hl"), hp = el("button", "hp");
-  hp.type = "button"; hp.append(el("span", "pl", "▶"), el("u", "", "Start Learning Now")); hp.onclick = () => { F.courses = "all"; go("courses"); };
-  hl.append(el("h3", "", "Get Selection in Computer Course"), hp); h.append(hl, el("div", "hr", "👩‍💻")); v.append(h);
-  const t3 = el("div", "tl3");
-  [["💬", "Quiz", "quiz"], ["🏆", "Toppers", "result"], ["🤖", "Ask AI", "help"]].forEach(([ic, t, to]) => { const b = el("button"); b.type = "button"; b.append(el("span", "ti", ic), el("span", "", t)); b.onclick = () => go(to); t3.append(b); });
-  v.append(t3);
-  const mini = el("div", "mini"), rk = el("b", "", "—"), m1 = el("div"), m2 = el("div"), m3 = el("div");
-  m1.append(el("b", "", String(points())), el("small", "", "Score")); m2.append(rk, el("small", "", "Rank")); m3.append(el("b", "", "🔥 " + streakDays()), el("small", "", "Streak"));
-  mini.append(m1, m2, m3); v.append(mini);
-  getDocs(collection(db, "scores")).then(r => { const arr = r.docs.map(d => d.data()).sort((x, y) => (y.points || 0) - (x.points || 0)), k = arr.findIndex(x => x.uid === user.uid); if (k >= 0) rk.textContent = String(k + 1); }).catch(() => {});
-  const ue = S.exams.find(e => exSt(e) !== "over"), cards = [];
-  if (ue) cards.push({ t: "Live Exam · " + feeTxt(ue), s: exSt(ue) === "live" ? "🔴 এখন চলছে" : "শুরু " + fmtDT(tms(ue.startsAt)), ic: "🏆", fn: () => go("exam") });
-  sortedLessons().slice(0, 6).forEach(l => { const c = courseOf(l); cards.push({ t: l.title, s: "⏱ " + Math.max(1, (l.quiz || []).length) + " quiz", ic: (c && c.icon) || "🎬", fn: () => go("lesson", l.id) }); });
-  if (!cards.length) cards.push({ t: "Daily Computer Quiz", s: "⏱ 10 questions", ic: "📝", fn: () => go("quiz") });
-  const h1 = el("div", "sh"); h1.append(el("h3", "", "Popular Lessons")); v.append(h1);
-  const hs = el("div", "hs");
-  cards.forEach((c, i) => { const b = el("button", "lc3" + (i % 2 ? " c1" : "")); b.type = "button"; b.append(el("b", "", c.t), el("span", "pill", c.s), el("span", "em", c.ic), el("span", "pp", "▶")); b.onclick = c.fn; hs.append(b); });
-  v.append(hs);
-  const cl = S.courses.filter(c => courseLessons(c.id).length);
-  const gi = cl.length ? cl.map(c => ({ ic: c.icon || "📘", t: c.title, fn: () => { F.courses = c.id; go("courses"); } })) : [["💻", "Computer Fundamentals"], ["🖥️", "Operating System"], ["🌐", "Networking"], ["📄", "MS Word"], ["📊", "MS Excel"], ["📽️", "PowerPoint"]].map(([ic, t]) => ({ ic, t, fn: () => go("hub") }));
-  const h2 = el("div", "sh"), va = el("button", "", "View All"); va.type = "button"; va.onclick = () => go("hub"); h2.append(el("h3", "", "Computer Class"), va); v.append(h2);
-  const g3 = el("div", "g3");
-  gi.slice(0, 6).forEach(c => { const b = el("button"); b.type = "button"; b.append(el("span", "gi", c.ic), el("span", "", c.t)); b.onclick = c.fn; g3.append(b); });
-  v.append(g3);
+  const hl = el("div", "hello"), pa = avatar("av tav"), hi = el("div", "hi"), bell = el("button", "bell" + (S.notice || S.noticeImg ? " dot" : ""), "🔔");
+  pa.onclick = () => go("settings"); hi.append(el("b", "", "Hello, " + (me.name || "").split(" ")[0] + " 👋"), el("small", "", "Welcome Back!"));
+  bell.type = "button"; bell.setAttribute("aria-label", "নোটিশ"); bell.onclick = () => showNotice(); hl.append(pa, hi, bell); v.append(hl);
+  const ue = S.exams.find(e => exSt(e) !== "over"), gc = el("div", "gcb"), tx = el("div", "tx"), jn = el("button", "jn", "Join Now");
+  jn.type = "button"; jn.onclick = () => go("exam");
+  tx.append(el("h3", "", "Grand Competition"), el("p", "", ue ? (exSt(ue) === "live" ? "🔴 এখন লাইভ: " : "⏰ আসছে: ") + ue.title + (ue.prize ? " · 🎁 " + ue.prize : "") : "Learn • Play • Win"), jn);
+  gc.append(tx, el("div", "tr", "🏆")); v.append(gc);
+  const dots = el("div", "dots"); dots.append(el("i", "on"), el("i"), el("i"), el("i")); v.append(dots);
+  const t4 = el("div", "tl4");
+  [["🏆", "Quiz Competition", "exam"], ["▶️", "Video Learning", "courses"], ["💻", "Computer Quiz", "quiz"], ["🤖", "AI Assistant", "help"]].forEach(([ic, t, to]) => { const b = el("button"); b.type = "button"; b.append(el("span", "ti", ic), el("span", "", t)); b.onclick = () => go(to); t4.append(b); });
+  v.append(t4);
+  const pc = S.lessons.length ? Math.round(doneCount() / S.lessons.length * 100) : 0, pr = el("div", "prog"), ph = el("div", "ph"), pl = el("div"), vw = el("button", "vw", "View →");
+  vw.type = "button"; vw.onclick = () => go("result"); pl.append(el("b", "", "Your Progress"), el("span", "pv", pc + "%")); ph.append(pl, vw);
+  const pb = el("div", "pbb"), pf = el("i"); pf.style.width = Math.max(pc, 3) + "%"; pb.append(pf); pr.append(ph, pb); v.append(pr);
   const n = el("div", "notice"), nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); n.style.cursor = "pointer"; n.onclick = () => showNotice(); v.append(n);
   if (!noticeShown) { noticeShown = true; maybeNotice(); }
+}
+async function rBoard() {
+  const v = $("v_board"); header(v, true); pageTitle(v, "Leaderboard");
+  const pg = el("div", "pg"); v.append(pg); pg.append(el("p", "sub", "লোড হচ্ছে…"));
+  let arr = []; try { const r = await getDocs(collection(db, "scores")); arr = r.docs.map(d => d.data()).sort((a, b) => (b.points || 0) - (a.points || 0)); } catch (e) {}
+  if ($("v_board").hidden) return; pg.textContent = "";
+  if (!arr.length) { pg.append(el("p", "sub", "এখনো কেউ র‍্যাঙ্কে নেই। কুইজ দিন, প্রথম হোন!")); return; }
+  const pod = el("div", "podium");
+  [1, 0, 2].forEach(k => { const r = arr[k]; if (!r) return; const p = el("div", "pod p" + (k + 1)), pa = el("div", "pa", (r.name || "?").charAt(0).toUpperCase()); pa.style.background = COLORS[(r.name || "").length % COLORS.length]; pa.append(el("em", "", String(k + 1))); p.append(pa, el("b", "", r.name || "—"), el("span", "", (r.points || 0) + " Pts")); pod.append(p); });
+  pg.append(pod);
+  arr.slice(3, 30).forEach((r, k) => { const row = el("div", "rk" + (r.uid === user.uid ? " me" : "")); row.append(el("div", "n", String(k + 4)), el("div", "nm", r.name || "—"), el("b", "", (r.points || 0) + " Pts")); pg.append(row); });
+  const my = arr.findIndex(r => r.uid === user.uid); if (my >= 30) pg.append(el("p", "sub", "আপনার র‍্যাঙ্ক: " + (my + 1) + " / " + arr.length));
 }
 function rHub() {
   const v = $("v_hub"); v.textContent = "";
   const w = el("div", "wv"), mb = el("button", "", "☰"), nb = el("button", "", "⋮");
-  mb.type = "button"; mb.setAttribute("aria-label", "মেনু"); mb.onclick = openDrawer; nb.type = "button"; nb.setAttribute("aria-label", "নোটিশ"); nb.onclick = showNotice;
+  mb.type = "button"; mb.setAttribute("aria-label", "মেনু"); mb.onclick = () => go("home"); nb.type = "button"; nb.setAttribute("aria-label", "নোটিশ"); nb.onclick = showNotice;
   w.append(mb, el("b", "", "COMPUTER CLASS"), nb);
   const wv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); wv.setAttribute("viewBox", "0 0 400 24"); wv.setAttribute("preserveAspectRatio", "none");
   const wp = document.createElementNS("http://www.w3.org/2000/svg", "path"); wp.setAttribute("d", "M0 12 Q50 0 100 12 T200 12 T300 12 T400 12 V24 H0Z"); wp.setAttribute("fill", "#f1efff"); wv.append(wp); w.append(wv); v.append(w);
@@ -847,34 +765,22 @@ function thumb(l) {
   return el("div", "th", (c && c.icon) || "🎬");
 }
 function rCourses() {
-  const v = $("v_courses"); v.textContent = "";
-  const hd = el("div", "chd"), x = el("button", "cx", "✕"), inf = el("button", "cx", "i");
-  x.type = "button"; x.setAttribute("aria-label", "হোম"); x.onclick = () => go("home"); inf.type = "button"; inf.setAttribute("aria-label", "নোটিশ"); inf.onclick = showNotice;
-  hd.append(x, inf); v.append(hd, el("h2", "ct", "Computer Classroom"));
-  const cs = S.courses.filter(c => courseLessons(c.id).length);
-  if (cs.length) {
-    v.append(el("h3", "cs", "Popular Courses"));
-    const hs = el("div", "hs");
-    cs.forEach((c, i) => {
-      const card = el("div", "pc" + (i % 2 ? " b" : "")), bd = el("div", "pcb"), bt = el("button", "btn sm pcbtn", "Start Now");
-      bt.type = "button"; bt.onclick = () => { F.courses = c.id; rCourses(); };
-      bd.append(el("b", "", c.title), el("span", "", courseLessons(c.id).length + " lessons"), bt); card.append(el("div", "pct", c.icon || "📘"), bd); hs.append(card);
+  const v = $("v_courses"); header(v, true); pageTitle(v, "Video Learning");
+  const sf = el("div", "field"), si = document.createElement("input"); si.placeholder = "Search videos..."; si.setAttribute("aria-label", "খুঁজুন"); sf.style.margin = "0 16px 12px"; sf.append(si); v.append(sf);
+  const cb = el("div", "chips"); v.append(cb); const pg = el("div", "pg"); v.append(pg);
+  const items = [{ id: "all", label: "All" }].concat(S.courses.filter(c => courseLessons(c.id).length).map(c => ({ id: c.id, label: c.title })));
+  const draw = () => {
+    chips(cb, items, F.courses, id => { F.courses = id; draw(); }); pg.textContent = "";
+    const q = si.value.trim().toLowerCase(), list = sortedLessons().filter(l => (F.courses === "all" || l.courseId === F.courses) && (!q || String(l.title).toLowerCase().includes(q)));
+    if (!list.length) { const c = el("div", "card center"); c.append(el("div", "", "📚"), el("h2", "", "কিছু পাওয়া যায়নি"), el("p", "sub", "নতুন ভিডিও পাঠ যোগ হলেই এখানে দেখা যাবে।")); c.firstChild.style.fontSize = "48px"; pg.append(c); return; }
+    list.forEach(l => {
+      const b = el("button", "row vrow"), done = S.prog[l.id] && S.prog[l.id].done, c = courseOf(l), mid = el("div", "mid"), rt = el("div", "rt"), w = el("div", "vth");
+      b.type = "button"; w.append(thumb(l), el("span", "po", "▶")); mid.append(el("b", "", l.title), el("span", "", (c ? c.title : "") + ((l.quiz || []).length ? " · " + l.quiz.length + " quiz" : "")));
+      if (done) rt.append(el("div", "bdg hi", "✓"));
+      b.append(w, mid, rt); b.onclick = () => go("lesson", l.id); pg.append(b);
     });
-    v.append(hs);
-  }
-  v.append(el("h3", "cs", "All Courses"));
-  const cb = el("div", "chips"); v.append(cb);
-  const items = [{ id: "all", label: "All" }].concat(cs.map(c => ({ id: c.id, label: c.title })));
-  chips(cb, items, F.courses, id => { F.courses = id; rCourses(); });
-  const pg = el("div", "pg"); v.append(pg);
-  const list = sortedLessons().filter(l => F.courses === "all" || l.courseId === F.courses);
-  if (!list.length) { const c = el("div", "card center"); c.append(el("div", "", "📚"), el("h2", "", "শীঘ্রই পাঠ আসছে"), el("p", "sub", "নতুন ভিডিও পাঠ যোগ হলেই এখানে দেখা যাবে।")); c.firstChild.style.fontSize = "48px"; pg.append(c); return; }
-  list.forEach(l => {
-    const b = el("button", "row"), done = S.prog[l.id] && S.prog[l.id].done, c = courseOf(l), mid = el("div", "mid"), rt = el("div", "rt");
-    b.type = "button"; mid.append(el("b", "", l.title), el("span", "", c ? c.title : ""));
-    rt.append(done ? el("div", "bdg hi", "✓ Done") : el("div", "bdg", S.prog[l.id] ? "Ongoing" : "New"));
-    b.append(thumb(l), mid, rt); b.onclick = () => go("lesson", l.id); pg.append(b);
-  });
+  };
+  si.oninput = draw; draw();
 }
 function rLesson(lid) {
   const l = S.lessons.find(x => x.id === lid), v = $("v_lesson"); header(v, () => go("courses"));
@@ -1083,12 +989,20 @@ const exSt = e => { const n = Date.now(); return n < tms(e.startsAt) ? "soon" : 
 async function loadExams() {
   try { const r = await getDocs(collection(db, "exams")); S.exams = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt)); } catch (e) { S.exams = []; }
 }
-async function rExam(id) {
-  const v = $("v_exam"); header(v, true); pageTitle(v, "Live Exam");
+async function rExam(tab0) {
+  const v = $("v_exam"); header(v, true); pageTitle(v, "Quiz Competition");
   const pg = el("div", "pg"); v.append(pg); pg.append(el("p", "sub", "লোড হচ্ছে…"));
   await loadExams(); if ($("v_exam").hidden) return; pg.textContent = "";
   if (!S.exams.length) { const c = el("div", "card"); c.append(el("h3", "", "🏆 লাইভ পরীক্ষা"), el("p", "sub", "এখন কোনো লাইভ পরীক্ষা নেই। নতুন পরীক্ষা এলে হোমে জানানো হবে।")); pg.append(c); return; }
-  for (const e of S.exams.slice(0, 6)) { const c = el("div", "card"); pg.append(c); await drawExam(c, e); }
+  const TABS = [["soon", "Upcoming"], ["live", "Live"], ["over", "Completed"]], tabs = el("div", "chips"), list = el("div"); tabs.style.padding = "2px 0 12px"; pg.append(tabs, list);
+  let cur = TABS.some(t => t[0] === tab0) ? tab0 : S.exams.some(e => exSt(e) === "live") ? "live" : S.exams.some(e => exSt(e) === "soon") ? "soon" : "over", tick = 0;
+  async function paint(t) {
+    cur = t; const my = ++tick; chips(tabs, TABS.map(([id, l]) => ({ id, label: l })), cur, paint); list.textContent = "";
+    const xs = S.exams.filter(e => exSt(e) === t).slice(0, 6);
+    if (!xs.length) { list.append(el("p", "sub", "এই তালিকায় এখন কিছু নেই।")); return; }
+    for (const e of xs) { if (my !== tick) return; const c = el("div", "card"); list.append(c); await drawExam(c, e); }
+  }
+  await paint(cur);
 }
 async function drawExam(c, e) {
   if (QT) { clearInterval(QT); QT = null; }
@@ -1103,6 +1017,9 @@ async function drawExam(c, e) {
   const msg = (t, cls) => { const m = el("div", "exp " + (cls || "")); m.textContent = t; c.append(m); return m; };
   const redo = lbl => { const b = el("button", "btn gray", lbl); b.type = "button"; b.onclick = async () => { try { await deleteDoc(doc(db, "entries", e.id + "_" + user.uid)); } catch (x) { err("মোছা যায়নি।"); return; } drawExam(c, e); }; c.append(b); };
   if (st === "over") return examResult(c, e, en, ans);
+  let blk = false; try { const g = await getDoc(doc(db, "blocks", user.uid)); blk = g.exists(); } catch (x) {}
+  if (blk && !ans) { msg("🚫 আপনি আগের পরীক্ষায় ২ বার অ্যাপ ছেড়েছেন, তাই আর যোগ দেওয়া যাবে না। অ্যাডমিনের সাথে যোগাযোগ করুন।", "wrong"); return; }
+  c.append(el("p", "sub", "⚠️ নিয়ম: পরীক্ষার সময় ২ বার অ্যাপ ছাড়লে উত্তর নিজে থেকেই জমা হবে আর আপনি আর পরীক্ষায় যোগ দিতে পারবেন না।"));
   if (!en && !(+e.fee > 0)) {
     c.append(el("div", "exp", "এই পরীক্ষা বিনামূল্যে। যোগ দিতে নিচের বোতাম চাপুন।"));
     const jb = el("button", "btn gr", "✅ বিনামূল্যে যোগ দিন"); jb.type = "button";
@@ -1154,14 +1071,14 @@ async function runExam(e) {
   const v = $("v_exam"), n = qs.length, end = tms(e.endsAt), choice = qs.map(() => -1), ord = qs.map(q => shuffle([0, 1, 2, 3].filter(k => q.o[k])));
   let i = 0, done = false, sending = false;
   if (EXC) EXC();
-  const MAXL = 3; let leaves = 0; const warnEl = el("div", "exp wrong"); warnEl.hidden = true;
+  const MAXL = 2; let leaves = 0; const warnEl = el("div", "exp wrong"); warnEl.hidden = true;
   const onVis = () => {
     if (done || sending) return;
     if (document.hidden) { leaves++; return; }
     if (leaves > 0) {
       warnEl.hidden = false;
-      warnEl.textContent = leaves >= MAXL ? "🚫 আপনি " + leaves + " বার অ্যাপ ছেড়েছেন, তাই উত্তর জমা হচ্ছে।" : "⚠️ আপনি অ্যাপ ছেড়ে গিয়েছিলেন (" + leaves + "/" + MAXL + ")। " + MAXL + " বার হলে উত্তর নিজে থেকেই জমা হয়ে যাবে।";
-      if (leaves >= MAXL) submit();
+      warnEl.textContent = leaves >= MAXL ? "🚫 আপনি " + leaves + " বার অ্যাপ ছেড়েছেন — উত্তর জমা হচ্ছে। আর পরের পরীক্ষায় যোগ দিতে পারবেন না।" : "⚠️ আপনি অ্যাপ ছেড়ে গিয়েছিলেন (" + leaves + "/" + MAXL + ")। " + MAXL + " বার হলে উত্তর নিজে থেকেই জমা হবে আর আপনি আর যোগ দিতে পারবেন না।";
+      if (leaves >= MAXL) { setDoc(doc(db, "blocks", user.uid), { uid: user.uid, name: me.name, examId: e.id, at: serverTimestamp() }).catch(() => {}); submit(); }
     }
   };
   document.addEventListener("visibilitychange", onVis);
@@ -1177,7 +1094,7 @@ async function runExam(e) {
     ringEl = rw.querySelector(".rfg"); ringEl.style.strokeDashoffset = String(276.46 * (1 - Math.min(1, left() / TOT)));
     tmEl = el("b", "", fmt(left())); rw.append(tmEl);
     const ql = el("div", "qlab"); ql.append(el("b", "", "Question " + (i + 1) + " / " + n), el("span", "", "💰 " + feeTxt(e)));
-    const ds = el("div", "dashes"); for (let k = 0; k < n; k++) ds.append(el("i", k <= i ? "on" : ""));
+    const ds = el("div", "dashes"); if (n <= 40) { for (let k = 0; k < n; k++) ds.append(el("i", k <= i ? "on" : "")); } else { const bi = el("i", "on"); bi.style.flex = "none"; bi.style.width = Math.round((i + 1) / n * 100) + "%"; ds.append(bi); }
     rw.append(el("small", "", "বাকি")); st.append(rw, ql, ds);
   }
   async function submit() {
@@ -1212,22 +1129,29 @@ function shrinkImg(f) {
 }
 async function claimBox(c, e, rank) {
   const card = el("div", "card"), id = e.id + "_" + user.uid; card.style.marginTop = "12px"; c.append(card);
-  card.append(el("h3", "", "🎉 আপনি " + rank + " নম্বরে! পুরস্কার পেতে UPI ID দিন"));
+  card.append(el("h3", "", "🎉 আপনি " + rank + " নম্বরে! পুরস্কার পেতে নিচে দিন"), el("p", "sub", "আপনার UPI ID অথবা QR code (অথবা দুটোই) আর মোবাইল নম্বর দিন। অ্যাডমিন সেখানে পুরস্কার পাঠাবেন।"));
   let old = null; try { const g = await getDoc(doc(db, "prizeClaims", id)); if (g.exists()) old = g.data(); } catch (x) {}
+  let qr = (old && old.qr) || "";
   const f1 = el("div", "field"), i1 = document.createElement("input"), f2 = el("div", "field"), i2 = document.createElement("input");
-  i1.placeholder = "আপনার UPI ID (যেমন name@oksbi)"; i1.value = old ? old.upi : ""; i1.setAttribute("aria-label", "UPI ID"); f1.append(i1);
+  i1.placeholder = "UPI ID (যেমন name@oksbi)"; i1.value = old ? (old.upi || "") : ""; i1.setAttribute("aria-label", "UPI ID"); f1.append(i1);
   i2.placeholder = "মোবাইল নম্বর"; i2.inputMode = "numeric"; i2.maxLength = 10; i2.value = (old && old.phone) || me.phone || ""; i2.setAttribute("aria-label", "মোবাইল নম্বর"); f2.append(i2);
+  const pk = el("label", "btn line"), fi = document.createElement("input"), pv = el("img");
+  pk.style.cssText = "cursor:pointer;margin-top:10px"; pk.textContent = qr ? "✅ QR দেওয়া আছে (বদলাতে চাপুন)" : "📷 আপনার QR code-এর ছবি দিন"; fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; pk.append(fi);
+  pv.alt = "QR"; pv.style.cssText = "display:none;max-width:60%;margin:10px auto 0;border-radius:12px;background:#fff"; if (qr) { pv.src = qr; pv.style.display = "block"; }
+  fi.onchange = async () => { const f = fi.files && fi.files[0]; if (!f) return; try { qr = await shrinkImg(f); pv.src = qr; pv.style.display = "block"; pk.firstChild.textContent = "✅ QR নেওয়া হয়েছে (বদলাতে আবার চাপুন)"; err(""); } catch (x) { err("ছবি পড়া যায়নি। আরেকটা দিন।"); } };
   const sv = el("button", "btn", old ? "✅ আবার সেভ করুন" : "অ্যাডমিনকে পাঠান"); sv.type = "button";
   sv.onclick = async () => {
     const u = i1.value.trim(), p = i2.value.replace(/\D/g, "");
-    if (!/^[\w.\-]{2,}@[A-Za-z0-9]{2,}$/.test(u)) { err("সঠিক UPI ID লিখুন (যেমন name@oksbi)।"); return; }
+    if (!u && !qr) { err("UPI ID অথবা QR code-এর ছবি দিন।"); return; }
+    if (u && !/^[\w.\-]{2,}@[A-Za-z0-9]{2,}$/.test(u)) { err("সঠিক UPI ID লিখুন (যেমন name@oksbi)।"); return; }
     if (!/^[6-9]\d{9}$/.test(p)) { err("সঠিক ১০ সংখ্যার নম্বর দিন।"); return; }
     sv.disabled = true;
-    try { await setDoc(doc(db, "prizeClaims", id), { examId: e.id, uid: user.uid, name: me.name, rank: rank, upi: u, phone: p, at: serverTimestamp() }); err(""); ok("✅ আপনার UPI অ্যাডমিনের কাছে পৌঁছে গেছে। পুরস্কার পাঠানো হবে।"); }
+    const d = { examId: e.id, uid: user.uid, name: me.name, rank: rank, upi: u, phone: p, at: serverTimestamp() }; if (qr) d.qr = qr;
+    try { await setDoc(doc(db, "prizeClaims", id), d); err(""); ok("✅ আপনার পেমেন্টের তথ্য অ্যাডমিনের কাছে পৌঁছে গেছে। পুরস্কার পাঠানো হবে।"); }
     catch (x) { err("পাঠানো যায়নি। নেট দেখুন আর আবার চেষ্টা করুন।"); }
     sv.disabled = false;
   };
-  card.append(f1, f2, sv);
+  card.append(f1, f2, pk, pv, sv);
 }
 async function examResult(c, e, en, ans) {
   const wait = el("p", "sub", "ফলাফল আনা হচ্ছে…"); c.append(wait);
@@ -1310,7 +1234,7 @@ const FAQ = [
   [["password", "পাসওয়ার্ড", "pasword"], "লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন, ইমেইলে নতুন পাসওয়ার্ডের লিংক যাবে। লগইন থাকলে Settings থেকেও বদলাতে পারেন।"],
   [["certificate", "সার্টিফিকেট", "সনদ"], "কোর্সের সব পাঠ আর কুইজ শেষ করলে সার্টিফিকেট পাবেন। মেনু → Certificates।"],
   [["video", "ভিডিও"], "ভিডিও না চললে নেট দেখে আবার চেষ্টা করুন। Facebook বা Instagram থেকে লিংক খুললে Chrome-এ খুলুন।"],
-  [["exam", "এক্সাম", "পরীক্ষা", "competition", "কম্পিটিশন"], "Live Exam-এ ঢুকে \"যোগ দিন\" চাপুন। শুরুর সময় প্রশ্ন খুলবে, প্রতিটা প্রশ্নে একটা অপশন ট্যাপ করুন। পরীক্ষার সময় অ্যাপ ছেড়ে ৩ বার বের হলে অটো সাবমিট হয়ে যাবে।"],
+  [["exam", "এক্সাম", "পরীক্ষা", "competition", "কম্পিটিশন"], "Live Exam-এ ঢুকে \"যোগ দিন\" চাপুন। শুরুর সময় প্রশ্ন খুলবে, প্রতিটা প্রশ্নে একটা অপশন ট্যাপ করুন। পরীক্ষার সময় অ্যাপ ছেড়ে ২ বার বের হলে উত্তর অটো জমা হবে আর আর যোগ দেওয়া যাবে না।"],
   [["payment", "পেমেন্ট", "qr", "utr", "টাকা", "fee", "ফি"], "এক্সামে ফি থাকলে পেজে QR/UPI দেখাবে। পেমেন্ট করে UTR নম্বর দিন, অ্যাডমিন অনুমোদন করলে যোগ দিতে পারবেন। ফ্রি এক্সামে পেমেন্ট লাগে না।"],
   [["prize", "পুরস্কার", "puroskar", "reward", "রিওয়ার্ড"], "পুরস্কার থাকলে এক্সামের পেজে লেখা থাকে। বিজয়ীদের সাথে অ্যাডমিন যোগাযোগ করবেন।"],
   [["result", "রেজাল্ট", "ফল", "rank", "র‍্যাঙ্ক"], "অ্যাডমিন রেজাল্ট প্রকাশ করলে Live Exam আর Scorecard-এ দেখা যাবে। পরীক্ষার পর নিজের ভুল উত্তরও দেখতে পারবেন।"],
@@ -1331,11 +1255,16 @@ const kwHit = (tk, kws) => tk.some(t => kws.some(k => t === k || (t.startsWith(k
 function askAI(q) {
   const n = normQ(q), tk = tokensOf(n);
   if (!tk.length) return { text: "প্রশ্ন লিখুন, যেমন: Ctrl+C কী?" };
-  if (tk.length <= 2 && kwHit(tk, ["hi", "hello", "hlw", "হাই", "হ্যালো", "নমস্কার"])) return { text: "হ্যালো " + me.name + "! 😊 কোন শর্টকাট, পাঠ বা কুইজ নিয়ে জানতে চান?" };
+  const nm = (me.name || "").split(" ")[0];
+  if (/kemon\s*a(?:cho|co|chen)|কেমন\s*আ|how\s+are\s+you|how r u/.test(n)) return { text: "আমি ভালো আছি 😊 আপনি কেমন আছেন, " + nm + "? বলুন, কী জানতে চান?" };
+  if (/tomar\s*nam|তোমার\s*নাম|আপনার\s*নাম|your\s*name|who\s+are\s+you|তুমি\s*কে/.test(n)) return { text: "আমি Jit AI Assistant 🤖 — Jit Computer Academy-র সহায়ক। কম্পিউটার, পড়াশোনা আর অ্যাপ নিয়ে প্রশ্ন করুন!" };
+  if (tk.length <= 4 && kwHit(tk, ["thanks", "thank", "thx", "ধন্যবাদ", "থ্যাংকস"])) return { text: "স্বাগতম! 😊 আর কিছু জানতে চাইলে বলুন।" };
+  if (tk.length <= 3 && kwHit(tk, ["bye", "goodbye", "বাই"])) return { text: "ঠিক আছে, ভালো থাকবেন! 👋 পড়াশোনা চালিয়ে যান।" };
+  if (tk.length <= 3 && kwHit(tk, ["hi", "hello", "hlw", "hey", "হাই", "হ্যালো", "নমস্কার", "হেলো"])) return { text: "হ্যালো " + nm + "! 😊 কেমন আছেন? কোন শর্টকাট, পাঠ বা কুইজ নিয়ে জানতে চান?" };
   const cm = n.match(/(?:ctrl|alt|shift|win)(?:\+[a-z0-9]+)+|\b(?:f\d{1,2}|prtsc|del)\b/);
-  if (cm) { const key = canonK(cm[0]), s = SCMAP[key]; if (s) return { text: "⌨️ " + kName(s[0]) + " = " + s[1] + "\n" + s[2] }; return { text: "⌨️ " + kName(key) + " শর্টকাটটা আমার তালিকায় নেই। অ্যাডমিনকে WhatsApp-এ জিজ্ঞেস করুন।", wa: true }; }
+  if (cm) { const key = canonK(cm[0]), s = SCMAP[key]; if (s) return { text: "⌨️ " + kName(s[0]) + " = " + s[1] + "\n" + s[2], keep: true }; return { text: "⌨️ " + kName(key) + " শর্টকাটটা আমার তালিকায় নেই। অ্যাডমিনকে WhatsApp-এ জিজ্ঞেস করুন।", wa: true }; }
   const fq = FAQ.find(f => kwHit(tk, f[0]));
-  if (fq) return { text: fq[1], wa: !!fq[2] };
+  if (fq) return { text: fq[1], wa: !!fq[2], keep: true };
   const sh = SHORTCUTS.find(s => kwHit(tk, s[3]));
   if (sh) return { text: "⌨️ " + kName(sh[0]) + " = " + sh[1] + "\n" + sh[2] };
   const ws = tk.filter(t => t.length >= 3 && !t.includes("+")), sc = h => ws.filter(t => h.includes(t)).length;
@@ -1345,23 +1274,37 @@ function askAI(q) {
   if (bq && bqs >= need && Array.isArray(bq.o) && bq.o[bq.c] != null) out.push("❓ " + bq.q + "\n✅ উত্তর: " + bq.o[bq.c]);
   if (bl && bs >= 2) { const full = String(bl.notes || "").trim(), nt = full.slice(0, 220); out.push("📘 পাঠ: " + bl.title + (nt ? "\n" + nt + (full.length > 220 ? "…" : "") : "")); btns.push(["📖 পাঠটি খুলুন", () => go("lesson", bl.id)]); }
   if (out.length) return { text: out.join("\n\n"), btns };
-  return { text: "দুঃখিত, এর উত্তর আমার কাছে নেই। শর্টকাট (যেমন Ctrl+C), পাঠের নাম বা কুইজের কথা লিখে দেখুন — অথবা অ্যাডমিনকে WhatsApp করুন।", wa: true };
+  return { text: "দুঃখিত, এর উত্তর আমার কাছে নেই। শর্টকাট (যেমন Ctrl+C), পাঠের নাম বা কুইজের কথা লিখে দেখুন — অথবা অ্যাডমিনকে WhatsApp করুন।", wa: true, unk: true };
+}
+async function askGemini(q, hist) {
+  const sys = "তুমি Jit Computer Academy-র বন্ধুসুলভ AI শিক্ষক। ব্যবহারকারী বাংলা, হিন্দি বা ইংরেজিতে (Roman অক্ষরে লিখলেও) প্রশ্ন করতে পারে — তুমি ঠিক সেই ভাষাতেই উত্তর দাও (Banglish/Roman Bengali হলে বাংলা হরফে)। কম্পিউটার, পড়াশোনা, বিজ্ঞান, সাধারণ জ্ঞান, গণিত সহ যেকোনো বিষয়ের উত্তর দাও। কঠিন বিষয় ধাপে ধাপে সহজ ভাষায় বোঝাও আর দরকারে ছোট উদাহরণ দাও। আগের কথোপকথনের প্রসঙ্গ ধরে উত্তর দাও। উত্তর পরিষ্কার ও মোটামুটি ছোট রাখো। না জানলে সৎভাবে বলো।";
+  const contents = hist.concat([{ role: "user", parts: [{ text: q }] }]);
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=" + encodeURIComponent(S.aiKey), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: contents, generationConfig: { maxOutputTokens: 900 } })
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  const j = await r.json(), t = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts.map(p => p.text || "").join("").trim();
+  if (!t) throw new Error("empty");
+  hist.push({ role: "user", parts: [{ text: q }] }, { role: "model", parts: [{ text: t }] }); while (hist.length > 12) hist.shift();
+  return t;
 }
 function rHelp() {
   const v = $("v_help"); header(v, true); pageTitle(v, "Ask AI");
   const pg = el("div", "pg chat"); v.append(pg);
   const br = el("div", "botrow"), bt = el("div"); bt.append(el("b", "", "Hello! " + me.name), el("div", "sub", "আমি Jit AI Assistant — শর্টকাট, পাঠ আর কুইজ নিয়ে প্রশ্ন করুন।")); br.append(el("div", "bot", "🤖"), bt); pg.append(br);
-  pg.append(el("div", "aino", "ℹ️ এটা অ্যাপের নিজস্ব সহায়ক। উত্তর আসে শর্টকাট তালিকা, পাঠ আর কুইজ থেকে। অন্য কিছু জানতে অ্যাডমিনকে WhatsApp করুন।"));
+  pg.append(el("div", "aino", (S.aiKey ? "ℹ️ বাংলা, হিন্দি বা ইংরেজিতে যেকোনো বিষয়ে প্রশ্ন করুন — আগের প্রশ্নের প্রসঙ্গ ধরে উত্তর দেবে। ভুল হতে পারে, জরুরি হলে অ্যাডমিনকে জিজ্ঞেস করুন।" : "ℹ️ এটা অ্যাপের নিজস্ব সহায়ক। উত্তর আসে শর্টকাট তালিকা, পাঠ আর কুইজ থেকে। অন্য কিছু জানতে অ্যাডমিনকে WhatsApp করুন।")));
   const cc = el("div", "card"), rw = el("div", "crow"); rw.style.flexWrap = "wrap"; cc.append(el("b", "", "📞 অ্যাডমিনের সাথে সরাসরি যোগাযোগ"), el("p", "sub", "+91 " + SUPPORT_PHONE));
   [["💬 WhatsApp", "https://wa.me/91" + SUPPORT_PHONE + "?text=" + encodeURIComponent("Jit Learning Live অ্যাপ নিয়ে একটা প্রশ্ন ছিল।"), "gr", 1], ["✉️ SMS", "sms:+91" + SUPPORT_PHONE, "", 0], ["📞 Call", "tel:+91" + SUPPORT_PHONE, "pu", 0]].forEach(([t, h, k, nw]) => { const a = el("a", "btn sm " + k, t); a.href = h; if (nw) { a.target = "_blank"; a.rel = "noopener"; } rw.append(a); });
   cc.append(rw); pg.append(cc);
+  const HIST = [];
   function add(cls, text, btns, wa, qtxt) {
     const b = el("div", "bub " + cls, text);
     (btns || []).forEach(([lb, fn]) => { const x = el("button", "abtn", lb); x.type = "button"; x.onclick = fn; b.append(x); });
     if (wa) { const a = el("a", "abtn", "💬 WhatsApp-এ জিজ্ঞেস করুন"); a.href = "https://wa.me/91" + SUPPORT_PHONE + "?text=" + encodeURIComponent(qtxt || "Jit Learning Live অ্যাপ নিয়ে একটা প্রশ্ন ছিল।"); a.target = "_blank"; a.rel = "noopener"; b.append(a); }
     pg.append(b); b.scrollIntoView({ block: "end", behavior: "smooth" });
   }
-  function send(q) { q = (q || "").trim(); if (!q) return; add("u", q); inp.value = ""; setTimeout(() => { let r; try { r = askAI(q); } catch (e) { r = { text: "কিছু ভুল হয়েছে, আবার লিখুন।" }; } add("a", r.text, r.btns, r.wa, q); }, 250); }
+  function send(q) { q = (q || "").trim(); if (!q) return; add("u", q); inp.value = ""; setTimeout(async () => { let r; try { r = askAI(q); } catch (e) { r = { text: "কিছু ভুল হয়েছে, আবার লিখুন।" }; } if ((r.unk || !r.keep) && S.aiKey) { const tb = el("div", "bub a", "⏳ ভাবছি…"); pg.append(tb); tb.scrollIntoView({ block: "end", behavior: "smooth" }); try { r = { text: await askGemini(q, HIST) }; } catch (e) {} tb.remove(); } add("a", r.text, r.btns, r.wa, q); }, 250); }
   const ci = el("div", "chatin"), qa = el("div", "qa"), ib = el("div", "ib2"), inp = document.createElement("input"), sd = el("button", "sd", "➤");
   ["Ctrl+C কী?", "Win+D কী?", "Screenshot কীভাবে নেব?", "Live Exam কীভাবে খেলব?", "সার্টিফিকেট কীভাবে পাব?", "পাসওয়ার্ড ভুলে গেছি"].forEach(t => { const b = el("button", "qb", t); b.type = "button"; b.onclick = () => send(t); qa.append(b); });
   inp.placeholder = "প্রশ্ন লিখুন..."; inp.setAttribute("aria-label", "প্রশ্ন"); sd.type = "button"; sd.setAttribute("aria-label", "পাঠান");
@@ -1369,8 +1312,11 @@ function rHelp() {
   ib.append(inp, sd); ci.append(qa, ib); v.append(ci);
 }
 function rSettings() {
-  const v = $("v_settings"); header(v, true); pageTitle(v, "Settings");
-  const pg = el("div", "pg"); v.append(pg); const card = el("div", "card"); pg.append(card);
+  const v = $("v_settings"); header(v, true); pageTitle(v, "My Profile");
+  const pg = el("div", "pg"); v.append(pg);
+  const ps = el("div", "pstat"), rkb = el("b", "", "—"), s1 = el("div"), s2 = el("div"), s3 = el("div"); s1.append("Total Quiz", el("b", "", String(S.attempts.length))); s2.append("Total Points", el("b", "", String(points()))); s3.append("Rank", rkb); ps.append(s1, s2, s3); pg.append(ps);
+  getDocs(collection(db, "scores")).then(r => { const arr = r.docs.map(d => d.data()).sort((x, y) => (y.points || 0) - (x.points || 0)), k = arr.findIndex(x => x.uid === user.uid); if (k >= 0) rkb.textContent = "#" + (k + 1); }).catch(() => {});
+  const card = el("div", "card"); pg.append(card);
   function paint(edit) {
     card.textContent = ""; const pr = el("div"); pr.style.cssText = "display:flex;gap:14px;align-items:center;margin-bottom:10px";
     const nm = el("div"); nm.append(el("h2", "", me.name), el("p", "sub", user.email || "")); pr.append(avatar(), nm); card.append(pr);
@@ -1388,7 +1334,7 @@ function rSettings() {
   paint(false);
   const pw = el("button", "btn", "🔑 পাসওয়ার্ড বদলান (ইমেইলে লিংক যাবে)"); pw.type = "button";
   pw.onclick = async () => { try { await sendPasswordResetEmail(auth, user.email); ok("✅ " + user.email + " ঠিকানায় লিংক পাঠানো হয়েছে।"); } catch (e) { err(authMsg(e)); } }; pg.append(pw);
-  const hp = el("button", "btn gray", "💬 Help & Support"); hp.type = "button"; hp.onclick = () => go("help"); pg.append(hp);
+  [["📈 My Results", "result"], ["🏅 My Certificates", "certs"], ["🎁 Rewards", "rewards"], ["💬 Help & Support", "help"]].forEach(([t, to]) => { const b = el("button", "btn gray", t); b.type = "button"; b.onclick = () => go(to); pg.append(b); });
   const ins = el("div", "card"); ins.style.marginTop = "14px"; ins.append(el("h3", "", "📲 ফোনে ইনস্টল করুন"), el("p", "sub", "Chrome-এ এই লিংক খুলে ⋮ মেনু → \"Install app\" বা \"Add to Home screen\" চাপুন।")); pg.append(ins);
   const o = el("button", "btn line", "লগআউট"); o.type = "button"; o.onclick = () => signOut(auth); pg.append(o);
 }
@@ -1483,7 +1429,15 @@ function manage(v) {
   </details>
   <details><summary>📢 নোটিশ (সবার অ্যাপে বড় পপআপ হয়ে আসবে)</summary>
     <label for="n_txt">নোটিশের লেখা</label><div class="box"><textarea id="n_txt" rows="5" placeholder="যেমন: আজ রাত ৮টায় লাইভ পরীক্ষা! ফি ₹১০।"></textarea></div>
+    <label class="btn line" style="cursor:pointer;margin-top:10px" id="n_pick">📷 ছবি যোগ করুন (ঐচ্ছিক)<input id="n_file" type="file" accept="image/*" hidden></label>
+    <img id="n_prev" alt="" style="display:none;max-width:70%;margin:10px auto 0;border-radius:12px">
+    <button class="btn gray sm" id="n_rm" type="button" style="display:none">❌ ছবি সরান</button>
     <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
+  </details>
+  <details><summary>🤖 AI Assistant (যেকোনো প্রশ্নের উত্তর)</summary>
+    <p class="sub">aistudio.google.com থেকে ফ্রি Gemini API key নিয়ে এখানে বসান। key-তে "HTTP referrer" সীমা দিন: jitkumarm334-art.github.io/*। ফাঁকা রাখলে অ্যাসিস্ট্যান্ট শুধু শর্টকাট, পাঠ আর কুইজের উত্তর দেবে।</p>
+    <label for="ai_key">Gemini API key</label><div class="field" style="margin-top:0"><input id="ai_key" placeholder="AIza..." autocomplete="off"></div>
+    <button class="btn" id="ai_save" type="button">সেভ করুন</button><div class="res" id="ai_msg" style="margin-top:8px"></div>
   </details>
   <details><summary>🎬 পাঠ যোগ / সম্পাদনা</summary>
     <button class="btn gray sm" id="seed" type="button">১২টা কোর্স তৈরি করুন (একবারই)</button><div class="res" id="seed_msg"></div>
@@ -1539,7 +1493,13 @@ function manage(v) {
     catch (e) { $("b_msg").textContent = "সেভ হয়নি (" + n + "টা হয়েছে)। আপনি অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর Rules দেখুন।"; }
     finally { $("b_save").disabled = false; }
   };
-  $("n_save").onclick = async () => { try { await setDoc(doc(db, "settings", "notice"), { text: $("n_txt").value.trim(), at: serverTimestamp() }); S.notice = $("n_txt").value.trim(); $("n_msg").textContent = "✅ নোটিশ সেভ হয়েছে।"; } catch (e) { $("n_msg").textContent = "সেভ হয়নি। Rules-এ settings যোগ করেছেন কিনা দেখুন।"; } };
+  $("ai_key").value = S.aiKey || "";
+  $("ai_save").onclick = async () => { try { const k = $("ai_key").value.trim(); await setDoc(doc(db, "settings", "ai"), { key: k, at: serverTimestamp() }); S.aiKey = k; $("ai_msg").textContent = "✅ সেভ হয়েছে।"; } catch (e) { $("ai_msg").textContent = "সেভ হয়নি। Rules দেখুন।"; } };
+  let nImg = S.noticeImg || "";
+  const nShow = () => { $("n_prev").style.display = nImg ? "block" : "none"; $("n_rm").style.display = nImg ? "inline-flex" : "none"; if (nImg) $("n_prev").src = nImg; };
+  nShow(); $("n_rm").onclick = () => { nImg = ""; nShow(); };
+  $("n_file").onchange = async () => { const f = $("n_file").files && $("n_file").files[0]; if (!f) return; try { nImg = await shrinkImg(f); nShow(); } catch (x) { $("n_msg").textContent = "ছবি পড়া যায়নি।"; } };
+  $("n_save").onclick = async () => { try { await setDoc(doc(db, "settings", "notice"), { text: $("n_txt").value.trim(), img: nImg, at: serverTimestamp() }); S.notice = $("n_txt").value.trim(); S.noticeImg = nImg; $("n_msg").textContent = "✅ নোটিশ সেভ হয়েছে।"; } catch (e) { $("n_msg").textContent = "সেভ হয়নি। Rules-এ settings যোগ করেছেন কিনা দেখুন।"; } };
   $("seed").onclick = async () => {
     try { for (let i = 0; i < SEED.length; i++) await setDoc(doc(db, "courses", "c" + String(i + 1).padStart(2, "0")), { order: i + 1, icon: SEED[i][0], title: SEED[i][1] }); $("seed_msg").textContent = "✅ ১২টা কোর্স তৈরি হয়েছে।"; await rAdmin(); }
     catch (e) { $("seed_msg").textContent = "হয়নি। Rules ঠিক আছে কিনা দেখুন।"; }
@@ -1616,15 +1576,24 @@ function drawExamAdmin() {
         out.textContent = "✅ " + n + " জনের রেজাল্ট প্রকাশ হয়েছে। ছাত্ররা র‍্যাঙ্ক দেখতে পাবে।";
       } catch (z) { out.textContent = "প্রকাশ হয়নি। Rules-এ examRes যোগ করেছেন কিনা দেখুন।"; }
     }, "gr");
+    mk("🚫 ব্লক তালিকা", async () => {
+      out.textContent = "লোড হচ্ছে…";
+      try {
+        const r = await getDocs(collection(db, "blocks")), rows = r.docs.map(d => d.data()); out.textContent = "";
+        if (!rows.length) { out.textContent = "কেউ ব্লক নেই।"; return; }
+        rows.forEach(x => { const row = el("div", "row"), mid = el("div", "mid"), ub = el("button", "btn sm gr", "আনব্লক"); mid.append(el("b", "", x.name || x.uid), el("span", "", "২ বার অ্যাপ ছেড়েছিল")); ub.type = "button"; ub.onclick = async () => { try { await deleteDoc(doc(db, "blocks", x.uid)); row.remove(); ok("আনব্লক হয়েছে।"); } catch (z) { err("হয়নি।"); } }; row.append(mid, ub); out.append(row); });
+      } catch (z) { out.textContent = "লোড হয়নি। Rules দেখুন।"; }
+    });
     mk("🎁 বিজয়ীর UPI", async () => {
       out.textContent = "লোড হচ্ছে…";
       try {
         const r = await getDocs(query(collection(db, "prizeClaims"), where("examId", "==", e.id))), rows = r.docs.map(d => d.data()).sort((a, b) => a.rank - b.rank);
         out.textContent = ""; if (!rows.length) { out.textContent = "এখনো কেউ UPI দেয়নি।"; return; }
         rows.forEach(x => {
-          const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", x.rank + " নম্বর · " + x.name), el("span", "", "UPI: " + x.upi + " · " + x.phone)); row.append(mid);
-          const cp = el("button", "btn sm gray", "📋"); cp.type = "button"; cp.onclick = async () => { try { await navigator.clipboard.writeText(x.upi); ok("UPI কপি হয়েছে।"); } catch (z) { err("কপি হয়নি: " + x.upi); } }; row.append(cp);
-          const pay = el("a", "btn sm gr", "💸 পাঠান"); pay.href = "upi://pay?pa=" + encodeURIComponent(x.upi) + "&pn=" + encodeURIComponent(x.name) + "&cu=INR&tn=" + encodeURIComponent("Quiz Prize"); row.append(pay);
+          const row = el("div", "row"), mid = el("div", "mid"); mid.append(el("b", "", x.rank + " নম্বর · " + x.name), el("span", "", (x.upi ? "UPI: " + x.upi : "UPI নেই (QR দিয়েছে)") + " · " + x.phone)); row.append(mid);
+          if (x.qr) { const qb = el("button", "btn sm line", "🖼 QR"); qb.type = "button"; let im = null; qb.onclick = () => { if (im) { im.remove(); im = null; return; } im = el("img"); im.src = x.qr; im.alt = "QR"; im.style.cssText = "width:70%;background:#fff;border-radius:12px;margin:0 0 10px"; out.insertBefore(im, row.nextSibling); }; row.append(qb); }
+          const cp = el("button", "btn sm gray", "📋"); cp.type = "button"; cp.onclick = async () => { try { await navigator.clipboard.writeText(x.upi); ok("UPI কপি হয়েছে।"); } catch (z) { err("কপি হয়নি: " + x.upi); } }; if (x.upi) row.append(cp);
+          const pay = el("a", "btn sm gr", "💸 পাঠান"); pay.href = "upi://pay?pa=" + encodeURIComponent(x.upi) + "&pn=" + encodeURIComponent(x.name) + "&cu=INR&tn=" + encodeURIComponent("Quiz Prize"); if (x.upi) row.append(pay);
           const w = el("a", "btn sm line", "WhatsApp"); w.href = "https://wa.me/91" + encodeURIComponent(x.phone); w.target = "_blank"; w.rel = "noopener"; row.append(w);
           out.append(row);
         });
