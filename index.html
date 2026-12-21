@@ -735,14 +735,15 @@ async function enter() { appShell(); await loadAll(); syncScore(); go("home"); }
 
 /* ---- data ---- */
 async function loadAll() {
-  const [c, l, p, a, n, bk, ex, ai] = await Promise.all([
+  const [c, l, p, a, n, bk, ex, ai, dm] = await Promise.all([
     getDocs(collection(db, "courses")), getDocs(collection(db, "lessons")),
     getDocs(query(collection(db, "progress"), where("uid", "==", user.uid))),
     getDocs(query(collection(db, "attempts"), where("uid", "==", user.uid))).catch(() => ({ docs: [] })),
     getDoc(doc(db, "settings", "notice")).catch(() => null),
     getDocs(collection(db, "questions")).catch(() => ({ docs: [] })),
     getDocs(collection(db, "exams")).catch(() => ({ docs: [] })),
-    getDoc(doc(db, "settings", "ai")).catch(() => null)
+    getDoc(doc(db, "settings", "ai")).catch(() => null),
+    getDoc(doc(db, "settings", "demo")).catch(() => null)
   ]);
   S.exams = ex.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tms(b.startsAt) - tms(a.startsAt));
   S.bank = bk.docs.filter(d => d.data().bank).map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.id < y.id ? -1 : 1));
@@ -752,6 +753,7 @@ async function loadAll() {
   S.attempts = a.docs.map(d => d.data()).sort((x, y) => (tms(y.at) || y._l || 0) - (tms(x.at) || x._l || 0));
   S.notice = n && n.exists && n.exists() ? (n.data().text || "") : "";
   S.noticeImg = n && n.exists && n.exists() ? (n.data().img || "") : "";
+  S.demo = dm && dm.exists && dm.exists() ? (dm.data().url || "") : "";
   S.aiKey = ai && ai.exists && ai.exists() ? (ai.data().key || "") : "";
 }
 const courseOf = l => S.courses.find(c => c.id === l.courseId);
@@ -850,6 +852,15 @@ function rHome() {
   const ue = S.exams.find(e => exSt(e) !== "over"), lc = el("div", "lcomp"), tx = el("div", "tx"), jn = el("button", "jn", "Join Now ➜"); jn.type = "button"; jn.onclick = () => go("exam");
   tx.append(el("b", "", "Live Competition"), el("small", "", ue ? (exSt(ue) === "live" ? "🔴 এখন লাইভ: " : "⏰ ") + ue.title : "Play & Win Prizes")); lc.append(el("span", "tr", "🏆"), tx, jn); v.append(lc);
   mk("More Features", [["⭐", "Rewards", "", "rewards"], ["📝", "My Notes", "", "courses"], ["📊", "Leaderboard", "", "board"], ["⚙️", "Settings", "", "settings"]]);
+  if (S.demo) {
+    const dh = el("div", "sec"), box = el("div"), id = ytId(S.demo); dh.append(el("h3", "", "🎥 অ্যাপ কীভাবে খেলবেন")); v.append(dh); box.style.cssText = "margin:0 16px";
+    if (id) {
+      const pv = el("button"), im = el("img"), pl = el("span", "", "▶"); pv.type = "button"; pv.setAttribute("aria-label", "ভিডিও চালান");
+      pv.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;padding:0;background:#ddd8ff"; im.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; im.alt = ""; im.style.cssText = "width:100%;height:100%;object-fit:cover";
+      pl.style.cssText = "position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(108,92,231,.92);color:#fff;display:grid;place-items:center;font-size:24px"; pv.append(im, pl); pv.onclick = () => { box.textContent = ""; box.append(videoBox(S.demo)); }; box.append(pv);
+    } else box.append(videoBox(S.demo));
+    v.append(box);
+  }
   const n = el("div", "notice"), nt = el("div"); nt.append(el("b", "", "Latest Notice :"), el("span", "", S.notice || "Jit Learning Live-এ স্বাগতম! রোজ নতুন কিছু শিখুন।")); n.append(el("i", "", "📢"), nt); n.style.cursor = "pointer"; n.onclick = () => showNotice(); v.append(n);
   if (!noticeShown) { noticeShown = true; maybeNotice(); }
 }
@@ -1577,6 +1588,11 @@ function manage(v) {
     <button class="btn gray sm" id="n_rm" type="button" style="display:none">❌ ছবি সরান</button>
     <button class="btn" id="n_save" type="button">নোটিশ সেভ করুন</button><div class="res" id="n_msg" style="margin-top:8px"></div>
   </details>
+  <details><summary>🎥 হোমে ডেমো ভিডিও (কেউ অ্যাপ খেলছে)</summary>
+    <p class="sub">ভিডিও YouTube-এ আপলোড করে (Unlisted রাখতে পারেন) লিংক এখানে বসান। ফাঁকা রাখলে ভিডিও লুকানো থাকবে।</p>
+    <label for="dm_url">YouTube লিংক</label><div class="field" style="margin-top:0"><input id="dm_url" placeholder="https://youtu.be/..." autocomplete="off"></div>
+    <button class="btn" id="dm_save" type="button">সেভ করুন</button><div class="res" id="dm_msg" style="margin-top:8px"></div>
+  </details>
   <details><summary>🤖 AI Assistant (যেকোনো প্রশ্নের উত্তর)</summary>
     <p class="sub">aistudio.google.com থেকে ফ্রি Gemini API key নিয়ে এখানে বসান। key-তে "HTTP referrer" সীমা দিন: jitkumarm334-art.github.io/*। ফাঁকা রাখলে অ্যাসিস্ট্যান্ট শুধু শর্টকাট, পাঠ আর কুইজের উত্তর দেবে।</p>
     <label for="ai_key">Gemini API key</label><div class="field" style="margin-top:0"><input id="ai_key" placeholder="AIza..." autocomplete="off"></div>
@@ -1636,6 +1652,8 @@ function manage(v) {
     catch (e) { $("b_msg").textContent = "সেভ হয়নি (" + n + "টা হয়েছে)। আপনি অ্যাডমিন Gmail দিয়ে ঢুকেছেন কিনা আর Rules দেখুন।"; }
     finally { $("b_save").disabled = false; }
   };
+  $("dm_url").value = S.demo || "";
+  $("dm_save").onclick = async () => { const u = $("dm_url").value.trim(); if (u && !ytId(u) && !/^https:\/\//.test(u)) { $("dm_msg").textContent = "সঠিক লিংক দিন।"; return; } try { await setDoc(doc(db, "settings", "demo"), { url: u, at: serverTimestamp() }); S.demo = u; $("dm_msg").textContent = "✅ সেভ হয়েছে।"; } catch (e) { $("dm_msg").textContent = "সেভ হয়নি। Rules দেখুন।"; } };
   $("ai_key").value = S.aiKey || "";
   $("ai_save").onclick = async () => { try { const k = $("ai_key").value.trim(); await setDoc(doc(db, "settings", "ai"), { key: k, at: serverTimestamp() }); S.aiKey = k; $("ai_msg").textContent = "✅ সেভ হয়েছে।"; } catch (e) { $("ai_msg").textContent = "সেভ হয়নি। Rules দেখুন।"; } };
   let nImg = S.noticeImg || "";
