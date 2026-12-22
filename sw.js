@@ -1,7 +1,7 @@
 /* Jit Learning Live service worker.
    এই ফাইল বদলালেই সবার অ্যাপে "নতুন আপডেট এসেছে" বার দেখাবে।
    নতুন index.html দেওয়ার সময় নিচের V-এর সংখ্যা একটা বাড়িয়ে দিন। */
-const V = "jll-v25";
+const V = "jll-v26";
 
 self.addEventListener("install", e => {
   self.skipWaiting();
